@@ -1,591 +1,1242 @@
+
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="kagit">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Siyer Kampları | Gönüllü Eğitim Platformu</title>
-    
-    <!-- Sosyal Medya & Önizleme Başlıkları -->
-    <meta name="title" content="Siyer Kampları Merkezi">
-    <meta name="description" content="İlmin ve Ahlakın İzinde: Siyer Kampları Gönüllü Platformu">
-    
-    <meta name="theme-color" content="#15381a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,700&family=Amiri:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <meta name="title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
+    <meta name="description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+
+    <!-- PWA ve Uygulama İkonları -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" id="themeColorMeta" content="#F7F3EB" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Siyer Kampları" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+
+    <!-- Sosyal Medya Paylaşım Görünümü (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.siyerkamplari.com.tr/" />
+    <meta property="og:title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
+    <meta property="og:description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+    <meta property="og:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg" />
+
+    <!-- Twitter / X Önizlemesi -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
+    <meta name="twitter:description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+    <meta name="twitter:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg" />
+
+    <!-- Yazı Tipleri: Newsreader (Başlıklar) & Plus Jakarta Sans (Arayüz/Gövde) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
     <style>
-        /* --- KOYU TEMA (VARSAYILAN: DERİN ZÜMRÜT & ALTIN) --- */
-        :root {
-            --bg-center: #234f29; 
-            --bg-edge: #08160c;   
-            --text-gold: #e5c178;
-            --text-light: #F8F1E5;
-            --card-bg: rgba(16, 40, 21, 0.88); 
-            --line-color: rgba(229, 193, 120, 0.45); 
-            --accent-main: #c8e6c9;
-            --modal-overlay: rgba(0, 0, 0, 0.85);
-            --heading-color: #ffffff;
-            --hadis-bg: radial-gradient(circle at 50% 15%, #133e21 0%, rgba(10, 32, 17, 0.98) 80%, #051409 100%);
+        /* =========================================================
+           1. TEMA RENK PALETLERİ ('kagit' & 'gece')
+           ========================================================= */
+        :root,
+        [data-theme="kagit"] {
+            --bg-page: #F7F3EB;
+            --bg-surface: #FCF9F2;
+            --card-archive-bg: #EFE9DC;
+            --bg-pill: #EFE9DC;
+            --text-main: #1D2621;
+            --text-muted: #536058;
+            --emerald: #1E5641;
+            --emerald-hover: #164231;
+            --on-emerald: #FCF9F2;
+            --brass: #9C722C;
+            --stone-stripe: #8C8577;
+            --border-color: #E4DDD0;
+            --border-strong: #CFC4B0;
+            --topbar-bg: rgba(247, 243, 235, 0.88);
+            --bottomnav-bg: rgba(252, 249, 242, 0.94);
+
+            --icon-bg-aktif: rgba(30, 86, 65, 0.11);
+            --icon-bg-calisma: rgba(156, 114, 44, 0.12);
+            --icon-bg-gecmis: rgba(140, 133, 119, 0.14);
+
+            --shadow-topbar: 0 4px 18px rgba(29, 38, 33, 0.06);
+            --shadow-card: 0 2px 10px rgba(29, 38, 33, 0.04);
+            --shadow-card-hover: 0 10px 26px rgba(29, 38, 33, 0.08);
         }
 
-        /* --- AÇIK TEMA (FERAH FİLDİŞİ & KOYU ZÜMRÜT) --- */
-        [data-theme="light"] {
-            --bg-center: #ffffff; 
-            --bg-edge: #f3efe6;   
-            --text-gold: #9e7322;
-            --text-light: #122e18;
-            --card-bg: rgba(255, 255, 255, 0.92); 
-            --line-color: rgba(18, 46, 24, 0.25); 
-            --accent-main: #2b5f31;
-            --modal-overlay: rgba(18, 46, 24, 0.75);
-            --heading-color: #122e18;
-            --hadis-bg: radial-gradient(circle at 50% 15%, #ffffff 0%, #f9f6f0 80%, #efe9dd 100%);
+        [data-theme="gece"] {
+            --bg-page: #0E1512;
+            --bg-surface: #151F1B;
+            --card-archive-bg: #111916;
+            --bg-pill: #1A2722;
+            --text-main: #F2EFE9;
+            --text-muted: #9AA8A0;
+            --emerald: #4CA683;
+            --emerald-hover: #5DB794;
+            --on-emerald: #0E1512;
+            --brass: #D4AF6A;
+            --stone-stripe: #6B7871;
+            --border-color: #24332C;
+            --border-strong: #34493F;
+            --topbar-bg: rgba(14, 21, 18, 0.88);
+            --bottomnav-bg: rgba(21, 31, 27, 0.95);
+
+            --icon-bg-aktif: rgba(76, 166, 131, 0.14);
+            --icon-bg-calisma: rgba(212, 175, 106, 0.14);
+            --icon-bg-gecmis: rgba(107, 120, 113, 0.16);
+
+            --shadow-topbar: 0 6px 22px rgba(0, 0, 0, 0.35);
+            --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.22);
+            --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.38);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease; }
-        
-        /* Mor link rengini engelleme */
-        a, a:visited, a:hover, a:active { color: inherit; text-decoration: none; outline: none; }
+        /* =========================================================
+           2. SIFIR YATAY KAYMA & TEMEL YAPI
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        body { 
-            background-color: var(--bg-edge); 
-            color: var(--text-light); 
-            font-family: 'Lora', serif; 
-            line-height: 1.8; 
-            padding: 25px 15px 100px 15px; 
-            overflow-x: hidden; 
-            position: relative;
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 200ms ease, color 200ms ease;
         }
 
-        /* RADYAL DERİNLİK & DOKU */
-        body::before {
-            content: ""; position: fixed; inset: 0; z-index: -4;
-            background: radial-gradient(circle at 50% 20%, var(--bg-center) 0%, var(--bg-edge) 85%);
-        }
-        body::after {
-            content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        h1, h2, h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            color: var(--text-main);
+            letter-spacing: -0.015em;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
-        /* GÜNEŞ IŞIKLARI (BOKEH) */
-        .bokeh {
-            position: fixed; border-radius: 50%; filter: blur(55px); z-index: -2;
-            animation: float 20s ease-in-out infinite alternate; opacity: 0.5; pointer-events: none;
-        }
-        .b1 { width: 400px; height: 400px; background: rgba(229, 193, 120, 0.1); top: -100px; left: 10%; }
-        .b2 { width: 500px; height: 500px; background: rgba(129, 199, 132, 0.08); top: 30%; right: -150px; animation-delay: -5s; }
-        .b3 { width: 350px; height: 350px; background: rgba(229, 193, 120, 0.08); bottom: -50px; left: 30%; animation-delay: -10s; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, 40px) scale(1.08); }
-            100% { transform: translate(-20px, 20px) scale(0.95); }
+        p, span, a, button {
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
-        /* HAVADAN SÜZÜLEN YAPRAKLAR */
-        .garden-breeze { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .falling-leaf {
-            position: absolute; color: var(--accent-main); top: -10%; font-size: 1.5rem;
-            opacity: 0; animation: fall linear infinite;
-        }
-        @keyframes fall {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.45; }
-            85% { opacity: 0.45; }
-            100% { transform: translate(120px, 110vh) rotate(360deg); opacity: 0; }
-        }
-        .fl-1 { left: 15%; font-size: 1.2rem; animation-duration: 16s; animation-delay: 1s; }
-        .fl-2 { left: 45%; font-size: 1.6rem; animation-duration: 19s; animation-delay: 4s; }
-        .fl-3 { left: 75%; font-size: 1.1rem; animation-duration: 14s; animation-delay: 2s; }
-        .fl-4 { left: 90%; font-size: 1.4rem; animation-duration: 18s; animation-delay: 8s; }
-
-        /* TEMA DEĞİŞTİRME BUTONU */
-        .theme-toggle-btn {
-            position: absolute; top: 15px; right: 15px;
-            background: var(--card-bg); border: 1.5px solid var(--text-gold); color: var(--text-gold);
-            border-radius: 50%; cursor: pointer; z-index: 100;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 44px; height: 44px;
-            display: grid; place-items: center; font-size: 1.15rem; transition: all 0.3s ease;
-        }
-        .theme-toggle-btn:hover { transform: scale(1.08); background: var(--text-gold); color: var(--bg-edge); }
-
-        .container { max-width: 960px; margin: 0 auto; position: relative; z-index: 2; padding-top: 15px; }
-
-        /* BAŞLIKLAR */
-        header { text-align: center; margin-bottom: 28px; display: flex; flex-direction: column; align-items: center; }
-        .header-top-tag { font-size: 0.8rem; color: var(--text-gold); letter-spacing: 3px; text-transform: uppercase; font-weight: 800; margin-bottom: 8px; }
-        h1 { font-family: 'Cinzel', serif; font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 900; color: var(--heading-color); letter-spacing: 3px; margin-bottom: 14px; text-shadow: 0 4px 18px rgba(0,0,0,0.25); text-transform: uppercase; line-height: 1.2; }
-        [data-theme="light"] h1 { text-shadow: none; }
-        .badge-gonullu { display: inline-block; background: var(--card-bg); backdrop-filter: blur(5px); border: 1.5px solid var(--text-gold); color: var(--text-gold); padding: 7px 26px; border-radius: 30px; font-size: 0.88rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-
-        /* YATAY KOMPAKT ANA SEKMELER */
-        .ana-sekme-container { 
-            display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 12px; margin-bottom: 32px; padding: 0 10px; flex-wrap: wrap;
-        }
-        .ana-sekme-btn { 
-            background: var(--card-bg); backdrop-filter: blur(5px); 
-            border: 1.5px solid var(--text-gold); color: var(--text-gold); padding: 11px 24px; border-radius: 30px; 
-            font-family: 'Cinzel', serif; font-size: 0.92rem; cursor: pointer; transition: all 0.3s ease; 
-            font-weight: 700; box-shadow: 0 5px 15px rgba(0,0,0,0.15); display: inline-flex; align-items: center; gap: 8px;
-        }
-        .ana-sekme-btn:hover { transform: translateY(-2px); border-color: var(--heading-color); }
-        .ana-sekme-btn.aktif { background: var(--text-gold); color: #08160c; box-shadow: 0 0 18px rgba(229, 193, 120, 0.4); font-weight: 900; }
-        [data-theme="light"] .ana-sekme-btn.aktif { color: #ffffff; }
-
-        /* GÜNÜN HADÎSİ KARTI VE ALTIN ZERRELER */
-        .gunun-hadisi-karti {
-            width: 94%; max-width: 600px; margin: 5px auto 45px auto;
-            background: var(--hadis-bg);
-            border: 1.5px solid var(--text-gold); border-radius: 20px; padding: 20px 18px 18px 18px;
-            position: relative; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
-            text-align: center; overflow: hidden;
-        }
-        .gunun-hadisi-karti::before { content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border: 1px solid var(--line-color); border-radius: 15px; pointer-events: none; z-index: 2; }
-        
-        /* Altın Işık Zerreleri (Nur Efekti) */
-        .altin-zerreler { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-        .zerre {
-            position: absolute; background: radial-gradient(circle, #fff8e7 0%, var(--text-gold) 60%, transparent 100%);
-            border-radius: 50%; opacity: 0.4; animation: zerreSuzulus 9s infinite ease-in-out;
-        }
-        .zerre:nth-child(1) { left: 15%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: 0s; }
-        .zerre:nth-child(2) { left: 35%; width: 8px; height: 8px; animation-duration: 11s; animation-delay: 2s; }
-        .zerre:nth-child(3) { left: 65%; width: 5px; height: 5px; animation-duration: 9s; animation-delay: 1s; }
-        .zerre:nth-child(4) { left: 85%; width: 7px; height: 7px; animation-duration: 12s; animation-delay: 3s; }
-        @keyframes zerreSuzulus {
-            0% { top: 105%; transform: translateX(0) scale(0.8); opacity: 0; }
-            50% { opacity: 0.55; transform: translateX(12px) scale(1.1); }
-            100% { top: -10%; transform: translateX(-10px) scale(0.8); opacity: 0; }
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .hadis-ust-sirali-alan { display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative; z-index: 3; margin-bottom: 14px; padding: 0 8px; }
-        .hat-rozet { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #0d2815 0%, #051309 90%); border: 1.5px solid #e5c178; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); display: grid; place-items: center; position: relative; flex-shrink: 0; }
-        .hat-rozet span { display: block; line-height: 1; text-align: center; font-family: 'Amiri', serif; font-weight: 700; color: #e5c178; }
-        .hat-allah span { font-size: 1.5rem; transform: translateY(2px); }
-        .hat-muhammed span { font-size: 1.1rem; transform: translateY(3px); }
-        
-        .hadis-baslik-sarici { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 12px; background: rgba(8, 22, 12, 0.85); border: 1px solid rgba(229, 193, 120, 0.5); border-radius: 20px; margin: 0 4px; }
-        [data-theme="light"] .hadis-baslik-sarici { background: #122e18; }
-        .hadis-baslik-sarici span { font-family: 'Cinzel', serif; font-size: clamp(0.62rem, 2.3vw, 0.78rem); font-weight: 800; letter-spacing: 1px; color: #e5c178; text-transform: uppercase; white-space: nowrap; }
-        .hadis-baslik-sarici i { color: #e5c178; font-size: 0.6rem; }
-        
-        .hadis-arapca { font-family: 'Amiri', serif; font-size: clamp(1.3rem, 4.5vw, 1.65rem); line-height: 1.85; color: var(--heading-color); direction: rtl; margin-bottom: 8px; padding: 0 6px; font-weight: 700; position: relative; z-index: 3; }
-        .hadis-ayrac { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px auto 10px auto; max-width: 180px; position: relative; z-index: 3; }
-        .hadis-ayrac .cizgi { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--text-gold), transparent); }
-        .hadis-ayrac .nokta { width: 4px; height: 4px; background: var(--text-gold); transform: rotate(45deg); }
-        .hadis-turkce { font-family: 'Lora', serif; font-size: clamp(0.95rem, 3.2vw, 1.05rem); line-height: 1.65; color: var(--text-light); font-style: italic; margin-bottom: 10px; padding: 0 8px; position: relative; z-index: 3; }
-        .hadis-kaynak { font-size: 0.8rem; color: var(--text-gold); font-weight: 700; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 5px; position: relative; z-index: 3; }
-
-        /* EĞİTİM KAMPLARI BÖLÜM BAŞLIĞI */
-        .bolum-basligi-sarici { text-align: center; margin: 10px auto 25px auto; position: relative; z-index: 2; }
-        .bolum-basligi {
-            display: inline-flex; align-items: center; gap: 12px;
-            font-family: 'Cinzel', serif; font-size: clamp(1.35rem, 4vw, 1.75rem);
-            color: var(--text-gold); font-weight: 800; letter-spacing: 2px;
-            text-transform: uppercase; padding-bottom: 10px;
-            border-bottom: 1.5px solid var(--line-color);
-        }
-        .bolum-basligi i { font-size: 1.1rem; opacity: 0.85; }
-
-        /* ZARİF TIMELINE & KAMP LEVHALARI (SADECE İSİM) */
-        .timeline { position: relative; max-width: 850px; margin: 0 auto; padding: 15px 0; }
-        .timeline::after { content: ''; position: absolute; width: 3px; background-color: var(--line-color); top: 10px; bottom: 10px; left: 50%; transform: translateX(-50%); border-radius: 2px; z-index: 0; }
-        
-        .container-box { padding: 12px 35px; position: relative; width: 50%; box-sizing: border-box; z-index: 2; margin-bottom: 16px; }
-        .container-box::before { content: ''; position: absolute; width: 30px; height: 2px; background-color: var(--line-color); top: 50%; transform: translateY(-50%); z-index: 0; }
-        .left { left: 0; } .right { left: 50%; }
-        .left::before { right: 5px; } .right::before { left: 5px; }
-        
-        .container-box::after { content: ''; position: absolute; width: 14px; height: 14px; background-color: var(--bg-edge); border: 2.5px solid var(--text-gold); top: 50%; transform: translateY(-50%); border-radius: 50%; z-index: 1; transition: all 0.3s ease; }
-        .left::after { right: -7px; } .right::after { left: -7px; }
-        .container-box:hover::after { transform: translateY(-50%) scale(1.35); background-color: var(--text-gold); box-shadow: 0 0 12px var(--text-gold); }
-        
-        /* Zarif Ahşap/Altın Levha Görünümü */
-        .content.kamp-levha {
-            padding: 22px 26px; background-color: var(--card-bg); backdrop-filter: blur(8px);
-            position: relative; border: 1.5px solid var(--line-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-            display: flex; align-items: center; justify-content: space-between; gap: 15px;
-            border-radius: 16px; transition: all 0.3s ease;
-        }
-        .content.kamp-levha::before {
-            content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(229, 193, 120, 0.2);
-            border-radius: 12px; pointer-events: none;
-        }
-        .content.kamp-levha:hover {
-            transform: translateY(-4px); border-color: var(--text-gold);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        .kamp-levha-sol { display: flex; align-items: center; gap: 14px; }
-        .kamp-levha-ikon {
-            width: 42px; height: 42px; border-radius: 12px;
-            background: rgba(229, 193, 120, 0.12); border: 1px solid var(--line-color);
-            display: grid; place-items: center; color: var(--text-gold); font-size: 1.15rem; flex-shrink: 0;
-        }
-        .content.kamp-levha h3 {
-            margin: 0; font-size: 1.3rem; color: var(--heading-color);
-            line-height: 1.3; font-weight: 800; font-family: 'Cinzel', serif;
-        }
-        .kamp-levha-ok {
-            width: 34px; height: 34px; border-radius: 50%;
-            border: 1px solid var(--line-color); display: grid; place-items: center;
-            color: var(--text-gold); font-size: 0.9rem; flex-shrink: 0; transition: all 0.3s ease;
-        }
-        .content.kamp-levha:hover .kamp-levha-ok {
-            background: var(--text-gold); color: #08160c; transform: translateX(3px);
+        button {
+            font-family: inherit;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
         }
 
-        /* STATİK SAYFALAR (HAKKIMIZDA & İLETİŞİM) */
-        .static-box {
-            background: var(--card-bg); border: 1.5px solid var(--line-color);
-            border-radius: 20px; padding: 38px 30px; margin: 0 auto; max-width: 680px;
-            text-align: center; font-size: 1.05rem; color: var(--text-light); line-height: 1.8;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.25); backdrop-filter: blur(10px);
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--emerald);
+            outline-offset: 2px;
         }
-        .static-box strong { color: var(--text-gold); font-family: 'Cinzel', serif; font-size: 1.25rem; letter-spacing: 1px; }
-        
-        /* ZARİF TELEGRAM BUTONU */
-        .btn-telegram-zarif {
-            background: rgba(229, 193, 120, 0.1);
-            color: var(--text-gold) !important;
-            font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.92rem; 
-            padding: 11px 26px; border-radius: 30px; border: 1.5px solid var(--text-gold);
-            display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
-            transition: all 0.3s ease; letter-spacing: 1px;
-        }
-        .btn-telegram-zarif i { font-size: 1.15rem; }
-        .btn-telegram-zarif:hover {
-            background: var(--text-gold); color: #08160c !important;
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(229, 193, 120, 0.3);
-        }
-        [data-theme="light"] .btn-telegram-zarif:hover { color: #ffffff !important; }
 
-        /* NİYET POPUP */
-        #welcomeModal { position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: var(--modal-overlay); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 15px; }
-        .welcome-content { background: var(--hadis-bg); padding: 45px 35px; border: 2px solid var(--text-gold); border-radius: 20px; text-align: center; max-width: 620px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
-        .welcome-title { font-family: 'Cinzel', serif; color: var(--text-gold); font-size: 1.65rem; font-weight: 900; margin-bottom: 18px; border-bottom: 1px dashed var(--line-color); padding-bottom: 14px; }
-        .arabic-text { font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--heading-color); line-height: 1.6; margin: 20px 0 12px 0; }
-        .turkish-text { font-style: italic; color: var(--text-light); font-size: 1.05rem; margin-bottom: 24px; opacity: 0.9; }
-        .niyet-kutusu { background: rgba(229, 193, 120, 0.08); border-left: 3px solid var(--text-gold); border-right: 3px solid var(--text-gold); padding: 14px 18px; margin: 0 auto 26px auto; border-radius: 10px; font-style: italic; color: var(--text-light); font-size: 1rem; line-height: 1.6; }
-        .accept-btn { background-color: var(--text-gold); color: #08160c; font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.05rem; padding: 14px 36px; border: none; border-radius: 40px; cursor: pointer; transition: all 0.3s ease; letter-spacing: 1px; }
-        [data-theme="light"] .accept-btn { color: #ffffff; }
-        .accept-btn:hover { transform: translateY(-3px); opacity: 0.95; }
+        .container {
+            width: 100%;
+            max-width: 980px;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
 
-        /* MOBİL ALT NAVİGASYON & UYUM */
-        .mobil-alt-nav { display:none; }
+        /* =========================================================
+           3. SABİT CAM EFEKTLİ ÜST BAR (STICKY & SCROLL DUYARLI)
+           ========================================================= */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            width: 100%;
+            max-width: 100%;
+            background-color: var(--topbar-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 200ms ease,
+                        border-color 200ms ease,
+                        box-shadow 200ms ease;
+        }
+
+        .topbar.is-scrolled {
+            box-shadow: var(--shadow-topbar);
+            border-bottom-color: var(--border-strong);
+        }
+
+        .topbar-inner {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-width: 0;
+            transition: height 200ms ease;
+        }
+
+        .topbar.is-scrolled .topbar-inner {
+            height: 54px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 0;
+            flex-shrink: 1;
+            padding: 4px 0;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: var(--emerald);
+            color: var(--on-emerald);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: background-color 200ms ease, color 200ms ease;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .nav-tab {
+            position: relative;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: background-color 180ms ease, color 180ms ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+            background-color: var(--bg-pill);
+        }
+
+        .nav-tab.active {
+            color: var(--emerald);
+            background-color: var(--icon-bg-aktif);
+            font-weight: 600;
+        }
+
+        .nav-tab.active::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 3px;
+            height: 2px;
+            border-radius: 2px;
+            background-color: var(--emerald);
+        }
+
+        /* Sadece İkonlu Yuvarlak Tek Tema Butonu */
+        .theme-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--brass);
+            display: inline-grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: background-color 180ms ease,
+                        border-color 180ms ease,
+                        color 180ms ease,
+                        transform 180ms ease;
+        }
+
+        .theme-icon-btn:hover {
+            border-color: var(--border-strong);
+            background-color: var(--bg-pill);
+        }
+
+        .theme-icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================================
+           4. ANA İÇERİK & ORTALANMIŞ HERO ALANI
+           ========================================================= */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 42px 0 64px;
+        }
+
+        .tab-panel {
+            display: none;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: panelFade 180ms ease;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.15rem, 6vw, 3.35rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: 0.02em;
+            margin-bottom: 12px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background-color: var(--icon-bg-calisma);
+            border: 1px solid var(--border-color);
+            color: var(--brass);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            max-width: 100%;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            max-width: 560px;
+        }
+
+        /* =========================================================
+           5. FİLTRE ÇUBUĞU VE OTOMATİK SAYAÇLAR
+           ========================================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 36px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            max-width: 100%;
+            transition: background-color 180ms ease,
+                        border-color 180ms ease,
+                        color 180ms ease;
+        }
+
+        .filter-pill:hover {
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+
+        .filter-pill.active {
+            background-color: var(--emerald);
+            color: var(--on-emerald);
+            border-color: var(--emerald);
+        }
+
+        .filter-count {
+            font-size: 0.78rem;
+            opacity: 0.85;
+        }
+
+        /* =========================================================
+           6. BÖLÜMLER VE KART MİMARİSİ
+           ========================================================= */
+        .catalog-section {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            margin-bottom: 38px;
+        }
+
+        .catalog-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.42rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        /* Boş Aktif Kamp Bilgilendirme Kartı */
+        .empty-active-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-left: 3px solid var(--emerald);
+            border-radius: 14px;
+            padding: 20px 22px;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        .empty-active-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--icon-bg-aktif);
+            color: var(--emerald);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Çalışma ve Kamp Kartları */
+        .work-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left-width: 3px;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            transition: transform 180ms ease,
+                        border-color 180ms ease,
+                        background-color 180ms ease,
+                        box-shadow 180ms ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        /* Duruma Göre 3px Sol Kenar Şeridi */
+        .work-card.durum-aktif {
+            border-left-color: var(--emerald);
+        }
+
+        .work-card.durum-calisma {
+            border-left-color: var(--brass);
+        }
+
+        /* Geçmiş Kamplar için Arşiv Arka Plan Tonu */
+        .work-card.durum-gecmis {
+            background-color: var(--card-archive-bg);
+            border-left-color: var(--stone-stripe);
+        }
+
+        .card-main {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 18px;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            min-width: 0;
+        }
+
+        .card-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .durum-aktif .card-icon-box {
+            background-color: var(--icon-bg-aktif);
+            color: var(--emerald);
+        }
+
+        .durum-calisma .card-icon-box {
+            background-color: var(--icon-bg-calisma);
+            color: var(--brass);
+        }
+
+        .durum-gecmis .card-icon-box {
+            background-color: var(--icon-bg-gecmis);
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-pill);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .durum-aktif .status-pill {
+            color: var(--emerald);
+            border-color: var(--emerald);
+            background-color: var(--icon-bg-aktif);
+        }
+
+        .durum-calisma .status-pill {
+            color: var(--brass);
+            background-color: var(--icon-bg-calisma);
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--emerald);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 1.26rem;
+            font-weight: 600;
+            line-height: 1.32;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.62;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-top: 13px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--emerald);
+            transition: transform 180ms ease;
+        }
+
+        .durum-calisma .card-cta {
+            color: var(--brass);
+        }
+
+        .work-card:hover .card-cta {
+            transform: translateX(2px);
+        }
+
+        /* =========================================================
+           7. HAKKIMIZDA VE İLETİŞİM SEKMELERİ
+           ========================================================= */
+        .info-card {
+            width: 100%;
+            max-width: 680px;
+            min-width: 0;
+            margin: 0 auto;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 34px 30px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-card h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .info-card p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+            margin-bottom: 14px;
+        }
+
+        .info-card p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pillar-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-main);
+            min-width: 0;
+        }
+
+        .pillar-item svg {
+            color: var(--brass);
+            flex-shrink: 0;
+        }
+
+        .contact-card {
+            max-width: 620px;
+            text-align: center;
+        }
+
+        .contact-card p {
+            margin-bottom: 24px;
+        }
+
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--emerald);
+            color: var(--on-emerald);
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            max-width: 100%;
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+
+        .btn-telegram:hover {
+            background-color: var(--emerald-hover);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           8. MİNİMAL FOOTER
+           ========================================================= */
+        .site-footer {
+            width: 100%;
+            max-width: 100%;
+            border-top: 1px solid var(--border-color);
+            padding: 22px 0;
+            text-align: center;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           9. MOBİL ALT MENÜ & RESPONSIVE UYUM (768px ALTI)
+           ========================================================= */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
         @media (max-width: 768px) {
-            body { padding-bottom: calc(95px + env(safe-area-inset-bottom)) !important; }
-            .ana-sekme-container { display:none !important; }
-            .mobil-alt-nav {
-                position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom));
-                height:64px; display:grid; grid-template-columns:repeat(3,1fr); align-items:stretch;
-                background: var(--card-bg); border:1.5px solid var(--text-gold); border-radius:20px;
-                box-shadow:0 10px 35px rgba(0,0,0,.5); backdrop-filter:blur(16px); z-index:1500; padding:4px;
+            body {
+                padding-bottom: calc(68px + env(safe-area-inset-bottom));
             }
-            .mobil-nav-btn { border:0; background:transparent; color: var(--text-light); opacity: 0.7; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:14px; font-family:'Cinzel',serif; font-size:.68rem; font-weight:700; cursor:pointer; transition: all 0.3s; }
-            .mobil-nav-btn i { font-size:1.1rem; }
-            .mobil-nav-btn.aktif { color: var(--text-gold); opacity: 1; background:rgba(229, 193, 120, 0.12); }
-            
-            /* Mobilde Tek Sütun Nizami Kamp Levhaları */
-            .timeline::after { left: 20px; } 
-            .container-box { width: 100%; padding-left: 50px; padding-right: 10px; margin-bottom: 14px; }
-            .left, .right { left: 0; }
-            .left::before, .right::before { left: 20px; width: 20px; }
-            .left::after, .right::after { left: 13px; }
-            .content.kamp-levha { padding: 18px 20px; }
-            .content.kamp-levha h3 { font-size: 1.15rem; }
-            
-            .static-box { padding: 28px 18px; font-size: 0.98rem; }
-            .welcome-content { padding: 30px 18px; }
-            .arabic-text { font-size: 1.9rem; }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .topbar-inner {
+                height: 58px;
+            }
+
+            .topbar.is-scrolled .topbar-inner {
+                height: 52px;
+            }
+
+            .brand {
+                font-size: 1.14rem;
+            }
+
+            main {
+                padding: 28px 0 44px;
+            }
+
+            .hero {
+                margin-bottom: 26px;
+            }
+
+            .cards-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .info-card {
+                padding: 26px 20px;
+            }
+
+            .about-pillars {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .mobile-bottom-nav {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                max-width: 100%;
+                height: calc(64px + env(safe-area-inset-bottom));
+                z-index: 120;
+                background-color: var(--bottomnav-bg);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border-color);
+                padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+            }
+
+            .mobile-nav-btn {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                border-radius: 10px;
+                font-size: 0.74rem;
+                font-weight: 600;
+                color: var(--text-muted);
+                min-width: 0;
+                transition: background-color 180ms ease, color 180ms ease;
+            }
+
+            .mobile-nav-btn.active {
+                color: var(--emerald);
+                background-color: var(--icon-bg-aktif);
+            }
         }
 
-        /* FOOTER */
-        footer { margin-top: 65px; border-top: 1px solid var(--line-color); padding-top: 35px; text-align: center; position: relative; z-index: 2; }
-        .footer-copyright { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 2px; color: var(--text-gold); font-weight: 700; text-transform: uppercase; opacity: 0.85; margin-bottom: 15px;}
-   /* TELEGRAM VURGULU BUTON */
-.telegram-vurgulu-buton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #24A1DE 0%, #1c88bd 100%);
-    color: #ffffff !important;
-    text-decoration: none;
-    padding: 14px 28px;
-    border-radius: 30px;
-    font-family: 'Cinzel', serif;
-    font-weight: 900;
-    font-size: 1rem;
-    box-shadow: 0 6px 20px rgba(36, 161, 222, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
-    transition: all 0.3s ease;
-    margin-top: 15px;
-    border: 2px solid #ffffff;
-    letter-spacing: 0.5px;
-}
-.telegram-vurgulu-buton:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 25px rgba(36, 161, 222, 0.7);
-    background: linear-gradient(135deg, #3bb4ed 0%, #24A1DE 100%);
-}
-.telegram-vurgulu-buton i {
-    font-size: 1.4rem;
-}
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
-    <!-- PWA VE UYGULAMA İKONLARI -->
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#15381a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Siyer Kampları">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-
-    <!-- SOSYAL MEDYA PAYLAŞIM GÖRÜNÜMÜ (Open Graph) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.siyerkamplari.com.tr/">
-    <meta property="og:title" content="Siyer Kampları | Gönüllü Eğitim Platformu">
-    <meta property="og:description" content="Büyüklerin ayak izlerini takip ettiğimiz dijital eğitim ve kamp platformu.">
-    <meta property="og:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg">
-
-    <!-- TWITTER / X ÖNİZLEMESİ -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Siyer Kampları | Gönüllü Eğitim Platformu">
-    <meta name="twitter:description" content="Büyüklerin ayak izlerini takip ettiğimiz dijital eğitim ve kamp platformu.">
-    <meta name="twitter:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg">
 </head>
 <body>
 
-<div class="bokeh b1"></div>
-<div class="bokeh b2"></div>
-<div class="bokeh b3"></div>
+    <!-- SABİT CAM EFEKTLİ ÜST NAVİGASYON -->
+    <header class="topbar" id="topbar">
+        <div class="container topbar-inner">
+            <button type="button" class="brand" onclick="switchTab('anasayfa')" aria-label="Siyer Kampları Ana Sayfa">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                </span>
+                <span>Siyer Kampları</span>
+            </button>
 
-<div class="garden-breeze">
-    <i class="fa-solid fa-leaf falling-leaf fl-1"></i>
-    <i class="fa-solid fa-leaf falling-leaf fl-2"></i>
-    <i class="fa-solid fa-leaf falling-leaf fl-3"></i>
-    <i class="fa-solid fa-leaf falling-leaf fl-4"></i>
-</div>
+            <nav class="desktop-nav" aria-label="Ana menü">
+                <button type="button" class="nav-tab active" data-tab="anasayfa" onclick="switchTab('anasayfa')">Ana Sayfa</button>
+                <button type="button" class="nav-tab" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">Hakkımızda</button>
+                <button type="button" class="nav-tab" data-tab="iletisim" onclick="switchTab('iletisim')">İletişim</button>
+            </nav>
 
-<div class="container">
-    <!-- TEMA DEĞİŞTİRME BUTONU -->
-    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Gece / Gündüz Teması">
-        <i class="fa-solid fa-moon" id="themeIcon"></i>
-    </button>
-
-    <header id="ana-ekran-ust">
-        <span class="eyebrow">SİYER <span aria-hidden="true">•</span> İLİM <span aria-hidden="true">•</span> AHLAK</span>
-
-        <h1>SİYER KAMPLARI</h1>
-        <div class="badge-gonullu">GÖNÜLLÜ EĞİTİM PLATFORMU</div>
+            <!-- SADECE İKONLU YUVARLAK TEK TEMA BUTONU -->
+            <button type="button" class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Gece temasına geç" title="Gece temasına geç">
+                <svg id="themeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+            </button>
+        </div>
     </header>
 
-    <!-- MASAÜSTÜ SEKMELER -->
-    <div class="ana-sekme-container">
-        <button class="ana-sekme-btn aktif" onclick="anaSekmeDegistir('kamplar')"><i class="fa-solid fa-archway"></i> Eğitim Kamplarımız</button>
-        <button class="ana-sekme-btn" onclick="anaSekmeDegistir('hakkimizda')"><i class="fa-solid fa-seedling"></i> Hakkımızda</button>
-        <button class="ana-sekme-btn" onclick="anaSekmeDegistir('iletisim')"><i class="fa-regular fa-paper-plane"></i> İletişim</button>
-    </div>
+    <!-- ANA İÇERİK -->
+    <main class="container">
 
-    <!-- 1. SEKME: KAMPLAR -->
-    <div id="kamplar-alan">
-        <!-- GÜNÜN HADÎS-İ ŞERÎFİ -->
-        <div class="gunun-hadisi-karti">
-            <div class="altin-zerreler">
-                <span class="zerre"></span><span class="zerre"></span><span class="zerre"></span><span class="zerre"></span>
+        <!-- 1. SEKME: ANA SAYFA -->
+        <section id="tab-anasayfa" class="tab-panel active" aria-label="Ana Sayfa">
+            <div class="hero">
+                <h1>SİYER KAMPLARI</h1>
+                <div class="hero-badge">GÖNÜLLÜ EĞİTİM PLATFORMU</div>
+                <p class="hero-desc">İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında.</p>
             </div>
-            <div class="hadis-ust-sirali-alan">
-                <div class="hat-rozet hat-muhammed" title="Muhammed Aleyhisselâm"><span>مُحَمَّد</span></div>
-                <div class="hadis-baslik-sarici">
-                    <i class="fa-solid fa-star-and-crescent"></i>
-                    <span>Günün Hadîs-i Şerîfi</span>
-                    <i class="fa-solid fa-star-and-crescent"></i>
+
+            <!-- FİLTRE ÇUBUĞU VE OTOMATİK SAYAÇLAR -->
+            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Çalışma filtreleri"></div>
+
+            <!-- DİNAMİK KAMP VE ÇALIŞMA BÖLÜMLERİ -->
+            <div id="catalogContainer"></div>
+        </section>
+
+        <!-- 2. SEKME: HAKKIMIZDA -->
+        <section id="tab-hakkimizda" class="tab-panel" aria-label="Hakkımızda">
+            <article class="info-card">
+                <h2>Hakkımızda</h2>
+                <p>Siyer Kampları, hiçbir ticari amaç gütmeyen, tamamen gönüllü katkılarıyla hazırlanan ve ücretsiz bilgi paylaşımını hedefleyen bir dijital eğitim platformudur.</p>
+                <p>Gayemiz, teknolojiyi klasik İslâmî ilim ve ahlak eğitimiyle buluşturarak bu yolda yürümek isteyen herkese her an erişilebilir, düzenli ve sade bir dijital kapı aralamaktır.</p>
+                <div class="about-pillars">
+                    <div class="pillar-item">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        <span>Tamamen Ücretsiz</span>
+                    </div>
+                    <div class="pillar-item">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        </svg>
+                        <span>Gönüllü Katkı</span>
+                    </div>
+                    <div class="pillar-item">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span>Her Yerden Erişim</span>
+                    </div>
                 </div>
-                <div class="hat-rozet hat-allah" title="Allah Celle Celâluhû"><span>اللّٰه</span></div>
-            </div>
+            </article>
+        </section>
 
-            <div class="hadis-arapca" id="hadisArapca">Yükleniyor...</div>
-            <div class="hadis-ayrac">
-                <span class="cizgi"></span><span class="nokta"></span><span class="cizgi"></span>
-            </div>
-            <div class="hadis-turkce" id="hadisTurkce">...</div>
-            <div class="hadis-kaynak">
-                <i class="fa-solid fa-book-open"></i> <span>Riyâzü’s-Sâlihîn</span>
-            </div>
-        </div>
-
-        <!-- EĞİTİM KAMPLARI BAŞLIĞI -->
-        <div class="bolum-basligi-sarici">
-            <h2 class="bolum-basligi">
-                <i class="fa-solid fa-archway"></i> Eğitim Kampları
-            </h2>
-        </div>
-
-        <!-- SADELEŞTİRİLMİŞ KAMP LEVHALARI -->
-        <div class="timeline" id="timelineContainer">
-            <!-- 1. KAMP: İMAM NEVEVİ -->
-            <div class="container-box left">
-                <a href="/imamnevevi" class="content kamp-levha">
-                    <div class="kamp-levha-sol">
-                        <div class="kamp-levha-ikon"><i class="fa-solid fa-book-open-reader"></i></div>
-                        <h3>İmâm Nevevî Kampı</h3>
-                    </div>
-                    <div class="kamp-levha-ok"><i class="fa-solid fa-chevron-right"></i></div>
+        <!-- 3. SEKME: İLETİŞİM -->
+        <section id="tab-iletisim" class="tab-panel" aria-label="İletişim">
+            <article class="info-card contact-card">
+                <h2>İletişim</h2>
+                <p>Kamplar ve çalışmalar hakkında soru sormak, yeni dönemlerden haberdar olmak veya önerilerinizi iletmek için bize doğrudan Telegram üzerinden ulaşabilirsiniz.</p>
+                <a href="https://t.me/Bykim1" target="_blank" rel="noopener noreferrer" class="btn-telegram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z" />
+                        <path d="M22 2 11 13" />
+                    </svg>
+                    <span>Telegram Üzerinden Mesaj Gönder (@Bykim1)</span>
                 </a>
-            </div>
+            </article>
+        </section>
 
-            <!-- 2. KAMP: SİYERDEN AHLAKA -->
-            <div class="container-box right">
-                <a href="/siyerdenahlaka" class="content kamp-levha">
-                    <div class="kamp-levha-sol">
-                        <div class="kamp-levha-ikon"><i class="fa-solid fa-compass"></i></div>
-                        <h3>Siyerden Ahlaka</h3>
-                    </div>
-                    <div class="kamp-levha-ok"><i class="fa-solid fa-chevron-right"></i></div>
-                </a>
-            </div>
+    </main>
+
+    <!-- MİNİMAL FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            &copy; 2026 SİYER KAMPLARI &bull; GÖNÜLLÜ EĞİTİM PLATFORMU
         </div>
-    </div>
-
-    <!-- 2. SEKME: HAKKIMIZDA -->
-    <div id="hakkimizda-alan" style="display: none; padding-top: 10px;">
-        <div class="static-box">
-            <i class="fa-solid fa-seedling" style="font-size: 2.2rem; color: var(--text-gold); margin-bottom: 16px; display: block;"></i>
-            <strong>Siyer Kampları Gönüllü Platformu</strong><br><br>
-            Bu platform, hiçbir ticari amaç gütmeyen, tamamen gönüllü katkılarıyla hazırlanan ve ücretsiz bilgi paylaşımını hedefleyen bir eğitim çalışmasıdır.<br><br>
-            Gayemiz, teknoloji ve eğitimi harmanlayarak, ilim ve ahlak yolunda yürümek isteyen herkese her an ulaşılabilir dijital bir kapı aralamaktır.
-        </div>
-    </div>
-
-    <!-- 3. SEKME: İLETİŞİM -->
-    <div id="iletisim-alan" style="display: none; padding-top: 10px;">
-        <div class="static-box">
-            <i class="fa-regular fa-paper-plane" style="font-size: 2.2rem; color: var(--text-gold); margin-bottom: 16px; display: block;"></i>
-            <strong>Bizimle İletişime Geçin</strong><br><br>
-            Sistem hakkında soru sormak, platformun işleyişi hakkında detaylı bilgi almak veya önerilerinizi iletmek için bize doğrudan Telegram üzerinden ulaşabilirsiniz.<br>
-         <a href="https://t.me/Bykim1" target="_blank" class="telegram-vurgulu-buton">
-    <i class="fa-brands fa-telegram"></i> Telegram Üzerinden Mesaj Gönder
-</a>
-        </div>
-    </div>
-
-    <footer>
-        <span class="footer-copyright">&copy; 2026 SİYER KAMPLARI GÖNÜLLÜ PLATFORMU</span>
     </footer>
-</div>
 
-<!-- MOBİL ALT MENÜ -->
-<nav class="mobil-alt-nav" id="mobilAltNav" aria-label="Mobil ana menü">
-    <button class="mobil-nav-btn aktif" onclick="anaSekmeDegistir('kamplar')"><i class="fa-solid fa-archway"></i><span>Kamplar</span></button>
-    <button class="mobil-nav-btn" onclick="anaSekmeDegistir('hakkimizda')"><i class="fa-solid fa-seedling"></i><span>Hakkımızda</span></button>
-    <button class="mobil-nav-btn" onclick="anaSekmeDegistir('iletisim')"><i class="fa-regular fa-paper-plane"></i><span>İletişim</span></button>
-</nav>
+    <!-- MOBİL ALT MENÜ -->
+    <nav class="mobile-bottom-nav" aria-label="Mobil ana menü">
+        <button type="button" class="mobile-nav-btn active" data-tab="anasayfa" onclick="switchTab('anasayfa')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Ana Sayfa</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Hakkımızda</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="iletisim" onclick="switchTab('iletisim')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+            </svg>
+            <span>İletişim</span>
+        </button>
+    </nav>
 
-<!-- NİYET POPUP -->
-<div id="welcomeModal">
-    <div class="welcome-content">
-        <h2 class="welcome-title">Siyer Kampları Platformu</h2>
-        <div class="arabic-text">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</div>
-        <p class="turkish-text">"Ameller (başka değil) ancak niyetlere göredir; herkesin niyeti ne ise eline geçecek odur."</p>
-        <div class="niyet-kutusu">
-            "Niyet ettim; ilim ve irfan meclislerine dijital de olsa dâhil olmaya, öğrendiğim bu güzellikleri hayatıma taşımaya ve her daim istikamet üzere kalmaya.."
-        </div>
-        <button class="accept-btn" onclick="closeWelcomeModal()">Bismillah diyerek başla</button>
-    </div>
-</div>
-
-<script>
-    // GECE / GÜNDÜZ TEMA DEĞİŞİMİ
-    function toggleTheme() {
-        const html = document.documentElement;
-        const icon = document.getElementById('themeIcon');
-        if (html.getAttribute('data-theme') === 'dark') {
-            html.setAttribute('data-theme', 'light');
-            icon.className = 'fa-solid fa-sun';
-            localStorage.setItem('siyer_merkez_theme', 'light');
-        } else {
-            html.setAttribute('data-theme', 'dark');
-            icon.className = 'fa-solid fa-moon';
-            localStorage.setItem('siyer_merkez_theme', 'dark');
-        }
-    }
-    
-    if (localStorage.getItem('siyer_merkez_theme') === 'light') {
-        document.documentElement.setAttribute('data-theme', 'light');
-        document.getElementById('themeIcon').className = 'fa-solid fa-sun';
-    }
-
-    // SEKMELER ARASI GEÇİŞ
-    function anaSekmeDegistir(sekme) {
-        const butonlar = document.querySelectorAll('.ana-sekme-btn');
-        const mobilButonlar = document.querySelectorAll('.mobil-nav-btn');
-        const alanlar = {
-            kamplar: document.getElementById('kamplar-alan'),
-            hakkimizda: document.getElementById('hakkimizda-alan'),
-            iletisim: document.getElementById('iletisim-alan')
+    <script>
+        /* =========================================================
+           MİNİMAL SVG İKON HAVUZU
+           ========================================================= */
+        const IKONLAR = {
+            konum: `
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+            `,
+            kitap: `
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            `,
+            pusula: `
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+            `,
+            yildiz: `
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+            `
         };
-        
-        butonlar.forEach(b => b.classList.remove('aktif'));
-        mobilButonlar.forEach(b => b.classList.remove('aktif'));
-        Object.values(alanlar).forEach(a => { if(a) a.style.display = 'none'; });
-        
-        if (sekme === 'kamplar') { 
-            if(butonlar[0]) butonlar[0].classList.add('aktif'); 
-            if(mobilButonlar[0]) mobilButonlar[0].classList.add('aktif');
-            alanlar.kamplar.style.display = 'block'; 
-        }
-        if (sekme === 'hakkimizda') { 
-            if(butonlar[1]) butonlar[1].classList.add('aktif'); 
-            if(mobilButonlar[1]) mobilButonlar[1].classList.add('aktif');
-            alanlar.hakkimizda.style.display = 'block'; 
-        }
-        if (sekme === 'iletisim') { 
-            if(butonlar[2]) butonlar[2].classList.add('aktif'); 
-            if(mobilButonlar[2]) mobilButonlar[2].classList.add('aktif');
-            alanlar.iletisim.style.display = 'block'; 
-        }
-        window.scrollTo({top: 0, behavior: 'smooth'});
-    }
 
-    // GÜNÜN HADİSİ LİSTESİ
-    const riyazusSalihinHavuzu = [
-        { arapca: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", turkce: "«Amellerin değeri ancak niyetlere göredir. Herkesin niyeti ne ise eline geçecek olan odur.»" },
-        { arapca: "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ", turkce: "«Sana şüphe veren şeyleri bırak ve sana şüphe vermeyen şeyleri al.»" },
-        { arapca: "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأخيهِ مَا يُحِبُّ لِنَفْسِهِ", turkce: "«Sizden her biriniz, kendi nefsi için sevip arzuladığı şeyleri, mümin kardeşi için de sevip arzu etmedikçe iman etmiş olmaz.»" },
-        { arapca: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْراً أَوْ لِيَصْمُتْ", turkce: "«Allah'a ve ahiret gününe iman eden bir kimse, ya hayır söylesin ya da sussun.»" },
-        { arapca: "الطَّهُورِ شَطْرُ الإِيمَانِ، وَأَلْحَمْدُ لِلَّهِ تَمْلَأُ المِيزَانَ", turkce: "«Temizlik imanın yarısıdır. Elhamdülillah sözü mizanı (teraziyi) doldurur.»" },
-        { arapca: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", turkce: "«Müslüman, elinden ve dilinden diğer Müslümanların güvende olduğu kimsedir.»" }
-    ];
+        /* =========================================================
+           TEK MERKEZLİ KAMP VE ÇALIŞMA YÖNETİM LİSTESİ (CALISMALAR)
+           ---------------------------------------------------------
+           Yeni bir kamp veya çalışma eklemek için bu listeye yeni bir
+           obje eklemeniz yeterlidir:
+           - durum: "aktif"   -> Aktif Kamplar
+           - durum: "calisma" -> Diğer Çalışmalar
+           - durum: "gecmis"  -> Geçmiş Kamplar (Arşiv)
+           - ikonAnahtari: "konum" | "kitap" | "pusula" | "yildiz"
+           ========================================================= */
+        const CALISMALAR = [
+            /* YENİ AKTİF KAMP BAŞLADIĞINDA AŞAĞIDAKİ YORUMU KALDIRIP DÜZENLEYEBİLİRSİNİZ:
+            {
+                baslik: "Yeni Dönem Siyer Kampı",
+                aciklama: "Günlük kısa okumalar, özet notlar ve değerlendirme soruları ile devam eden dönem kampı.",
+                url: "/yenikamp/",
+                durum: "aktif",
+                etiket: "Devam Ediyor",
+                ikonAnahtari: "yildiz",
+                disBaglanti: false
+            },
+            */
+            {
+                baslik: "Sahabeyi Tanı (82 İl 82 Sahabe)",
+                aciklama: "Türkiye'nin dört bir yanıyla eşleştirilen sahabe hayatlarını ve hatıralarını keşfedeceğiniz gönüllü çalışma.",
+                url: "https://sahabeyitani.vercel.app/#/home",
+                durum: "calisma",
+                etiket: "Çalışma",
+                ikonAnahtari: "konum",
+                disBaglanti: true
+            },
+            {
+                baslik: "İmâm Nevevî Kampı",
+                aciklama: "İmâm Nevevî'nin hayatı, ilim anlayışı ve eserleri ekseninde hazırlanan kamp içerikleri ve okumalar.",
+                url: "/imamnevevi/",
+                durum: "gecmis",
+                etiket: "Arşiv",
+                ikonAnahtari: "kitap",
+                disBaglanti: false
+            },
+            {
+                baslik: "Siyerden Ahlaka",
+                aciklama: "Siyer-i Nebî'den günlük hayata taşınacak ahlaki prensipler, ders özetleri ve değerlendirme soruları.",
+                url: "/siyerdenahlaka/",
+                durum: "gecmis",
+                etiket: "Arşiv",
+                ikonAnahtari: "pusula",
+                disBaglanti: false
+            }
+        ];
 
-    function gununHadisiniGoster() {
-        const bugun = new Date();
-        const baslangic = new Date(bugun.getFullYear(), 0, 0);
-        const index = Math.floor((bugun - baslangic) / (1000 * 60 * 60 * 24)) % riyazusSalihinHavuzu.length;
-        document.getElementById('hadisArapca').innerText = riyazusSalihinHavuzu[index].arapca;
-        document.getElementById('hadisTurkce').innerText = riyazusSalihinHavuzu[index].turkce;
-    }
+        let activeFilter = "tumu";
 
-    function closeWelcomeModal() {
-        document.getElementById('welcomeModal').style.display = 'none';
-        document.body.style.overflow = 'auto';
-        sessionStorage.setItem('siyer_niyet_okundu', 'true');
-    }
+        /* =========================================================
+           TEMA YÖNETİMİ ('kagit' <-> 'gece') - SADECE İKON
+           ========================================================= */
+        const AY_IKONU = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
+        const GUNES_IKONU = '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />';
 
-    document.addEventListener('DOMContentLoaded', () => {
-        gununHadisiniGoster();
-        if (sessionStorage.getItem('siyer_niyet_okundu') === 'true') {
-            document.getElementById('welcomeModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        } else {
-            document.body.style.overflow = 'hidden';
+        function applyTheme(theme) {
+            const safeTheme = theme === "gece" ? "gece" : "kagit";
+            document.documentElement.setAttribute("data-theme", safeTheme);
+
+            const metaTheme = document.getElementById("themeColorMeta");
+            if (metaTheme) {
+                metaTheme.setAttribute("content", safeTheme === "gece" ? "#0E1512" : "#F7F3EB");
+            }
+
+            const btnEl = document.getElementById("themeToggleBtn");
+            const svgEl = document.getElementById("themeIconSvg");
+
+            if (safeTheme === "gece") {
+                svgEl.innerHTML = GUNES_IKONU;
+                btnEl.setAttribute("aria-label", "Aydınlık temaya geç");
+                btnEl.setAttribute("title", "Aydınlık temaya geç");
+            } else {
+                svgEl.innerHTML = AY_IKONU;
+                btnEl.setAttribute("aria-label", "Gece temasına geç");
+                btnEl.setAttribute("title", "Gece temasına geç");
+            }
+
+            try {
+                localStorage.setItem("siyer_portal_theme", safeTheme);
+            } catch (err) {
+                // Depolama erişimi kısıtlıysa sessizce devam et
+            }
         }
-    });
-</script>
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            applyTheme(current === "gece" ? "kagit" : "gece");
+        }
+
+        /* =========================================================
+           SEKMELER ARASI SENKRON GEÇİŞ
+           ========================================================= */
+        function switchTab(tabKey) {
+            document.querySelectorAll(".tab-panel").forEach((panel) => {
+                panel.classList.toggle("active", panel.id === `tab-${tabKey}`);
+            });
+
+            document.querySelectorAll("[data-tab]").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* =========================================================
+           FİLTRELER VE OTOMATİK SAYAÇLAR
+           ========================================================= */
+        function renderFilters() {
+            const aktifCount = CALISMALAR.filter((i) => i.durum === "aktif").length;
+            const calismaCount = CALISMALAR.filter((i) => i.durum === "calisma").length;
+            const gecmisCount = CALISMALAR.filter((i) => i.durum === "gecmis").length;
+
+            const filters = [
+                { key: "tumu", label: "Tümü", count: CALISMALAR.length },
+                { key: "aktif", label: "Aktif Kamplar", count: aktifCount },
+                { key: "calisma", label: "Çalışmalar", count: calismaCount },
+                { key: "gecmis", label: "Geçmiş Kamplar", count: gecmisCount }
+            ];
+
+            const filterBar = document.getElementById("filterBar");
+            filterBar.innerHTML = filters
+                .map((f) => `
+                    <button
+                        type="button"
+                        class="filter-pill ${activeFilter === f.key ? "active" : ""}"
+                        onclick="setFilter('${f.key}')"
+                        role="tab"
+                        aria-selected="${activeFilter === f.key ? "true" : "false"}"
+                    >
+                        <span>${f.label}</span>
+                        <span class="filter-count">(${f.count})</span>
+                    </button>
+                `)
+                .join("");
+        }
+
+        function setFilter(filterKey) {
+            activeFilter = filterKey;
+            renderFilters();
+            renderCatalog();
+        }
+
+        /* =========================================================
+           KART ŞABLONU VE BÖLÜMLERİN ÇİZİMİ
+           ========================================================= */
+        function buildCard(item) {
+            const targetAttr = item.disBaglanti ? ' target="_blank" rel="noopener noreferrer"' : "";
+            const isLive = item.durum === "aktif";
+            const isStudy = item.durum === "calisma";
+
+            const liveDot = isLive ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+            const ctaText = isStudy ? "İncele ↗" : "Kampa Git →";
+            const iconSvg = IKONLAR[item.ikonAnahtari] || IKONLAR.kitap;
+
+            return `
+                <a href="${item.url}"${targetAttr} class="work-card durum-${item.durum}">
+                    <div class="card-main">
+                        <div class="card-top">
+                            <span class="card-icon-box" aria-hidden="true">${iconSvg}</span>
+                            <span class="status-pill">${liveDot}${item.etiket}</span>
+                        </div>
+                        <h3 class="card-title">${item.baslik}</h3>
+                        <p class="card-desc">${item.aciklama}</p>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="card-cta">${ctaText}</span>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderCatalog() {
+            const aktifList = CALISMALAR.filter((i) => i.durum === "aktif");
+            const calismaList = CALISMALAR.filter((i) => i.durum === "calisma");
+            const gecmisList = CALISMALAR.filter((i) => i.durum === "gecmis");
+
+            let html = "";
+
+            // 1. Aktif Kamplar (İlgili filtredeyken her zaman görünür; boşsa sakin bilgilendirme kartı gösterir)
+            if (activeFilter === "tumu" || activeFilter === "aktif") {
+                const aktifContent = aktifList.length > 0
+                    ? `<div class="cards-grid">${aktifList.map(buildCard).join("")}</div>`
+                    : `
+                        <div class="empty-active-card" role="status">
+                            <span class="empty-active-icon" aria-hidden="true">${IKONLAR.yildiz}</span>
+                            <span>Yeni kamp aktif olduğunda burada yayınlanacak.</span>
+                        </div>
+                    `;
+
+                html += `
+                    <div class="catalog-section">
+                        <h2 class="section-title">Aktif Kamplar</h2>
+                        ${aktifContent}
+                    </div>
+                `;
+            }
+
+            // 2. Diğer Çalışmalar
+            if ((activeFilter === "tumu" || activeFilter === "calisma") && calismaList.length > 0) {
+                html += `
+                    <div class="catalog-section">
+                        <h2 class="section-title">Diğer Çalışmalar</h2>
+                        <div class="cards-grid">${calismaList.map(buildCard).join("")}</div>
+                    </div>
+                `;
+            }
+
+            // 3. Geçmiş Kamplar (Arşiv Tonlu Kartlar)
+            if ((activeFilter === "tumu" || activeFilter === "gecmis") && gecmisList.length > 0) {
+                html += `
+                    <div class="catalog-section">
+                        <h2 class="section-title">Geçmiş Kamplar</h2>
+                        <div class="cards-grid">${gecmisList.map(buildCard).join("")}</div>
+                    </div>
+                `;
+            }
+
+            document.getElementById("catalogContainer").innerHTML = html;
+        }
+
+        /* =========================================================
+           ÜST ŞERİT KAYDIRMA EFEKTİ & BAŞLATMA
+           ========================================================= */
+        function handleTopbarScroll() {
+            const topbar = document.getElementById("topbar");
+            if (!topbar) return;
+            topbar.classList.toggle("is-scrolled", window.scrollY > 12);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let savedTheme = "kagit";
+            try {
+                const stored = localStorage.getItem("siyer_portal_theme");
+                if (stored === "gece" || stored === "kagit") {
+                    savedTheme = stored;
+                }
+            } catch (err) {
+                savedTheme = "kagit";
+            }
+
+            applyTheme(savedTheme);
+            renderFilters();
+            renderCatalog();
+            handleTopbarScroll();
+
+            window.addEventListener("scroll", handleTopbarScroll, { passive: true });
+        });
+    </script>
 </body>
 </html>
