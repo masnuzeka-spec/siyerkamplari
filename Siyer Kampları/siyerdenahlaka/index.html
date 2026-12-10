@@ -5,24 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siyerden Ahlâka - 2026</title>
     <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2c2117">
+    <meta name="theme-color" content="#2c2117">
 
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Siyerden Ahlâka">
-<link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Siyerden Ahlâka">
+    <link rel="apple-touch-icon" href="icon-192.png">
 
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then(reg => console.log('Uygulama Motoru Hazır!'))
-        .catch(err => console.log('Motor Hatası:', err));
-    });
-  }
-</script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Uygulama Motoru Hazır!'))
+            .catch(err => console.log('Motor Hatası:', err));
+        });
+      }
+    </script>
+
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,700&display=swap" rel="stylesheet">
-    
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
@@ -48,12 +48,46 @@
             overflow-x: hidden; transition: background 0.5s ease; 
         }
 
-        header { text-align: center; padding: 50px 20px 30px; background: radial-gradient(circle at center, rgba(0,0,0,0.5) 0%, transparent 80%); margin-bottom: 20px; }
+        /* SABİT SOL ÜST SİYER KAMPLARI DÖNÜŞ BUTONU */
+        .siyer-don-btn {
+            position: fixed;
+            top: calc(16px + env(safe-area-inset-top));
+            left: 16px;
+            z-index: 1400;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 185, 115, 0.65);
+            color: var(--text-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        color 0.2s ease,
+                        border-color 0.2s ease;
+        }
+        .siyer-don-btn:hover {
+            background: var(--text-gold);
+            color: var(--bg-color-1);
+            border-color: var(--text-gold);
+            transform: translateY(-1px);
+        }
+
+        header { text-align: center; padding: 72px 20px 30px; background: radial-gradient(circle at center, rgba(0,0,0,0.5) 0%, transparent 80%); margin-bottom: 20px; }
         header h1 { font-family: 'Cinzel', serif; color: var(--text-gold); font-size: 3.5rem; margin: 0; text-shadow: 0 4px 15px rgba(0,0,0,0.9); letter-spacing: 2px; }
         .hashtag { display: block; font-family: 'Lora', serif; font-size: 1.3rem; color: #fff; font-style: italic; margin-top: 12px; letter-spacing: 1.5px; text-shadow: 0 0 12px var(--text-gold); }
         header p { font-size: 1.2rem; color: #d1bfae; margin-top: 15px; letter-spacing: 3px; text-transform: uppercase; }
 
-        .theme-toggle-btn { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.4); color: var(--text-gold); border: 1px solid var(--text-gold); padding: 8px 15px; border-radius: 20px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: bold; transition: all 0.3s ease; z-index: 100; }
+        .theme-toggle-btn { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; background: rgba(0,0,0,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text-gold); border: 1px solid rgba(226, 185, 115, 0.65); padding: 8px 15px; border-radius: 999px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: bold; transition: all 0.25s ease; z-index: 1400; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
         .theme-toggle-btn:hover { background: var(--text-gold); color: var(--bg-color-1); }
 
         .ana-sekme-container { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; padding: 0 20px; }
@@ -92,7 +126,8 @@
         .progress-bar-bg { background-color: rgba(0, 0, 0, 0.5); border: 1px solid rgba(226, 185, 115, 0.3); border-radius: 10px; height: 10px; width: 100%; overflow: hidden; }
         .progress-bar-fill { background: linear-gradient(90deg, #8a6327, var(--text-gold), #fff2cd); height: 100%; width: 0%; border-radius: 10px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
 
-        #welcomeModal { position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: var(--modal-overlay); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; }
+        /* AÇILIR NİYET PENCERESİ: VARSAYILAN OLARAK GİZLİ, SADECE İLK GİRİŞTE AÇILIR */
+        #welcomeModal { position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: var(--modal-overlay); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; }
         .welcome-content { background: linear-gradient(145deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%); padding: 40px; border: 2px solid var(--text-gold); border-radius: 15px; text-align: center; max-width: 600px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.9); animation: zoomIn 0.6s ease-out; }
         .welcome-title { font-family: 'Cinzel', serif; color: var(--text-gold); font-size: 2rem; margin-top: 0; margin-bottom: 20px; border-bottom: 1px dashed rgba(226, 185, 115, 0.4); padding-bottom: 15px; }
         .arabic-text { font-size: 2rem; color: #fff; line-height: 1.6; margin: 20px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
@@ -101,7 +136,7 @@
         .accept-btn { background-color: var(--text-gold); color: #1a120b; font-family: 'Cinzel', serif; font-weight: bold; font-size: 1.1rem; padding: 12px 25px; border: none; border-radius: 25px; cursor: pointer; transition: all 0.3s ease; }
         .accept-btn:hover { transform: scale(1.05); background-color: #fff; }
 
-        .modal-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: var(--modal-overlay); backdrop-filter: blur(5px); animation: fadeIn 0.4s; }
+        .modal-overlay { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: var(--modal-overlay); backdrop-filter: blur(5px); animation: fadeIn 0.4s; }
         .modal-content { background: linear-gradient(145deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%); margin: 5% auto; padding: 40px; border: 2px solid var(--text-gold); width: 80%; max-width: 900px; border-radius: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); position: relative; animation: slideIn 0.4s; transition: background 0.5s ease; }
         
         .close-btn { color: var(--text-gold); position: absolute; top: 15px; right: 20px; font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer; line-height: 30px; z-index: 101; }
@@ -116,7 +151,6 @@
         .deneme-tab-icerik { display: none; animation: fadeIn 0.4s ease-out; }
         .deneme-tab-icerik.aktif { display: block; }
         
-        /* 🔥 YENİ: Sınav İframe Tasarımı 🔥 */
         .sinav-iframe { width: 100%; height: 75vh; min-height: 500px; border: none; border-radius: 12px; background: #fff; box-shadow: inset 0 0 15px rgba(0,0,0,0.5); }
         .siralama-iframe { width: 100%; height: 65vh; min-height: 500px; border: none; border-radius: 12px; background: transparent; box-shadow: inset 0 0 15px rgba(0,0,0,0.5); }
 
@@ -177,13 +211,25 @@
         .zarif-bilgi-kutusu .bilgi-baslik { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: bold; color: var(--text-gold); margin-bottom: 8px; letter-spacing: 1px; }
 
         @media screen and (max-width: 768px) {
+            .siyer-don-btn {
+                top: calc(10px + env(safe-area-inset-top));
+                left: 10px;
+                padding: 7px 12px;
+                font-size: 0.72rem;
+            }
+            .theme-toggle-btn {
+                top: calc(10px + env(safe-area-inset-top));
+                right: 10px;
+                padding: 7px 12px;
+                font-size: 0.72rem;
+            }
+            header { padding-top: 66px; }
             .timeline::after { left: 31px; }
             .container-box { width: 100%; padding-left: 70px; padding-right: 25px; }
             .left::after, .right::after { left: 21px; }
             .right { left: 0%; }
-            header h1 { font-size: 2.2rem; margin-top: 30px;}
+            header h1 { font-size: 2.2rem; margin-top: 10px;}
             .hashtag { font-size: 1.1rem; margin-top: 8px; }
-            .theme-toggle-btn { top: 10px; right: 10px; font-size: 0.8rem;}
             .ana-sekme-container { flex-direction: column; gap: 10px; padding: 0 10%; }
             .modal-content { width: 90%; margin: 20% auto; padding: 25px; }
             #modal-title { font-size: 1.8rem; }
@@ -200,36 +246,42 @@
             body > *:not(#summaryModal) { display: none !important; }
             #summaryModal { display: block !important; position: static !important; background: #fff !important; width: 100% !important; height: auto !important; overflow: visible !important; }
             .modal-content { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 1.5cm 2cm !important; background: #fff !important; border: none !important; box-shadow: none !important; color: #000 !important; box-sizing: border-box !important; }
-            .close-btn, .mobile-close-btn, .read-mode-btn, .whatsapp-share-btn, .pdf-download-btn, .test-bitir-btn, .quiz-container, #modal-deneme-icerik { display: none !important; }
+            .close-btn, .mobile-close-btn, .read-mode-btn, .whatsapp-share-btn, .pdf-download-btn, .test-bitir-btn, .quiz-container, #modal-deneme-icerik, .siyer-don-btn, .theme-toggle-btn { display: none !important; }
             .modal-content p, .modal-content li, .modal-content div, .modal-content span { color: #2b1e16 !important; text-shadow: none !important; }
             .modal-content h2, .modal-content h3, .modal-content h4, .modal-content strong, .ozet-baslik { color: #8a6327 !important; border-bottom-color: rgba(138, 99, 39, 0.2) !important;}
             .ozet-kutu { background: #fdfcf9 !important; border-left: 4px solid #8a6327 !important; color: #2b1e16 !important; page-break-inside: avoid !important; }
         }
     </style>
     <style>
-.kral-sekme-alan { touch-action: pan-y; overflow-x: hidden; position: relative; width: 100%; }
-.k-btn{flex:1;background:transparent;border:none;border-bottom:3px solid rgba(226,185,115,0.2);color:#a38a70;padding:15px 5px;font-family:'Cinzel',serif;font-size:1.1rem;cursor:pointer;transition:all 0.3s;font-weight:bold}
-.k-btn:hover{color:var(--text-gold, #e2b973);background:rgba(226,185,115,0.05)}
-.k-btn.aktif{color:var(--text-gold, #e2b973);border-bottom:3px solid var(--text-gold, #e2b973);background:rgba(226,185,115,0.1)}
-.k-ic{display:none;padding-top:25px;animation:fadeIn 0.4s ease-out}
-.k-ic.aktif{display:block}
-.u-o{list-style-type:none;padding-left:0;line-height:1.8}
-.u-o li{margin-bottom:12px}
-.u-a{list-style-type:none;padding-left:0;line-height:1.8;color:#e8ded1}
-.u-a li{margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px}
-.s-aciklama{display:none;margin-top:15px;padding:15px;background:rgba(226,185,115,0.1);border-left:4px solid var(--text-gold, #e2b973);border-radius:0 8px 8px 0;font-size:0.95rem;color:#d1bfae;font-style:italic}
-.a-kutu{background:rgba(226,185,115,0.08);padding:20px;border-radius:10px;border:1px dashed var(--text-gold, #e2b973)}
-@media screen and (max-width:768px){.k-btn{font-size:0.85rem;padding:10px 2px}.a-kutu{padding:12px}}
-</style>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "be7fe2ba-ccb1-4e89-8228-afb252df91b0",
-    });
-  });
-</script>
+        .kral-sekme-alan { touch-action: pan-y; overflow-x: hidden; position: relative; width: 100%; }
+        .k-btn{flex:1;background:transparent;border:none;border-bottom:3px solid rgba(226,185,115,0.2);color:#a38a70;padding:15px 5px;font-family:'Cinzel',serif;font-size:1.1rem;cursor:pointer;transition:all 0.3s;font-weight:bold}
+        .k-btn:hover{color:var(--text-gold, #e2b973);background:rgba(226,185,115,0.05)}
+        .k-btn.aktif{color:var(--text-gold, #e2b973);border-bottom:3px solid var(--text-gold, #e2b973);background:rgba(226,185,115,0.1)}
+        .k-ic{display:none;padding-top:25px;animation:fadeIn 0.4s ease-out}
+        .k-ic.aktif{display:block}
+        .u-o{list-style-type:none;padding-left:0;line-height:1.8}
+        .u-o li{margin-bottom:12px}
+        .u-a{list-style-type:none;padding-left:0;line-height:1.8;color:#e8ded1}
+        .u-a li{margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px}
+        .s-aciklama{display:none;margin-top:15px;padding:15px;background:rgba(226,185,115,0.1);border-left:4px solid var(--text-gold, #e2b973);border-radius:0 8px 8px 0;font-size:0.95rem;color:#d1bfae;font-style:italic}
+        .a-kutu{background:rgba(226,185,115,0.08);padding:20px;border-radius:10px;border:1px dashed var(--text-gold, #e2b973)}
+        @media screen and (max-width:768px){.k-btn{font-size:0.85rem;padding:10px 2px}.a-kutu{padding:12px}}
+    </style>
+
+    <!-- ONESIGNAL BİLDİRİM SİSTEMİ (HATA KORUMALI) -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.init({
+            appId: "be7fe2ba-ccb1-4e89-8228-afb252df91b0",
+          });
+        } catch (err) {
+          console.warn("OneSignal başlatılamadı:", err);
+        }
+      });
+    </script>
 </head>
 <body>
 
@@ -239,9 +291,18 @@
             <div class="arabic-text">اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ</div>
             <p class="turkish-text">"Allahümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed"</p>
             <div class="niyet-kutusu" style="margin-bottom: 30px;">"Niyet ettim; Efendimiz'in (sas) ahlâkını pusula edinmeye, öğrendiğim bu güzellikleri hayatıma taşımaya ve her daim istikamet üzere kalmaya.."</div>
-            <button class="accept-btn" onclick="closeWelcomeModal()"> Bismillah diyerek başla.</button>
+            <button class="accept-btn" onclick="closeWelcomeModal()">Bismillah diyerek başla.</button>
         </div>
     </div>
+
+    <!-- SABİT SOL ÜST ANA SAYFA DÖNÜŞ BUTONU -->
+    <a href="https://www.siyerkamplari.com.tr/" class="siyer-don-btn" aria-label="Siyer Kampları ana sayfasına dön">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Siyer Kampları</span>
+    </a>
 
     <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🎨 Tema: Zümrüt</button>
 
@@ -252,10 +313,10 @@
             Gönüllü Platformu
         </span>
         <div style="text-align: center; margin: 40px 0;">
-  <a href="Siyerden-Ahlaka-Tum-Notlar.pdf" download="Siyerden_Ahlaka_Notlari.pdf" style="display: inline-block; background: linear-gradient(45deg, #a38a70, #826b54); color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: bold; box-shadow: 0 5px 15px rgba(163, 138, 112, 0.4); transition: transform 0.3s ease;">
-    📥 Tüm Ders Notlarını İndir (PDF)
-  </a>
-</div>
+            <a href="Siyerden-Ahlaka-Tum-Notlar.pdf" download="Siyerden_Ahlaka_Notlari.pdf" style="display: inline-block; background: linear-gradient(45deg, #a38a70, #826b54); color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: bold; box-shadow: 0 5px 15px rgba(163, 138, 112, 0.4); transition: transform 0.3s ease;">
+                📥 Tüm Ders Notlarını İndir (PDF)
+            </a>
+        </div>
         <span class="hashtag">#AhlakınlaAydınlanalım</span>
         <p>1447 - 2026</p>
     </header>
@@ -264,12 +325,7 @@
         <button class="ana-sekme-btn aktif" onclick="anaSekmeDegistir('dersler')">📜 Siyer Okumaları</button>
         <button class="ana-sekme-btn" onclick="anaSekmeDegistir('denemeler')">📝 Değerlendirme Sınavları</button>
     </div>
-<!-- ANA SAYFAYA DÖNÜŞ BUTONU -->
-    <div style="text-align: center; margin-bottom: 25px; padding-top: 10px; position: relative; z-index: 50;" class="mobil-ana-ogesi">
-        <a href="https://www.siyerkamplari.com.tr" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(226, 185, 115, 0.15); border: 2px solid #f3cf8b; color: #f3cf8b; padding: 10px 22px; border-radius: 30px; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 900; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-            <i class="fa-solid fa-arrow-left"></i> Tüm Kamplara Dön
-        </a>
-    </div>
+
     <div id="dersler-timeline" class="timeline">
         <div class="progress-container">
             <div class="progress-info">
@@ -378,16 +434,14 @@
                 </div>
                 
                 <div id="tab-sinav" class="deneme-tab-icerik aktif">
-                    <div id="sinav-buton-alani">
-                        </div>
+                    <div id="sinav-buton-alani"></div>
                 </div>
                 
                 <div id="tab-siralama" class="deneme-tab-icerik">
                     <p style="text-align:center; font-size:1rem; color:#d1bfae; margin-bottom:15px; font-style:italic;">
                         Sınavı tamamladıktan sonra puanınızı ve güncel sıralamanızı bu tablodan takip edebilirsiniz.
                     </p>
-                    <div id="siralama-iframe-alani">
-                        </div>
+                    <div id="siralama-iframe-alani"></div>
                 </div>
             </div>
 
@@ -428,12 +482,31 @@
             }
         }
 
-        // --- 1. KARŞILAMA EKRANI ---
+        // --- 1. KARŞILAMA EKRANI (YALNIZCA İLK GİRİŞTE AÇILIR) ---
         function closeWelcomeModal() {
             document.getElementById('welcomeModal').style.display = 'none';
-            document.body.style.overflow = 'auto'; 
+            document.body.style.overflow = 'auto';
+            try {
+                localStorage.setItem('siyerden_ahlaka_niyet_okundu', 'true');
+            } catch (err) {}
         }
-        window.onload = function() { document.body.style.overflow = 'hidden'; updateReadStatusUI(); }
+
+        window.addEventListener('load', function() {
+            let niyetOkundu = false;
+            try {
+                niyetOkundu = localStorage.getItem('siyerden_ahlaka_niyet_okundu') === 'true';
+            } catch (err) {
+                niyetOkundu = false;
+            }
+
+            if (!niyetOkundu) {
+                document.getElementById('welcomeModal').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+            updateReadStatusUI();
+        });
 
         // --- 2. TEMA VE GÖZ DOSTU MOD MOTORU ---
         const themeBtn = document.getElementById('themeBtn');
@@ -471,7 +544,7 @@
             });
         }
 
-        // --- 4. 🌟 ÇİFT MOTORLU APPSHEET VERİ ÇEKME SİSTEMİ 🌟 ---
+        // --- 4. ÇİFT MOTORLU APPSHEET VERİ ÇEKME SİSTEMİ ---
         const csvUrlDersler = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRUf9XXzSF12ICpSsLKPskW1MFOsaTfD5T8gmQbAD68zLp7UeVlNGPJ7Jv2IIZh1vFLTZgaCjGFP15F/pub?output=csv";
         const csvUrlDenemeler = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRUf9XXzSF12ICpSsLKPskW1MFOsaTfD5T8gmQbAD68zLp7UeVlNGPJ7Jv2IIZh1vFLTZgaCjGFP15F/pub?gid=1903513273&single=true&output=csv";
 
@@ -531,14 +604,11 @@
                 const gizliLink = box.querySelector('.gizli-link');
                 
                 if(summaryMap[currentBolumNo] && summaryMap[currentBolumNo].ozet !== "") {
-                    // Eğer bu bir Deneme kutusuysa (D ile başlıyorsa)
                     if(currentBolumNo.startsWith('D')) {
                         gizliOzet.innerHTML = summaryMap[currentBolumNo].ozet; 
                         if(gizliLink) gizliLink.innerHTML = summaryMap[currentBolumNo].test; 
                         box.classList.add('dolu-kutu');
-                    } 
-                    // Normal ders kutusuysa
-                    else {
+                    } else {
                         let fullHtml = summaryMap[currentBolumNo].ozet;
                         if(summaryMap[currentBolumNo].test !== "") { fullHtml += summaryMap[currentBolumNo].test; }
                         gizliOzet.innerHTML = fullHtml;
@@ -561,7 +631,6 @@
 
             let isDeneme = id.startsWith('D');
             
-            // DENEME İSE
             if(isDeneme) {
                 document.getElementById('modal-ders-icerik').style.display = 'none';
                 document.getElementById('modal-deneme-icerik').style.display = 'block';
@@ -573,16 +642,13 @@
                     document.getElementById('sinav-buton-alani').innerHTML = "<p style='text-align:center; font-style:italic; opacity:0.7; color:red;'>Sınav linki henüz eklenmemiştir.</p>";
                     document.getElementById('siralama-iframe-alani').innerHTML = "";
                 } else {
-                    // YENİ: Buton yerine Google Formu doğrudan siteye gömüyoruz.
                     var embedLink = summaryHtml.includes('?') ? summaryHtml + '&embedded=true' : summaryHtml + '?embedded=true';
                     document.getElementById('sinav-buton-alani').innerHTML = `<iframe src="${embedLink}" class="sinav-iframe" onload="kaydetVeSekmeDegistir('${id}')"></iframe>`;
                     document.getElementById('siralama-iframe-alani').innerHTML = `<iframe src="${siralamaLinkHtml}" class="siralama-iframe"></iframe>`;
                 }
                 
                 denemeSekmeDegistir('sinav');
-            } 
-            // DERS İSE
-            else {
+            } else {
                 document.getElementById('modal-ders-icerik').style.display = 'block';
                 document.getElementById('modal-deneme-icerik').style.display = 'none';
                 document.querySelector('.read-mode-btn').style.display = 'block';
@@ -635,7 +701,7 @@
             document.title = originalTitle;
         }
 
-        // --- 6. GÜNÜN TESTİ VE KONFETİ MOTORU (Dersler için) ---
+        // --- 6. GÜNÜN TESTİ VE KONFETİ MOTORU ---
         function testiKontrolEt(btn) {
             let quizContainer = btn.parentElement; let sorular = quizContainer.querySelectorAll('.soru-kutu');
             let dogruSayisi = 0; let bosSayisi = 0;
@@ -676,59 +742,60 @@
             }
         }
     </script>
-  <style>
-    .d-arka { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(8px); animation: fadeIn 0.4s; }
-    .d-kutu { background: #2c2117; border: 2px solid #e2b973; border-radius: 15px; padding: 25px; width: 90%; max-width: 450px; text-align: left; box-shadow: 0 15px 40px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; position: relative; }
-    .d-bas { color: #e2b973; font-family: 'Cinzel', serif; font-size: 1.4rem; margin-top: 0; margin-bottom: 20px; text-align: center; border-bottom: 1px dashed rgba(226,185,115,0.3); padding-bottom: 10px; }
-    .d-metin { color: #e8ded1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; font-family: 'Open Sans', sans-serif; }
-    .d-kapat { background: #e2b973; color: #2c2117; border: none; padding: 15px; font-weight: bold; font-family: 'Cinzel', serif; font-size: 1.1rem; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-    .d-kapat:hover { background: #cda25e; transform: translateY(-2px); }
-</style>
 
-<div id="k-duyuru" class="d-arka" data-id="">
-    <div class="d-kutu">
-        <h3 class="d-bas">📢 DUYURU</h3>
-        <div class="d-metin" id="d-dinamik-metin">Duyuru yükleniyor...</div>
-        <button class="d-kapat" onclick="duyuruyuKapat()">Okudum, Anladım</button>
+    <style>
+        .d-arka { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(8px); animation: fadeIn 0.4s; }
+        .d-kutu { background: #2c2117; border: 2px solid #e2b973; border-radius: 15px; padding: 25px; width: 90%; max-width: 450px; text-align: left; box-shadow: 0 15px 40px rgba(0,0,0,0.8); max-height: 85vh; overflow-y: auto; position: relative; }
+        .d-bas { color: #e2b973; font-family: 'Cinzel', serif; font-size: 1.4rem; margin-top: 0; margin-bottom: 20px; text-align: center; border-bottom: 1px dashed rgba(226,185,115,0.3); padding-bottom: 10px; }
+        .d-metin { color: #e8ded1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; font-family: 'Open Sans', sans-serif; }
+        .d-kapat { background: #e2b973; color: #2c2117; border: none; padding: 15px; font-weight: bold; font-family: 'Cinzel', serif; font-size: 1.1rem; border-radius: 10px; cursor: pointer; width: 100%; transition: all 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .d-kapat:hover { background: #cda25e; transform: translateY(-2px); }
+    </style>
+
+    <div id="k-duyuru" class="d-arka" data-id="">
+        <div class="d-kutu">
+            <h3 class="d-bas">📢 DUYURU</h3>
+            <div class="d-metin" id="d-dinamik-metin">Duyuru yükleniyor...</div>
+            <button class="d-kapat" onclick="duyuruyuKapat()">Okudum, Anladım</button>
+        </div>
     </div>
-</div>
 
-<script>
-    const DUYURU_LINKI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRUf9XXzSF12ICpSsLKPskW1MFOsaTfD5T8gmQbAD68zLp7UeVlNGPJ7Jv2IIZh1vFLTZgaCjGFP15F/pub?gid=580897210&single=true&output=csv";
+    <script>
+        const DUYURU_LINKI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRUf9XXzSF12ICpSsLKPskW1MFOsaTfD5T8gmQbAD68zLp7UeVlNGPJ7Jv2IIZh1vFLTZgaCjGFP15F/pub?gid=580897210&single=true&output=csv";
 
-    fetch(DUYURU_LINKI)
-        .then(res => res.text())
-        .then(data => {
-            let icerikBaslangici = data.indexOf('\n') + 1;
-            let asilVeri = data.substring(icerikBaslangici).trim(); 
-            
-            if (asilVeri.length > 0) {
-                let ilkVirgul = asilVeri.indexOf(',');
-                let numara = asilVeri.substring(0, ilkVirgul).trim(); 
-                let metin = asilVeri.substring(ilkVirgul + 1).trim();
+        fetch(DUYURU_LINKI)
+            .then(res => res.text())
+            .then(data => {
+                let icerikBaslangici = data.indexOf('\n') + 1;
+                let asilVeri = data.substring(icerikBaslangici).trim(); 
                 
-                if (metin.startsWith('"') && metin.endsWith('"')) {
-                    metin = metin.substring(1, metin.length - 1);
+                if (asilVeri.length > 0) {
+                    let ilkVirgul = asilVeri.indexOf(',');
+                    let numara = asilVeri.substring(0, ilkVirgul).trim(); 
+                    let metin = asilVeri.substring(ilkVirgul + 1).trim();
+                    
+                    if (metin.startsWith('"') && metin.endsWith('"')) {
+                        metin = metin.substring(1, metin.length - 1);
+                    }
+                    metin = metin.replace(/""/g, '"');
+
+                    let dNo = "D_" + numara;
+                    let hafiza = localStorage.getItem('kHafiza');
+
+                    if (hafiza !== dNo && numara !== "") {
+                        document.getElementById('d-dinamik-metin').innerHTML = metin;
+                        document.getElementById('k-duyuru').setAttribute('data-id', dNo);
+                        document.getElementById('k-duyuru').style.display = 'flex';
+                    }
                 }
-                metin = metin.replace(/""/g, '"');
+            })
+            .catch(err => console.log("Hata:", err));
 
-                let dNo = "D_" + numara;
-                let hafiza = localStorage.getItem('kHafiza');
-
-                if (hafiza !== dNo && numara !== "") {
-                    document.getElementById('d-dinamik-metin').innerHTML = metin;
-                    document.getElementById('k-duyuru').setAttribute('data-id', dNo);
-                    document.getElementById('k-duyuru').style.display = 'flex';
-                }
-            }
-        })
-        .catch(err => console.log("Hata:", err));
-
-    function duyuruyuKapat() {
-        let kutu = document.getElementById('k-duyuru');
-        localStorage.setItem('kHafiza', kutu.getAttribute('data-id'));
-        kutu.style.display = 'none';
-    }
-</script>
+        function duyuruyuKapat() {
+            let kutu = document.getElementById('k-duyuru');
+            localStorage.setItem('kHafiza', kutu.getAttribute('data-id'));
+            kutu.style.display = 'none';
+        }
+    </script>
 </body>
 </html>
