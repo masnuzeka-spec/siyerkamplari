@@ -1087,8 +1087,8 @@
                 durum: "calisma",
                 donem: "Özel Çalışma",
                 aciklama: "Türkiye'nin 82 ilinden yola çıkarak sahabe hayatlarını keşfeden gönüllü dijital çalışma.",
-                url: "https://sahabeyitani.vercel.app/#/home",
-                disBaglanti: true,
+                url: "/sahabeyitani/",
+                disBaglanti: false,
                 logo: "logos/sahabeyi-tani.jpg",
                 ikon: "map"
             },
@@ -1217,7 +1217,7 @@
             const targetAttr = item.disBaglanti ? ' target="_blank" rel="noopener noreferrer"' : "";
             const isLive = item.durum === "aktif";
             const liveDot = isLive ? '<span class="live-dot" aria-hidden="true"></span>' : "";
-            const ctaText = item.disBaglanti ? "İncele ↗" : "Kampa Git →";
+            const ctaText = item.disBaglanti ? "İncele ↗" : (item.durum === "calisma" ? "İncele →" : "Kampa Git →");
             const iconSvg = IKONLAR[item.ikon] || IKONLAR.book;
             const imgClass = item.zoom ? ' class="logo-zoom"' : "";
 
