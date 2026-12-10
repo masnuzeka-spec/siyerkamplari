@@ -1,0 +1,7 @@
+User-agent: *
+
+Allow: /
+
+
+
+Sitemap: https://www.siyerkamplari.com.tr/sitemap.xml
