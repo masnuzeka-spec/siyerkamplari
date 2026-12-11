@@ -15,6 +15,18 @@ export function renderHeader(onNavigate) {
   if (!header) return;
 
   header.innerHTML = `
+    <div class="portal-bar">
+      <div class="portal-bar-inner">
+        <a class="portal-back-link" href="https://siyerkamplari.com.tr" rel="noopener">
+          ${ICONS.back}
+          <span>Siyer Kampları’na Dön</span>
+        </a>
+        <button class="portal-install-btn" id="btn-install-open" title="Telefona yükle">
+          ${ICONS.install}
+          <span>Telefona Yükle</span>
+        </button>
+      </div>
+    </div>
     <div class="header-inner">
       <button class="header-brand" data-go="home" aria-label="Ana sayfaya dön">
         <span class="header-logo-wrap">
@@ -32,7 +44,6 @@ export function renderHeader(onNavigate) {
           <button class="icon-btn" id="btn-font-inc" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
         </div>
         <button class="icon-btn" id="btn-theme-open" title="Tema seç" aria-label="Tema seç">${ICONS.palette}</button>
-        <button class="icon-btn" id="btn-install-open" title="Telefona yükle" aria-label="Telefona yükle">${ICONS.install}</button>
       </div>
     </div>
   `;

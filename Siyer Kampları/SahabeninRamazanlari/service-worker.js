@@ -1,18 +1,18 @@
-const CACHE_NAME = 'sahabenin-ramazanlari-cache-v1';
+const CACHE_NAME = 'sahabenin-ramazanlari-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.webmanifest?v=1.1',
   './assets/images/logo.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './css/variables.css?v=1.0',
-  './css/themes.css?v=1.0',
-  './css/main.css?v=1.0',
-  './css/components.css?v=1.0',
-  './css/pages.css?v=1.0',
-  './css/responsive.css?v=1.0',
-  './js/app.js?v=1.0'
+  './css/variables.css?v=1.1',
+  './css/themes.css?v=1.1',
+  './css/main.css?v=1.1',
+  './css/components.css?v=1.1',
+  './css/pages.css?v=1.1',
+  './css/responsive.css?v=1.1',
+  './js/app.js?v=1.1'
 ];
 
 self.addEventListener('install', (event) => {

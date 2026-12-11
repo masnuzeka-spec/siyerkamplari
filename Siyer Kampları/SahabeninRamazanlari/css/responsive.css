@@ -1,10 +1,32 @@
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .header-sub {
     display: none;
   }
 
+  .header-title {
+    font-size: 1rem;
+  }
+
   .home-hero h1 {
-    font-size: 1.62rem;
+    font-size: 1.6rem;
+  }
+
+  .section-head {
+    align-items: center;
+  }
+
+  .section-head h1 {
+    font-size: 1.42rem;
+  }
+
+  .section-head-meta {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lesson-item .justify-text,
+  .home-hero-desc.justify-text {
+    text-align: left;
   }
 
   .calendar-grid {
