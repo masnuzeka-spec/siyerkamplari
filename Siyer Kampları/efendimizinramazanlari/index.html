@@ -17,6 +17,7 @@
   <meta property="og:title" content="Efendimiz’in (sas) Ramazanları — 31 Günlük Ramazan Kampı" />
   <meta property="og:description" content="31 bölüm, 155 soru, nebevi Ramazan hatıraları, günlük ameller ve etkileşimli oyun ile Peygamber Efendimiz'in (sas) Ramazan iklimine yolculuk." />
   <meta property="og:image" content="./assets/images/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- İkonlar & PWA Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png?v=1.0" />
@@ -37,12 +38,23 @@
   <link rel="stylesheet" href="./css/responsive.css?v=1.0" />
 </head>
 <body>
-  <div id="app"></div>
+  <!-- Uygulama Ana İskeleti (app.js ve layout.js tarafından doldurulur) -->
+  <div id="app-shell" class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <main id="app-main" class="app-main" aria-live="polite"></main>
+    <nav id="app-bottom-nav" class="bottom-nav" aria-label="Ana gezinme"></nav>
+  </div>
+
+  <!-- Modal ve Bildirim Alanı -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
   <noscript>
     <div style="padding:2rem;text-align:center;font-family:sans-serif;">
       Bu uygulamayı kullanabilmek için tarayıcınızda JavaScript etkin olmalıdır.
     </div>
   </noscript>
+
   <script type="module" src="./js/app.js?v=1.0"></script>
 </body>
 </html>
