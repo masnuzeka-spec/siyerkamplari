@@ -1,0 +1,26 @@
+{
+  "name": "Efendimiz’in (sas) Ramazanları — Siyer Kampları",
+  "short_name": "Efendimizin Ramazanları",
+  "description": "31 Günlük İnteraktif Ramazan Kampı: 31 bölüm, 155 soru, siyer oyunu, tefekkür notları ve başarı belgesi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EFE2",
+  "theme_color": "#102C2A",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
