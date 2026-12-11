@@ -1170,13 +1170,13 @@
            ========================================================= */
         const CALISMALAR = [
             {
-                id: "sahabeyitani",
+                id: "efendimizinramazanlari",
                 durum: "calisma",
-                baslik: "Sahabeyi Tanı",
+                baslik: "Efendimiz'in (sas) Ramazanları",
                 rozet: "Özel Çalışma",
-                aciklama: "82 kutlu sahabînin hayatını, örnekliklerini, kategorik incelemelerini, 1.640 özgün test sorusunu ve Kimim Ben oyununu bir araya getiren interaktif çalışma.",
-                link: "/sahabeyitani/",
-                logo: "logos/sahabeyi-tani.jpg",
+                aciklama: "Hz. Peygamber'in (sas) Ramazan iklimini, ibadet ve ahlâk örnekliğini günlük bölümler, sorular ve etkileşimli içeriklerle keşfeden çalışma.",
+                link: "/efendimizinramazanlari/",
+                logo: "logos/efendimizin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
             },
             {
@@ -1200,259 +1200,15 @@
                 cta: "Çalışmayı İncele"
             },
             {
-                id: "imamnevevi",
-                durum: "gecmis",
-                baslik: "İmâm Nevevî Kampı",
-                rozet: "Eylül – Ekim 2026",
-                aciklama: "Büyüklerin Ayak İzleri kapsamında İmâm Nevevî'nin hayatı, 40 Hadis okumaları, Riyâzü's-Sâlihîn okuma takvimi ve değerlendirme sınavları.",
-                link: "/imamnevevi/",
-                logo: "logos/imam-nevevi.jpg",
-                cta: "Arşivi İncele"
+                id: "sahabeyitani",
+                durum: "calisma",
+                baslik: "Sahabeyi Tanı",
+                rozet: "Özel Çalışma",
+                aciklama: "82 kutlu sahabînin hayatını, örnekliklerini, kategorik incelemelerini, 1.640 özgün test sorusunu ve Kimim Ben oyununu bir araya getiren interaktif çalışma.",
+                link: "/sahabeyitani/",
+                logo: "logos/sahabeyi-tani.jpg",
+                cta: "Çalışmayı İncele"
             },
             {
-                id: "siyerdenahlaka",
-                durum: "gecmis",
-                baslik: "Siyerden Ahlâka",
-                rozet: "Şubat – Mart 2026",
-                aciklama: "29 günlük Siyer okumalarıyla Efendimiz'in (sas) ahlâkını hayata taşıyan ders özetleri, altın notlar ve genel değerlendirme sınavları.",
-                link: "/siyerdenahlaka/",
-                logo: "logos/siyerden-ahlaka.png",
-                cta: "Arşivi İncele"
-            }
-        ];
-
-        let activeFilter = "tumu";
-
-        /* =========================================================
-           2. TEMA YÖNETİMİ (KÂĞIT & GECE)
-           ========================================================= */
-        function applyTheme(theme) {
-            const html = document.documentElement;
-            const meta = document.getElementById("themeColorMeta");
-            const btn = document.getElementById("themeToggleBtn");
-            const icon = document.getElementById("themeIconSvg");
-
-            html.setAttribute("data-theme", theme);
-            if (meta) {
-                meta.setAttribute("content", theme === "gece" ? "#0E1713" : "#F7F3EB");
-            }
-
-            if (btn && icon) {
-                if (theme === "gece") {
-                    btn.setAttribute("aria-label", "Kâğıt temasına geç");
-                    btn.setAttribute("title", "Kâğıt temasına geç");
-                    icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>';
-                } else {
-                    btn.setAttribute("aria-label", "Gece temasına geç");
-                    btn.setAttribute("title", "Gece temasına geç");
-                    icon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
-                }
-            }
-        }
-
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute("data-theme") || "kagit";
-            const next = current === "kagit" ? "gece" : "kagit";
-            applyTheme(next);
-            try {
-                localStorage.setItem("siyer_tema", next);
-            } catch (err) {}
-        }
-
-        /* =========================================================
-           3. SEKME GEÇİŞİ (ANA SAYFA / HAKKIMIZDA / İLETİŞİM)
-           ========================================================= */
-        function switchTab(tabName) {
-            document.querySelectorAll(".tab-panel").forEach(panel => {
-                panel.classList.toggle("active", panel.id === `tab-${tabName}`);
-            });
-            document.querySelectorAll(".nav-tab, .mobile-nav-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.tab === tabName);
-            });
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        /* =========================================================
-           4. FİLTRE ÇUBUĞU VE KATALOG ÇİZİMİ
-           ========================================================= */
-        function setFilter(filterKey) {
-            activeFilter = filterKey;
-            renderFilters();
-            renderCatalog();
-        }
-
-        function renderFilters() {
-            const bar = document.getElementById("filterBar");
-            if (!bar) return;
-
-            const counts = {
-                tumu: CALISMALAR.length,
-                aktif: CALISMALAR.filter(c => c.durum === "aktif").length,
-                calisma: CALISMALAR.filter(c => c.durum === "calisma").length,
-                gecmis: CALISMALAR.filter(c => c.durum === "gecmis").length
-            };
-
-            const filters = [
-                { key: "tumu", label: "Tümü", count: counts.tumu },
-                { key: "aktif", label: "Aktif Kamplar", count: counts.aktif },
-                { key: "calisma", label: "Çalışmalar", count: counts.calisma },
-                { key: "gecmis", label: "Geçmiş Kamplar", count: counts.gecmis }
-            ];
-
-            bar.innerHTML = filters.map(f => `
-                <button type="button"
-                        class="filter-pill ${activeFilter === f.key ? "active" : ""}"
-                        role="tab"
-                        aria-selected="${activeFilter === f.key}"
-                        onclick="setFilter('${f.key}')">
-                    <span>${f.label}</span>
-                    <span class="filter-count">(${f.count})</span>
-                </button>
-            `).join("");
-        }
-
-        function getFallbackIcon(durum) {
-            if (durum === "calisma") {
-                return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
-            }
-            return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`;
-        }
-
-        function buildCard(item) {
-            const isAktif = item.durum === "aktif";
-            return `
-                <a href="${item.link}" class="work-card durum-${item.durum}">
-                    <div class="card-body">
-                        <div class="card-top">
-                            <div class="card-logo-box">
-                                <img src="${item.logo}" alt="${item.baslik} Logosu" class="logo-zoom" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-                                <span class="logo-fallback" aria-hidden="true">${getFallbackIcon(item.durum)}</span>
-                            </div>
-                            <span class="card-meta">
-                                ${isAktif ? '<span class="live-dot" aria-hidden="true"></span>' : ''}
-                                <span>${item.rozet}</span>
-                            </span>
-                        </div>
-                        <h3 class="card-title">${item.baslik}</h3>
-                        <p class="card-desc">${item.aciklama}</p>
-                    </div>
-                    <div class="card-footer">
-                        <span class="card-cta">
-                            <span>${item.cta}</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </span>
-                    </div>
-                </a>
-            `;
-        }
-
-        function buildEmptyActiveBox() {
-            return `
-                <div class="empty-active-box">
-                    <div class="empty-active-left">
-                        <span class="empty-active-icon" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
-                                <line x1="16" x2="16" y1="2" y2="6"></line>
-                                <line x1="8" x2="8" y1="2" y2="6"></line>
-                                <line x1="3" x2="21" y1="10" y2="10"></line>
-                            </svg>
-                        </span>
-                        <span>Yeni kamp aktif olduğunda burada yayınlanacak.</span>
-                    </div>
-                    <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="empty-channel-btn">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m22 2-7 20-4-9-9-4Z"></path>
-                            <path d="M22 2 11 13"></path>
-                        </svg>
-                        <span>Duyuru Kanalına Katıl &rarr;</span>
-                    </a>
-                </div>
-            `;
-        }
-
-        function renderCatalog() {
-            const container = document.getElementById("catalogContainer");
-            if (!container) return;
-
-            const sections = [
-                { key: "aktif", title: "Aktif Kamplar" },
-                { key: "calisma", title: "Diğer Çalışmalar" },
-                { key: "gecmis", title: "Geçmiş Kamplar" }
-            ];
-
-            let html = "";
-
-            sections.forEach(sec => {
-                if (activeFilter !== "tumu" && activeFilter !== sec.key) return;
-
-                const items = CALISMALAR.filter(c => c.durum === sec.key);
-
-                if (sec.key === "aktif") {
-                    if (items.length === 0) {
-                        html += `
-                            <section class="catalog-section" aria-label="${sec.title}">
-                                <h2 class="section-title">${sec.title}</h2>
-                                ${buildEmptyActiveBox()}
-                            </section>
-                        `;
-                    } else {
-                        html += `
-                            <section class="catalog-section" aria-label="${sec.title}">
-                                <h2 class="section-title">${sec.title}</h2>
-                                <div class="cards-grid">${items.map(buildCard).join("")}</div>
-                                <div class="channel-strip">
-                                    <span>Yeni kamp ve canlı ders hatırlatmalarını kaçırmamak için:</span>
-                                    <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="channel-strip-link">
-                                        Telegram Duyuru Kanalına Katıl &rarr;
-                                    </a>
-                                </div>
-                            </section>
-                        `;
-                    }
-                    return;
-                }
-
-                if (items.length === 0) return;
-
-                html += `
-                    <section class="catalog-section" aria-label="${sec.title}">
-                        <h2 class="section-title">${sec.title}</h2>
-                        <div class="cards-grid">${items.map(buildCard).join("")}</div>
-                    </section>
-                `;
-            });
-
-            container.innerHTML = html;
-        }
-
-        /* =========================================================
-           5. ÜST ŞERİT KAYDIRMA EFEKTİ & BAŞLATMA
-           ========================================================= */
-        function handleTopbarScroll() {
-            const topbar = document.getElementById("topbar");
-            if (!topbar) return;
-            topbar.classList.toggle("scrolled", window.scrollY > 10);
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            let savedTheme = "kagit";
-            try {
-                const stored = localStorage.getItem("siyer_tema");
-                if (stored === "gece" || stored === "kagit") {
-                    savedTheme = stored;
-                }
-            } catch (err) {
-                savedTheme = "kagit";
-            }
-
-            applyTheme(savedTheme);
-            renderFilters();
-            renderCatalog();
-            handleTopbarScroll();
-
-            window.addEventListener("scroll", handleTopbarScroll, { passive: true });
-        });
-    </script>
-</body>
-</html>
+                id: "imamnevevi",
+// ... existing code ... -->
