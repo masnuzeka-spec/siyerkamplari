@@ -1211,4 +1211,263 @@
             },
             {
                 id: "imamnevevi",
-// ... existing code ... -->
+                durum: "gecmis",
+                baslik: "İmâm Nevevî Kampı",
+                rozet: "21 Eylül – 6 Ekim 2026",
+                aciklama: "Büyüklerin Ayak İzleri kapsamında 15 ders, 10 değerlendirme sınavı ve Riyâzü's-Sâlihîn okuma takvimiyle hazırlanan kamp arşivi.",
+                link: "/imamnevevi/",
+                logo: "logos/imam-nevevi.jpg",
+                cta: "Arşivi İncele"
+            },
+            {
+                id: "siyerdenahlaka",
+                durum: "gecmis",
+                baslik: "Siyerden Ahlâka",
+                rozet: "19 Şubat – 19 Mart 2026",
+                aciklama: "29 günlük Siyer okumaları, ders özetleri, altın notlar, bölüm testleri ve 14 genel değerlendirme sınavından oluşan kamp arşivi.",
+                link: "/siyerdenahlaka/",
+                logo: "logos/siyerden-ahlaka.png",
+                cta: "Arşivi İncele"
+            }
+        ];
+
+        let activeFilter = "tumu";
+
+        /* =========================================================
+           2. FİLTRE ÇUBUĞU VE KART LİSTELEME MOTORU
+           ========================================================= */
+        function renderFilters() {
+            const filterBar = document.getElementById("filterBar");
+            if (!filterBar) return;
+
+            const aktifSayisi = CALISMALAR.filter(c => c.durum === "aktif").length;
+            const calismaSayisi = CALISMALAR.filter(c => c.durum === "calisma").length;
+            const gecmisSayisi = CALISMALAR.filter(c => c.durum === "gecmis").length;
+            const toplamSayi = CALISMALAR.length;
+
+            const filtreler = [
+                { id: "tumu", etiket: "Tümü", sayi: toplamSayi },
+                { id: "aktif", etiket: "Aktif Kamplar", sayi: aktifSayisi },
+                { id: "calisma", etiket: "Çalışmalar", sayi: calismaSayisi },
+                { id: "gecmis", etiket: "Geçmiş Kamplar", sayi: gecmisSayisi }
+            ];
+
+            filterBar.innerHTML = filtreler.map(f => `
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected="${activeFilter === f.id ? "true" : "false"}"
+                    class="filter-pill ${activeFilter === f.id ? "active" : ""}"
+                    onclick="setFilter('${f.id}')"
+                >
+                    <span>${f.etiket}</span>
+                    <span class="filter-count">(${f.sayi})</span>
+                </button>
+            `).join("");
+        }
+
+        function setFilter(filterId) {
+            activeFilter = filterId;
+            renderFilters();
+            renderCatalog();
+        }
+
+        function createCardHtml(item) {
+            const liveDotHtml = item.durum === "aktif" ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+
+            return `
+                <a href="${item.link}" class="work-card durum-${item.durum}">
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-logo-box">
+                                <img
+                                    src="${item.logo}"
+                                    alt="${item.baslik} Logosu"
+                                    loading="lazy"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                                />
+                                <span class="logo-fallback" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="card-meta">${liveDotHtml}${item.rozet}</span>
+                        </div>
+                        <h3 class="card-title">${item.baslik}</h3>
+                        <p class="card-desc">${item.aciklama}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-cta">
+                            <span>${item.cta}</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById("catalogContainer");
+            if (!container) return;
+
+            const aktifler = CALISMALAR.filter(c => c.durum === "aktif");
+            const calismalar = CALISMALAR.filter(c => c.durum === "calisma");
+            const gecmisler = CALISMALAR.filter(c => c.durum === "gecmis");
+
+            let html = "";
+
+            /* 1. BÖLÜM: AKTİF KAMPLAR */
+            if (activeFilter === "tumu" || activeFilter === "aktif") {
+                html += `<section class="catalog-section" aria-label="Aktif Kamplar">`;
+                html += `<h2 class="section-title">Aktif Kamplar</h2>`;
+
+                if (aktifler.length === 0) {
+                    html += `
+                        <div class="empty-active-box">
+                            <div class="empty-active-left">
+                                <span class="empty-active-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                                    </svg>
+                                </span>
+                                <span>Şu an devam eden aktif bir kamp bulunmuyor. Yeni kamp duyurularından anında haberdar olmak için Telegram kanalımıza katılabilirsiniz.</span>
+                            </div>
+                            <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="empty-channel-btn">
+                                <span>Duyuru Kanalına Katıl</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    html += `<div class="cards-grid">${aktifler.map(createCardHtml).join("")}</div>`;
+                    html += `
+                        <div class="channel-strip">
+                            <span>Yeni ders özetleri ve sınav duyuruları için Telegram kanalımızı takip edebilirsiniz.</span>
+                            <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="channel-strip-link">
+                                <span>t.me/siyerkamplari</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                html += `</section>`;
+            }
+
+            /* 2. BÖLÜM: DİĞER ÇALIŞMALAR */
+            if ((activeFilter === "tumu" || activeFilter === "calisma") && calismalar.length > 0) {
+                html += `
+                    <section class="catalog-section" aria-label="Diğer Çalışmalar">
+                        <h2 class="section-title">Diğer Çalışmalar</h2>
+                        <div class="cards-grid">${calismalar.map(createCardHtml).join("")}</div>
+                    </section>
+                `;
+            }
+
+            /* 3. BÖLÜM: GEÇMİŞ KAMPLAR */
+            if ((activeFilter === "tumu" || activeFilter === "gecmis") && gecmisler.length > 0) {
+                html += `
+                    <section class="catalog-section" aria-label="Geçmiş Kamplar">
+                        <h2 class="section-title">Geçmiş Kamplar</h2>
+                        <div class="cards-grid">${gecmisler.map(createCardHtml).join("")}</div>
+                    </section>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        /* =========================================================
+           3. SEKME GEÇİŞLERİ (ANA SAYFA / HAKKIMIZDA / İLETİŞİM)
+           ========================================================= */
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-panel").forEach(panel => {
+                panel.classList.toggle("active", panel.id === "tab-" + tabId);
+            });
+
+            document.querySelectorAll(".nav-tab, .mobile-nav-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* =========================================================
+           4. TEMA YÖNETİMİ (KÂĞIT & GECE)
+           ========================================================= */
+        const MOON_ICON = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
+        const SUN_ICON = '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />';
+
+        function applyTheme(theme) {
+            const safeTheme = theme === "gece" ? "gece" : "kagit";
+            document.documentElement.setAttribute("data-theme", safeTheme);
+
+            const themeColorMeta = document.getElementById("themeColorMeta");
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute("content", safeTheme === "gece" ? "#0E1713" : "#F7F3EB");
+            }
+
+            const btn = document.getElementById("themeToggleBtn");
+            const iconSvg = document.getElementById("themeIconSvg");
+            if (btn && iconSvg) {
+                if (safeTheme === "gece") {
+                    iconSvg.innerHTML = SUN_ICON;
+                    btn.setAttribute("aria-label", "Kâğıt temasına geç");
+                    btn.setAttribute("title", "Kâğıt temasına geç");
+                } else {
+                    iconSvg.innerHTML = MOON_ICON;
+                    btn.setAttribute("aria-label", "Gece temasına geç");
+                    btn.setAttribute("title", "Gece temasına geç");
+                }
+            }
+
+            try {
+                localStorage.setItem("siyer_tema", safeTheme);
+            } catch (err) {
+                // Depolama erişimi kısıtlıysa sessizce devam et
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute("data-theme");
+            applyTheme(current === "gece" ? "kagit" : "gece");
+        }
+
+        /* =========================================================
+           5. BAŞLATMA VE KAYDIRMA GÖLGESİ
+           ========================================================= */
+        document.addEventListener("DOMContentLoaded", function () {
+            try {
+                const savedTheme = localStorage.getItem("siyer_tema");
+                if (savedTheme === "gece" || savedTheme === "kagit") {
+                    applyTheme(savedTheme);
+                }
+            } catch (err) {
+                applyTheme("kagit");
+            }
+
+            renderFilters();
+            renderCatalog();
+
+            const topbar = document.getElementById("topbar");
+            if (topbar) {
+                window.addEventListener("scroll", function () {
+                    topbar.classList.toggle("scrolled", window.scrollY > 8);
+                }, { passive: true });
+            }
+        });
+    </script>
+</body>
+</html>
