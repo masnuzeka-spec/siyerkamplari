@@ -1,0 +1,60 @@
+@media (max-width: 420px) {
+  .header-sub {
+    display: none;
+  }
+
+  .home-hero h1 {
+    font-size: 1.62rem;
+  }
+
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .daily-card .btn {
+    width: 100%;
+  }
+
+  .detail-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-main {
+    padding: 22px 20px calc(var(--bottom-nav-height) + 34px);
+  }
+
+  .home-logo-frame {
+    width: 104px;
+    height: 104px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .detail-action-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .modal-root {
+    align-items: center;
+  }
+}
+
+@media (min-width: 820px) {
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .home-hero {
+    padding: 24px 28px 22px;
+  }
+}
