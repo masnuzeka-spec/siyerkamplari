@@ -1,21 +1,26 @@
 {
-  "name": "Siyer Kampları",
-  "short_name": "Siyer Kampları",
-  "description": "Siyer Kampları Gönüllü Eğitim Platformu",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#15381a",
-  "theme_color": "#15381a",
-  "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+"name": "Siyer Kampları",
+"short_name": "Siyer Kampları",
+"description": "İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında.",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#FFFFFF",
+"theme_color": "#F7F3EB",
+"lang": "tr",
+"icons": [
+{
+"src": "/logos/siyer-kamplari.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
 }
