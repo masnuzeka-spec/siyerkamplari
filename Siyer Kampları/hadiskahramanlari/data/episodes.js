@@ -605,3 +605,51 @@ export const EPISODES = [
     ]
   }
 ];
+
+export const CATEGORIES = [
+  { id: 'all', label: 'Tümü' },
+  { id: 'usul', label: 'Hadis Usulü' },
+  { id: 'hafiza', label: 'Hafıza & Bereket' },
+  { id: 'fikih', label: 'Fıkıh & İlim' },
+  { id: 'tenkit', label: 'Tenkit & Yazım' },
+  { id: 'fedakarlik', label: 'Rihle & Fedakârlık' }
+];
+
+export const TOTAL_EPISODES = EPISODES.length;
+
+export const TOTAL_QUESTIONS = EPISODES.reduce(
+  (sum, ep) => sum + (Array.isArray(ep.questions) ? ep.questions.length : 0),
+  0
+);
+
+export function getEpisodeByDay(day) {
+  const num = Number(day);
+  return EPISODES.find((ep) => ep.day === num) || EPISODES[0];
+}
+
+export function getEpisodeById(id) {
+  return EPISODES.find((ep) => ep.id === id) || null;
+}
+
+export function getEpisodesByCategory(category) {
+  if (!category || category === 'all') return EPISODES;
+  return EPISODES.filter((ep) => ep.category === category);
+}
+
+export function getCategoryLabel(categoryId) {
+  const found = CATEGORIES.find((c) => c.id === categoryId);
+  return found ? found.label : categoryId;
+}
+
+export function getAllQuestions() {
+  return EPISODES.flatMap((ep) =>
+    (ep.questions || []).map((q, idx) => ({
+      ...q,
+      day: ep.day,
+      episodeId: ep.id,
+      episodeTitle: ep.title,
+      kahraman: ep.kahraman,
+      index: idx
+    }))
+  );
+}
