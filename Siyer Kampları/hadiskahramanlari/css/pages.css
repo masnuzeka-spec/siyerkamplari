@@ -760,14 +760,14 @@
 }
 /* =========================================================
 LOGO ÇERÇEVESİNDEKİ KOYULUĞU KALDIRMA (ŞEFFAF GÖRÜNÜM)
-Bu kodu ilgili çalışmanın css/pages.css dosyasının en altına
-yapıştırabilir veya index.html içindeki  etiketinden
-hemen önce  ...  içine ekleyebilirsiniz.
+Eski eklediğiniz kodun yerine bu güncel kodu css/pages.css
+dosyasının en altına yapıştırmanız yeterlidir.
 ========================================================= */
 
 /* 1. Ana sayfadaki büyük logo kutusunun koyu zeminini kaldır */
 .home-logo-frame {
 background: transparent !important;
+background-color: transparent !important;
 padding: 0 !important;
 border: none !important;
 box-shadow: none !important;
@@ -782,21 +782,31 @@ object-fit: contain;
 border-radius: 18px;
 }
 
-/* 2. Sol üst menüdeki küçük logo kutusunun koyu zeminini kaldır */
+/* 2. Sol üst menüdeki küçük logo kutusunun koyu zeminini
+sınıf adı ne olursa olsun otomatik yakalayıp kaldır */
+.app-header *:has(> img),
+.app-brand-logo,
 .brand-logo,
 .header-logo,
 .app-header .logo-frame,
-.app-header .brand-mark,
-.app-header .brand img {
+.app-header .brand-mark {
 background: transparent !important;
+background-color: transparent !important;
 padding: 0 !important;
 border: none !important;
 box-shadow: none !important;
 }
 
-/* 3. (İsteğe bağlı) Beyaz zeminli logo.png kullanıyorsanız,
-Sepya ve Aydınlık temada beyaz arka planı sayfa rengiyle
-tamamen kaynaştırıp şeffaf gibi görünmesini sağlar */
+.app-header img {
+background: transparent !important;
+padding: 0 !important;
+border: none !important;
+box-shadow: none !important;
+object-fit: contain;
+}
+
+/* 3. Sepya ve Aydınlık temada logonun beyaz arka planını
+sayfa rengiyle tamamen kaynaştırıp şeffaf görünüm ver */
 [data-theme="sepia"] .home-logo-frame img,
 [data-theme="light"] .home-logo-frame img,
 [data-theme="sepia"] .app-header img,
