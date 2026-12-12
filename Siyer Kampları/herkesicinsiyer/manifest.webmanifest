@@ -1,0 +1,26 @@
+{
+  "name": "Herkes İçin Siyer — Siyer Kampları",
+  "short_name": "Herkes İçin Siyer",
+  "description": "30 Bölümlük İnteraktif Siyer Kampı: 30 bölüm, 150 soru, siyer oyunu, tefekkür notları ve başarı belgesi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EFE2",
+  "theme_color": "#102C2A",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

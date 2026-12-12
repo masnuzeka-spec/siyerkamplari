@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Herkes İçin Siyer — 30 Bölümlük Siyer Kampı | Siyer Kampları</title>
+  <meta name="description" content="Muhammed Emin Yıldırım'ın anlatımıyla Herkes İçin Siyer serisi: 30 bölüm, 150 soru, siyer oyunu, kişisel tefekkür notları ve başarı belgesi." />
+  <meta name="theme-color" content="#102C2A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Herkes İçin Siyer" />
+
+  <!-- Open Graph / Paylaşım -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Herkes İçin Siyer — 30 Bölümlük Siyer Kampı" />
+  <meta property="og:description" content="Efendimiz'in (sas) doğumundan vefatına 30 bölüm, 150 soru, siyer oyunu ve günlük amellerle kapsamlı siyer yolculuğu." />
+  <meta property="og:image" content="./assets/images/og-cover.png" />
+
+  <!-- İkonlar & PWA Manifest -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png?v=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=1.0" />
+  <link rel="manifest" href="./manifest.webmanifest?v=1.0" />
+
+  <!-- Google Fonts: Siyer Kampları Tipografi Sistemi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Modüler CSS -->
+  <link rel="stylesheet" href="./css/variables.css?v=1.0" />
+  <link rel="stylesheet" href="./css/themes.css?v=1.0" />
+  <link rel="stylesheet" href="./css/main.css?v=1.0" />
+  <link rel="stylesheet" href="./css/components.css?v=1.0" />
+  <link rel="stylesheet" href="./css/pages.css?v=1.0" />
+  <link rel="stylesheet" href="./css/responsive.css?v=1.0" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="app-header" id="app-header"></header>
+    <main class="app-main" id="app-main"></main>
+    <nav class="bottom-nav" id="app-bottom-nav" aria-label="Alt menü"></nav>
+  </div>
+  <div class="modal-root" id="modal-root" aria-hidden="true"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:2rem;text-align:center;font-family:sans-serif;">
+      Bu uygulamayı kullanabilmek için tarayıcınızda JavaScript etkin olmalıdır.
+    </div>
+  </noscript>
+  <script type="module" src="./js/app.js?v=1.0"></script>
+</body>
+</html>
