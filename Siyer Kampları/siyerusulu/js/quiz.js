@@ -1,18 +1,70 @@
+// Siyer Usulü — Bölüm Testleri ve Karışık Sınav Modülü (Esnek Alan Eşleştirmeli)
+
 import { EPISODES, getAllQuestions, getEpisodeByDay } from '../data/episodes.js';
 import { getState, recordQuizScore } from './storage.js';
 import { ICONS, escapeHtml, getDayLabel, shuffleArray, showToast } from './utils.js';
 
 let activeQuiz = null;
 
+/**
+ * Bölüm nesnesinden kısa başlık/konu adını güvenli biçimde döndürür.
+ */
+function getEpisodeTopic(ep) {
+  if (!ep) return '';
+  return ep.konu || ep.topic || ep.shortTitle || ep.title || getDayLabel(ep.day);
+}
+
+/**
+ * Farklı veri şemalarına sahip soru nesnelerini tek bir standart yapıya dönüştürür.
+ * (q / question / soru, options / choices / secenekler, answer / correctIndex / correct)
+ */
+function normalizeQuestion(raw, fallbackTopic = '') {
+  const text = raw?.q || raw?.question || raw?.soru || raw?.text || '';
+  const options = Array.isArray(raw?.options)
+    ? raw.options
+    : Array.isArray(raw?.choices)
+    ? raw.choices
+    : Array.isArray(raw?.secenekler)
+    ? raw.secenekler
+    : [];
+
+  let answer = 0;
+  if (typeof raw?.answer === 'number') answer = raw.answer;
+  else if (typeof raw?.correctIndex === 'number') answer = raw.correctIndex;
+  else if (typeof raw?.correct === 'number') answer = raw.correct;
+  else if (typeof raw?.dogru === 'number') answer = raw.dogru;
+  else if (typeof raw?.answerIndex === 'number') answer = raw.answerIndex;
+
+  const explanation =
+    raw?.explanation || raw?.aciklama || raw?.feedback || raw?.note || raw?.hint || 'Bu soruya ait açıklama bölüm özetinde yer almaktadır.';
+
+  return {
+    q: text,
+    options,
+    answer,
+    explanation,
+    episodeKonu: raw?.episodeKonu || raw?.episodeTitle || fallbackTopic
+  };
+}
+
 export function startEpisodeQuiz(container, day, onNavigate) {
-  const ep = getEpisodeByDay(day);
+  const ep = getEpisodeByDay(day) || EPISODES[0];
+  if (!ep) {
+    renderQuizHub(container, onNavigate);
+    return;
+  }
+
+  const epTopic = getEpisodeTopic(ep);
+  const rawQuestions = Array.isArray(ep.questions) ? ep.questions : [];
+  const normalizedQuestions = rawQuestions.map((q) => normalizeQuestion(q, epTopic));
+
   activeQuiz = {
     mode: 'episode',
     key: String(ep.day),
-    title: `${getDayLabel(ep.day)} • ${ep.konu}`,
-    subtitle: ep.title,
+    title: `${getDayLabel(ep.day)} • ${epTopic}`,
+    subtitle: ep.title || epTopic,
     episodeDay: ep.day,
-    questions: ep.questions.map((q) => ({ ...q, episodeKonu: ep.konu })),
+    questions: normalizedQuestions,
     index: 0,
     score: 0,
     answered: false,
@@ -26,12 +78,14 @@ export function startEpisodeQuiz(container, day, onNavigate) {
 }
 
 export function startMixedQuiz(container, onNavigate) {
-  const pool = shuffleArray(getAllQuestions()).slice(0, 15);
+  const allNormalized = getAllQuestions().map((q) => normalizeQuestion(q, q.episodeTitle || ''));
+  const pool = shuffleArray(allNormalized).slice(0, Math.min(15, allNormalized.length));
+
   activeQuiz = {
     mode: 'mixed',
     key: 'mixed',
-    title: 'Karışık Siyer Kampı Sınavı',
-    subtitle: '33 dersten rastgele seçilmiş 15 soru',
+    title: 'Karışık Siyer Usulü Sınavı',
+    subtitle: `${EPISODES.length} dersten rastgele seçilmiş ${pool.length} soru`,
     episodeDay: null,
     questions: pool,
     index: 0,
@@ -54,19 +108,23 @@ export function renderQuizHub(container, onNavigate, presetDay = null) {
 
   const state = getState();
   const mixedRec = state.quizScores.mixed;
+  const totalQuestions = EPISODES.reduce(
+    (sum, ep) => sum + (Array.isArray(ep.questions) ? ep.questions.length : 0),
+    0
+  );
 
   container.innerHTML = `
     <div class="fade-in" style="display:flex;flex-direction:column;gap:14px;">
       <div class="section-head">
         <h1>Bölüm Testleri</h1>
-        <span class="section-head-meta">33 Ders • 165 Soru</span>
+        <span class="section-head-meta">${EPISODES.length} Ders • ${totalQuestions} Soru</span>
       </div>
 
       <section class="quiz-hub-banner">
         <div>
           <span class="badge badge-hero">Genel Değerlendirme</span>
           <h2 style="margin-top:8px;">Karışık Kamp Sınavı (15 Soru)</h2>
-          <p style="margin-top:4px;">33 dersin tamamından rastgele seçilen 15 soruyla bilgini test et; 50:50 ve İpucu jokerlerini kullanabilirsin.</p>
+          <p style="margin-top:4px;">${EPISODES.length} dersin tamamından rastgele seçilen 15 soruyla bilgini test et; 50:50 ve İpucu jokerlerini kullanabilirsin.</p>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <button class="btn btn-accent" id="btn-start-mixed">Karışık Sınava Başla</button>
@@ -77,14 +135,16 @@ export function renderQuizHub(container, onNavigate, presetDay = null) {
       <div class="calendar-grid">
         ${EPISODES.map((ep) => {
           const rec = state.quizScores[String(ep.day)];
+          const qCount = Array.isArray(ep.questions) ? ep.questions.length : 5;
+          const topic = getEpisodeTopic(ep);
           return `
-            <button class="episode-card ${rec && rec.score >= 4 ? 'done' : ''}" data-quiz-day="${ep.day}">
+            <button class="episode-card ${rec && rec.score >= Math.max(1, qCount - 1) ? 'done' : ''}" data-quiz-day="${ep.day}">
               <div class="episode-card-top">
                 <span class="day-pill">${escapeHtml(getDayLabel(ep.day))}</span>
-                ${rec ? `<span class="badge badge-success">${rec.score} / 5</span>` : `<span class="badge">5 Soru</span>`}
+                ${rec ? `<span class="badge badge-success">${rec.score} / ${rec.total || qCount}</span>` : `<span class="badge">${qCount} Soru</span>`}
               </div>
-              <div class="episode-card-sahabi">${escapeHtml(ep.konu)}</div>
-              <div class="episode-card-title">${escapeHtml(ep.title)}</div>
+              <div class="episode-card-sahabi">${escapeHtml(topic)}</div>
+              <div class="episode-card-title">${escapeHtml(ep.title || topic)}</div>
               <div class="episode-card-foot">
                 <span>${rec ? 'Tekrar Çöz' : 'Testi Başlat'}</span>
                 <span>→</span>
@@ -103,7 +163,7 @@ export function renderQuizHub(container, onNavigate, presetDay = null) {
 
 function renderActiveQuiz(container, onNavigate) {
   const qState = activeQuiz;
-  if (!qState) {
+  if (!qState || !qState.questions.length) {
     renderQuizHub(container, onNavigate);
     return;
   }
@@ -149,7 +209,7 @@ function renderActiveQuiz(container, onNavigate) {
   }
 
   const item = qState.questions[qState.index];
-  const letters = ['A', 'B', 'C', 'D'];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
   const pct = Math.round((qState.index / total) * 100);
 
   container.innerHTML = `
@@ -162,7 +222,7 @@ function renderActiveQuiz(container, onNavigate) {
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
           <span class="badge badge-accent">${escapeHtml(qState.title)}</span>
-          ${qState.mode === 'mixed' ? `<span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(item.episodeKonu)}</span>` : ''}
+          ${qState.mode === 'mixed' && item.episodeKonu ? `<span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(item.episodeKonu)}</span>` : ''}
         </div>
         <div class="progress-track" style="margin-bottom:14px;">
           <div class="progress-fill" style="width:${pct}%"></div>
@@ -189,7 +249,7 @@ function renderActiveQuiz(container, onNavigate) {
               }
               return `
                 <button class="quiz-opt ${cls}" data-opt="${idx}" ${qState.answered ? 'disabled' : ''}>
-                  <span class="opt-letter">${letters[idx]}</span>
+                  <span class="opt-letter">${letters[idx] || idx + 1}</span>
                   <span>${escapeHtml(opt)}</span>
                 </button>`;
             })
@@ -236,7 +296,7 @@ function renderActiveQuiz(container, onNavigate) {
 
   container.querySelector('#btn-joker-50')?.addEventListener('click', () => {
     if (qState.joker50Left <= 0 || qState.eliminated.length > 0) return;
-    const wrongs = [0, 1, 2, 3].filter((i) => i !== item.answer);
+    const wrongs = item.options.map((_, i) => i).filter((i) => i !== item.answer);
     qState.eliminated = shuffleArray(wrongs).slice(0, 2);
     qState.joker50Left -= 1;
     showToast('İki yanlış şık elendi');
