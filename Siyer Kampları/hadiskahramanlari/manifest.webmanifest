@@ -1,0 +1,26 @@
+{
+  "name": "Hadis Kahramanları — Siyer Kampları",
+  "short_name": "Hadis Kahramanları",
+  "description": "9 Derslik İnteraktif Hadis Medresesi: 9 ders, 45 soru, hadis kahramanı oyunu, tefekkür notları ve başarı belgesi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EFE2",
+  "theme_color": "#102C2A",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
