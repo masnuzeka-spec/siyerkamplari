@@ -170,14 +170,15 @@
         }
 
         a:focus-visible,
-        button:focus-visible {
+        button:focus-visible,
+        input:focus-visible {
             outline: 2px solid var(--primary);
             outline-offset: 2px;
         }
 
         .container {
             width: 100%;
-            max-width: 980px;
+            max-width: 1080px;
             min-width: 0;
             margin: 0 auto;
             padding: 0 20px;
@@ -236,7 +237,6 @@
             overflow: hidden;
             padding: 3px;
             flex-shrink: 0;
-            transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .brand-mark img {
@@ -299,7 +299,6 @@
             font-weight: 600;
         }
 
-        /* Sadece İkonlu Yuvarlak Tema Butonu */
         .theme-icon-btn {
             width: 38px;
             height: 38px;
@@ -332,7 +331,7 @@
             width: 100%;
             max-width: 100%;
             min-width: 0;
-            padding: 42px 0 64px;
+            padding: 40px 0 64px;
         }
 
         .tab-panel {
@@ -355,7 +354,7 @@
         .hero {
             text-align: center;
             max-width: 680px;
-            margin: 0 auto 32px;
+            margin: 0 auto 30px;
             padding: 0 8px;
             display: flex;
             flex-direction: column;
@@ -364,8 +363,8 @@
         }
 
         .hero-logo-medallion {
-            width: 84px;
-            height: 84px;
+            width: 82px;
+            height: 82px;
             border-radius: 18px;
             background-color: #FFFFFF;
             border: 1.5px solid rgba(166, 124, 55, 0.35);
@@ -374,7 +373,7 @@
             display: grid;
             place-items: center;
             overflow: hidden;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             color: var(--primary);
         }
 
@@ -386,18 +385,18 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.4rem, 9.5vw, 4.2rem);
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
             font-weight: 700;
-            line-height: 1.08;
+            line-height: 1.1;
             letter-spacing: -0.025em;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 6px 16px;
+            padding: 5px 15px;
             border-radius: 999px;
             background-color: var(--tint-calisma);
             border: 1px solid var(--border-subtle);
@@ -406,7 +405,7 @@
             font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             max-width: 100%;
         }
 
@@ -418,15 +417,92 @@
         }
 
         /* =========================================================
-           5. FİLTRE ÇUBUĞU (OTOMATİK SAYAÇLI)
+           5. ARAMA ÇUBUĞU & KONU BAZLI FİLTRE HAPI ŞERİDİ
            ========================================================= */
+        .catalog-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 34px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: inline-grid;
+            place-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 40px 0 42px;
+            border-radius: 999px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-ink);
+            font-family: inherit;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-card);
+            transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--tint-aktif);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: none;
+            place-items: center;
+            color: var(--text-muted);
+            background-color: var(--bg-pill);
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .search-clear.visible {
+            display: inline-grid;
+        }
+
+        .search-clear:hover {
+            color: var(--text-ink);
+            background-color: var(--border-subtle);
+        }
+
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
             gap: 8px;
-            margin-bottom: 36px;
             width: 100%;
             max-width: 100%;
             min-width: 0;
@@ -437,15 +513,16 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            padding: 8px 16px;
-            min-height: 40px;
+            padding: 8px 15px;
+            min-height: 38px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--text-muted);
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             white-space: nowrap;
+            flex-shrink: 0;
             transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
                         border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
                         color 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -463,7 +540,7 @@
         }
 
         .filter-count {
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             opacity: 0.85;
         }
 
@@ -474,20 +551,34 @@
             width: 100%;
             max-width: 100%;
             min-width: 0;
-            margin-bottom: 38px;
+            margin-bottom: 40px;
         }
 
         .catalog-section:last-child {
             margin-bottom: 0;
         }
 
-        .section-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
             margin-bottom: 16px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-title {
+            font-size: 1.38rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 0;
+        }
+
+        .section-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            white-space: nowrap;
         }
 
         .cards-grid {
@@ -498,6 +589,24 @@
             width: 100%;
             max-width: 100%;
             min-width: 0;
+        }
+
+        .cards-grid.grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .empty-search-box {
+            text-align: center;
+            padding: 36px 20px;
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .empty-search-box p {
+            margin-bottom: 14px;
+            font-size: 0.94rem;
         }
 
         /* Aktif Kamp Boş Durum Kutusu */
@@ -564,7 +673,6 @@
             transform: translateY(-1px);
         }
 
-        /* Aktif Kamp Varken Altta Kalan İnce Duyuru Şeridi */
         .channel-strip {
             margin-top: 14px;
             display: flex;
@@ -614,7 +722,7 @@
                         background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .work-card:hover {
+        a.work-card:hover {
             transform: translateY(-2px);
             border-color: var(--border-strong);
             box-shadow: var(--shadow-card-hover);
@@ -633,12 +741,20 @@
             border-left-color: var(--accent-stone);
         }
 
+        .work-card.durum-yakinda {
+            border-style: dashed;
+            border-left-style: solid;
+            border-left-color: var(--accent-stone);
+            opacity: 0.84;
+            cursor: default;
+        }
+
         .card-body {
             display: flex;
             flex-direction: column;
             flex: 1;
             min-width: 0;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .card-top {
@@ -651,8 +767,8 @@
         }
 
         .card-logo-box {
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 54px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
@@ -670,10 +786,6 @@
             display: block;
         }
 
-        .card-logo-box img.logo-zoom {
-            transform: scale(1.06);
-        }
-
         .durum-aktif .card-logo-box {
             color: var(--primary);
         }
@@ -682,7 +794,8 @@
             color: var(--accent-brass);
         }
 
-        .durum-gecmis .card-logo-box {
+        .durum-gecmis .card-logo-box,
+        .durum-yakinda .card-logo-box {
             color: var(--text-muted);
         }
 
@@ -692,7 +805,7 @@
             gap: 6px;
             padding: 4px 10px;
             border-radius: 999px;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 600;
             border: 1px solid var(--border-subtle);
             background-color: var(--bg-pill);
@@ -711,6 +824,13 @@
             background-color: var(--tint-calisma);
         }
 
+        .durum-yakinda .card-meta {
+            color: var(--text-muted);
+            border-style: dashed;
+            border-color: var(--border-strong);
+            background-color: var(--bg-pill);
+        }
+
         .live-dot {
             width: 7px;
             height: 7px;
@@ -720,7 +840,7 @@
         }
 
         .card-title {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 600;
             line-height: 1.32;
             letter-spacing: -0.01em;
@@ -728,28 +848,62 @@
         }
 
         .card-desc {
-            font-size: 0.91rem;
+            font-size: 0.89rem;
             color: var(--text-muted);
-            line-height: 1.62;
-            text-align: justify;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            white-space: nowrap;
         }
 
         .card-footer {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: space-between;
+            gap: 10px;
             padding-top: 12px;
             border-top: 1px solid var(--border-subtle);
             margin-top: auto;
+        }
+
+        .card-cat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            opacity: 0.85;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .card-cta {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--primary);
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -757,7 +911,12 @@
             color: var(--accent-brass);
         }
 
-        .work-card:hover .card-cta {
+        .durum-yakinda .card-cta {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        a.work-card:hover .card-cta {
             transform: translateX(2px);
         }
 
@@ -825,9 +984,7 @@
             font-size: 0.91rem;
             font-weight: 600;
             max-width: 100%;
-            transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
         }
 
         .btn-telegram:hover {
@@ -849,10 +1006,7 @@
             font-size: 0.91rem;
             font-weight: 600;
             max-width: 100%;
-            transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
         }
 
         .btn-telegram-outline:hover {
@@ -863,7 +1017,7 @@
         }
 
         /* =========================================================
-           8. MİNİMAL FOOTER
+           8. MİNİMAL FOOTER & MOBİL ALT MENÜ
            ========================================================= */
         .site-footer {
             width: 100%;
@@ -892,11 +1046,18 @@
             flex-shrink: 0;
         }
 
-        /* =========================================================
-           9. MOBİL ALT MENÜ & RESPONSIVE UYUM
-           ========================================================= */
+        /* Masaüstünde mobil alt menü gizli */
         .mobile-bottom-nav {
             display: none;
+        }
+
+        /* =========================================================
+           9. DUYARLI (RESPONSIVE) DÜZEN
+           ========================================================= */
+        @media (max-width: 960px) {
+            .cards-grid.grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
@@ -923,25 +1084,29 @@
 
             .brand-text {
                 font-size: 0.95rem;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
             }
 
             main {
-                padding: 30px 0 46px;
+                padding: 28px 0 46px;
             }
 
             .hero {
-                margin-bottom: 26px;
-                padding: 0 6px;
+                margin-bottom: 24px;
+                padding: 0 4px;
+            }
+
+            .hero-logo-medallion {
+                width: 72px;
+                height: 72px;
+                margin-bottom: 14px;
             }
 
             .editorial-card {
                 padding: 26px 20px;
             }
 
-            .cards-grid {
+            .cards-grid,
+            .cards-grid.grid-3 {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -974,8 +1139,7 @@
                 font-weight: 600;
                 color: var(--text-muted);
                 min-width: 0;
-                transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                            color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+                transition: background-color 180ms ease, color 180ms ease;
             }
 
             .mobile-nav-btn.active {
@@ -986,15 +1150,26 @@
 
         @media (max-width: 600px) {
             .filter-bar {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 2px 2px 6px;
                 gap: 8px;
             }
 
+            .filter-bar::-webkit-scrollbar {
+                display: none;
+            }
+
             .filter-pill {
-                width: 100%;
-                padding: 8px 10px;
+                padding: 8px 14px;
                 font-size: 0.82rem;
+            }
+
+            .section-sub {
+                display: none;
             }
 
             .empty-channel-btn,
@@ -1054,7 +1229,6 @@
                     <button type="button" class="nav-tab" data-tab="iletisim" onclick="switchTab('iletisim')">İletişim</button>
                 </nav>
 
-                <!-- SADECE İKONLU TEK TEMA BUTONU -->
                 <button type="button" class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Gece temasına geç" title="Gece temasına geç">
                     <svg id="themeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -1071,21 +1245,46 @@
         <section id="tab-anasayfa" class="tab-panel active" aria-label="Ana Sayfa">
             <div class="hero">
                 <div class="hero-logo-medallion">
-                    <img src="logos/siyer-kamplari.png" alt="Siyer Kampları" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+                    <img src="logos/siyer-kamplari.png" alt="Siyer Kampları Logosu" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
                     <span class="logo-fallback" aria-hidden="true">
-                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                         </svg>
                     </span>
                 </div>
                 <h1>Siyer Kampları</h1>
-                <div class="hero-badge">GÖNÜLLÜ EĞİTİM PLATFORMU</div>
-                <p class="hero-desc">İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatıda.</p>
+                <div class="hero-badge">Gönüllü Eğitim Platformu</div>
+                <p class="hero-desc">İlim ve ahlâk yolunda hazırlanan dijital eğitim kampları, okuma serileri ve etkileşimli çalışmalar tek çatı altında.</p>
             </div>
 
-            <!-- FİLTRE ÇUBUĞU -->
-            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Çalışma filtreleri"></div>
+            <!-- ARAMA VE KONU FİLTRE ÇUBUĞU -->
+            <div class="catalog-controls">
+                <div class="search-wrap">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Çalışma, konu veya sahabî ara..."
+                        aria-label="Çalışmalarda ara"
+                        autocomplete="off"
+                    />
+                    <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="Aramayı temizle">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="filter-bar" id="filterBar" role="tablist" aria-label="Konu filtreleri"></div>
+            </div>
 
             <!-- DİNAMİK BÖLÜMLER -->
             <div id="catalogContainer"></div>
@@ -1165,92 +1364,194 @@
 
     <script>
         /* =========================================================
-           1. VERİ KAYNAĞI — YENİ KAMP VEYA ÇALIŞMA EKLEME ALANI
-           durum: "aktif" | "calisma" | "gecmis"
+           1. KATEGORİ TANIMLARI VE VERİ KAYNAĞI (3 x 3 = 9 ÇALIŞMA)
+           Yeni çalışmayı alt klasöre yüklediğinizde sadece ilgili
+           kartın durum: "yakinda" satırını durum: "calisma" yapmanız
+           yeterlidir; bağlantı ve buton otomatik aktif olur.
+           kategori: "ramazan" | "sahabe" | "siyer-ahlak"
+           durum: "aktif" | "calisma" | "gecmis" | "yakinda"
            ========================================================= */
+        const KATEGORILER = [
+            {
+                id: "ramazan",
+                baslik: "Ramazan İklimi",
+                kisa: "Ramazan İklimi",
+                altBaslik: "Nebevî, sahabe ve âlimlerin Ramazan yolculuğu"
+            },
+            {
+                id: "sahabe",
+                baslik: "Sahabe ve Öncü Şahsiyetler",
+                kisa: "Sahabe & Büyükler",
+                altBaslik: "Örnek hayatlar, biyografiler ve ilmî miras"
+            },
+            {
+                id: "siyer-ahlak",
+                baslik: "Siyer ve Ahlâk Okumaları",
+                kisa: "Siyer & Ahlâk",
+                altBaslik: "Siyer dersleri ve hayata yansıyan ahlâk notları"
+            }
+        ];
+
         const CALISMALAR = [
+            /* --- 1. RAMAZAN İKLİMİ (3) --- */
             {
                 id: "efendimizinramazanlari",
+                kategori: "ramazan",
                 durum: "calisma",
                 baslik: "Efendimiz'in (sas) Ramazanları",
                 rozet: "Özel Çalışma",
-                aciklama: "Hz. Peygamber'in (sas) Ramazan iklimini, ibadet ve ahlâk örnekliğini günlük bölümler, sorular ve etkileşimli içeriklerle keşfeden çalışma.",
+                aciklama: "Hz. Peygamber'in (sas) Ramazan iklimini, ibadet ve ahlâk örnekliğini günlük bölümler ve etkileşimli içeriklerle keşfeden çalışma.",
+                ozellikler: ["31 Bölüm", "155 Soru", "Siyer Oyunu"],
                 link: "/efendimizinramazanlari/",
                 logo: "logos/efendimizin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
             },
             {
                 id: "sahabeninramazanlari",
+                kategori: "ramazan",
                 durum: "calisma",
                 baslik: "Sahabenin Ramazanları",
                 rozet: "Özel Çalışma",
-                aciklama: "31 günlük Ramazan yolculuğu: 31 bölüm, 155 soru, hatıra tahmin oyunu, kişisel tefekkür notları ve başarı belgesiyle Sahabe iklimi.",
+                aciklama: "31 günlük Ramazan yolculuğu: hatıra tahmin oyunu, kişisel tefekkür notları ve başarı belgesiyle Sahabe iklimi.",
+                ozellikler: ["31 Bölüm", "155 Soru", "Tahmin Oyunu"],
                 link: "/SahabeninRamazanlari/",
                 logo: "logos/sahabenin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
             },
             {
                 id: "alimlerinramazanlari",
+                kategori: "ramazan",
                 durum: "calisma",
                 baslik: "Âlimlerin Ramazanları",
                 rozet: "Özel Çalışma",
                 aciklama: "İslâm âlimlerinin Ramazan iklimini, ibadet disiplinlerini ve ilimle yoğrulmuş hatıralarını bir araya getiren interaktif çalışma.",
+                ozellikler: ["30 Bölüm", "150 Soru", "Tefekkür Notu"],
                 link: "/alimlerinramazanlari/",
                 logo: "logos/alimlerin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
             },
+
+            /* --- 2. SAHABE VE ÖNCÜ ŞAHSİYETLER (3) --- */
             {
                 id: "sahabeyitani",
+                kategori: "sahabe",
                 durum: "calisma",
                 baslik: "Sahabeyi Tanı",
                 rozet: "Özel Çalışma",
-                aciklama: "82 kutlu sahabînin hayatını, örnekliklerini, kategorik incelemelerini, 1.640 özgün test sorusunu ve Kimim Ben oyununu bir araya getiren interaktif çalışma.",
+                aciklama: "82 kutlu sahabînin hayatını, örnekliklerini, kategorik incelemelerini ve Kimim Ben oyununu bir araya getiren kapsamlı çalışma.",
+                ozellikler: ["82 Sahabî", "1.640 Soru", "Kimim Ben"],
                 link: "/sahabeyitani/",
                 logo: "logos/sahabeyi-tani.jpg",
                 cta: "Çalışmayı İncele"
             },
             {
                 id: "imamnevevi",
+                kategori: "sahabe",
                 durum: "gecmis",
                 baslik: "İmâm Nevevî Kampı",
-                rozet: "21 Eylül – 6 Ekim 2026",
-                aciklama: "Büyüklerin Ayak İzleri kapsamında 15 ders, 10 değerlendirme sınavı ve Riyâzü's-Sâlihîn okuma takvimiyle hazırlanan kamp arşivi.",
+                rozet: "Kamp Arşivi • 2026",
+                aciklama: "Büyüklerin Ayak İzleri kapsamında ders özetleri, değerlendirme sınavları ve Riyâzü's-Sâlihîn okuma takvimiyle hazırlanan arşiv.",
+                ozellikler: ["15 Ders", "10 Sınav", "Okuma Takvimi"],
                 link: "/imamnevevi/",
                 logo: "logos/imam-nevevi.jpg",
                 cta: "Arşivi İncele"
             },
             {
+                id: "hadiskahramanlari",
+                kategori: "sahabe",
+                durum: "yakinda",
+                baslik: "Hadis Kahramanları",
+                rozet: "Özel Çalışma",
+                aciklama: "Hadis ilminin öncü sahabî ve muhaddis şahsiyetlerini, rivayet mirasını ve ilim adanmışlıklarını ele alan çalışma.",
+                ozellikler: ["9 Ders", "Ders Özetleri", "Test Soruları"],
+                link: "/hadiskahramanlari/",
+                logo: "logos/hadis-kahramanlari.png",
+                cta: "Çalışmayı İncele"
+            },
+
+            /* --- 3. SİYER VE AHLÂK OKUMALARI (3) --- */
+            {
                 id: "siyerdenahlaka",
+                kategori: "siyer-ahlak",
                 durum: "gecmis",
                 baslik: "Siyerden Ahlâka",
-                rozet: "19 Şubat – 19 Mart 2026",
-                aciklama: "29 günlük Siyer okumaları, ders özetleri, altın notlar, bölüm testleri ve 14 genel değerlendirme sınavından oluşan kamp arşivi.",
+                rozet: "Kamp Arşivi • 2026",
+                aciklama: "29 günlük Siyer okumaları, ders özetleri, altın notlar, bölüm testleri ve genel değerlendirme sınavlarından oluşan kamp arşivi.",
+                ozellikler: ["29 Bölüm", "14 Sınav", "Altın Notlar"],
                 link: "/siyerdenahlaka/",
                 logo: "logos/siyerden-ahlaka.png",
                 cta: "Arşivi İncele"
+            },
+            {
+                id: "herkesicinsiyer",
+                kategori: "siyer-ahlak",
+                durum: "yakinda",
+                baslik: "Herkes İçin Siyer",
+                rozet: "Özel Çalışma",
+                aciklama: "Peygamber Efendimiz'in (sas) hayatını baştan sona 30 bölümde ele alan temel siyer okumaları, özet notlar ve değerlendirme testleri.",
+                ozellikler: ["30 Bölüm", "150 Soru", "Siyer Okuması"],
+                link: "/herkesicinsiyer/",
+                logo: "logos/herkes-icin-siyer.png",
+                cta: "Çalışmayı İncele"
+            },
+            {
+                id: "siyerusulu",
+                kategori: "siyer-ahlak",
+                durum: "yakinda",
+                baslik: "Siyer Usulü",
+                rozet: "Özel Çalışma",
+                aciklama: "Siyer-i Nebî'yi doğru anlama, kaynakları tanıma ve hayata taşıma ilkelerini 15 derste inceleyen temel usul çalışması.",
+                ozellikler: ["15 Ders", "Usul Notları", "Test Soruları"],
+                link: "/siyerusulu/",
+                logo: "logos/siyer-usulu.png",
+                cta: "Çalışmayı İncele"
             }
         ];
 
         let activeFilter = "tumu";
+        let searchQuery = "";
+
+        function normalizeText(text) {
+            return (text || "")
+                .toLocaleLowerCase("tr-TR")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/ı/g, "i");
+        }
+
+        function getKategoriAdi(kategoriId) {
+            const found = KATEGORILER.find(k => k.id === kategoriId);
+            return found ? found.kisa : "";
+        }
 
         /* =========================================================
-           2. FİLTRE ÇUBUĞU VE KART LİSTELEME MOTORU
+           2. FİLTRE ÇUBUĞU, ARAMA VE KART LİSTELEME MOTORU
            ========================================================= */
         function renderFilters() {
             const filterBar = document.getElementById("filterBar");
             if (!filterBar) return;
 
             const aktifSayisi = CALISMALAR.filter(c => c.durum === "aktif").length;
-            const calismaSayisi = CALISMALAR.filter(c => c.durum === "calisma").length;
             const gecmisSayisi = CALISMALAR.filter(c => c.durum === "gecmis").length;
-            const toplamSayi = CALISMALAR.length;
 
             const filtreler = [
-                { id: "tumu", etiket: "Tümü", sayi: toplamSayi },
-                { id: "aktif", etiket: "Aktif Kamplar", sayi: aktifSayisi },
-                { id: "calisma", etiket: "Çalışmalar", sayi: calismaSayisi },
-                { id: "gecmis", etiket: "Geçmiş Kamplar", sayi: gecmisSayisi }
+                { id: "tumu", etiket: "Tümü", sayi: CALISMALAR.length }
             ];
+
+            if (aktifSayisi > 0) {
+                filtreler.push({ id: "aktif", etiket: "Aktif Kamplar", sayi: aktifSayisi });
+            }
+
+            KATEGORILER.forEach(kat => {
+                const sayi = CALISMALAR.filter(c => c.kategori === kat.id).length;
+                if (sayi > 0) {
+                    filtreler.push({ id: kat.id, etiket: kat.kisa, sayi: sayi });
+                }
+            });
+
+            if (gecmisSayisi > 0) {
+                filtreler.push({ id: "gecmis", etiket: "Kamp Arşivi", sayi: gecmisSayisi });
+            }
 
             filterBar.innerHTML = filtreler.map(f => `
                 <button
@@ -1272,119 +1573,194 @@
             renderCatalog();
         }
 
-        function createCardHtml(item) {
-            const liveDotHtml = item.durum === "aktif" ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+        function clearSearch() {
+            const input = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("searchClearBtn");
+            searchQuery = "";
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.remove("visible");
+            renderCatalog();
+        }
 
-            return `
-                <a href="${item.link}" class="work-card durum-${item.durum}">
-                    <div class="card-body">
-                        <div class="card-top">
-                            <div class="card-logo-box">
-                                <img
-                                    src="${item.logo}"
-                                    alt="${item.baslik} Logosu"
-                                    loading="lazy"
-                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-                                />
-                                <span class="logo-fallback" aria-hidden="true">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                                    </svg>
-                                </span>
-                            </div>
-                            <span class="card-meta">${liveDotHtml}${item.rozet}</span>
+        function createCardHtml(item) {
+            const isYakinda = item.durum === "yakinda";
+            const liveDotHtml = item.durum === "aktif" ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+            const displayRozet = isYakinda ? "Yakında" : item.rozet;
+            const displayCta = isYakinda ? "Hazırlanıyor" : item.cta;
+            const tagsHtml = Array.isArray(item.ozellikler) && item.ozellikler.length > 0
+                ? `<div class="card-tags">${item.ozellikler.map(t => `<span class="card-tag">${t}</span>`).join("")}</div>`
+                : "";
+
+            const ctaArrowHtml = isYakinda
+                ? ""
+                : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                       <line x1="5" y1="12" x2="19" y2="12" />
+                       <polyline points="12 5 19 12 12 19" />
+                   </svg>`;
+
+            const innerHtml = `
+                <div class="card-body">
+                    <div class="card-top">
+                        <div class="card-logo-box">
+                            <img
+                                src="${item.logo}"
+                                alt="${item.baslik} Logosu"
+                                loading="lazy"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                            />
+                            <span class="logo-fallback" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg>
+                            </span>
                         </div>
-                        <h3 class="card-title">${item.baslik}</h3>
-                        <p class="card-desc">${item.aciklama}</p>
+                        <span class="card-meta">${liveDotHtml}${displayRozet}</span>
                     </div>
-                    <div class="card-footer">
-                        <span class="card-cta">
-                            <span>${item.cta}</span>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12" />
-                                <polyline points="12 5 19 12 12 19" />
-                            </svg>
-                        </span>
-                    </div>
-                </a>
+                    <h3 class="card-title">${item.baslik}</h3>
+                    <p class="card-desc">${item.aciklama}</p>
+                    ${tagsHtml}
+                </div>
+                <div class="card-footer">
+                    <span class="card-cat-label">${getKategoriAdi(item.kategori)}</span>
+                    <span class="card-cta">
+                        <span>${displayCta}</span>
+                        ${ctaArrowHtml}
+                    </span>
+                </div>
             `;
+
+            if (isYakinda) {
+                return `<div class="work-card durum-yakinda" aria-disabled="true">${innerHtml}</div>`;
+            }
+
+            return `<a href="${item.link}" class="work-card durum-${item.durum}">${innerHtml}</a>`;
+        }
+
+        function matchesSearch(item, q) {
+            if (!q) return true;
+            const haystack = normalizeText([
+                item.baslik,
+                item.aciklama,
+                item.durum === "yakinda" ? "yakinda hazirlaniyor" : item.rozet,
+                getKategoriAdi(item.kategori),
+                ...(item.ozellikler || [])
+            ].join(" "));
+            return haystack.includes(q);
         }
 
         function renderCatalog() {
             const container = document.getElementById("catalogContainer");
             if (!container) return;
 
-            const aktifler = CALISMALAR.filter(c => c.durum === "aktif");
-            const calismalar = CALISMALAR.filter(c => c.durum === "calisma");
-            const gecmisler = CALISMALAR.filter(c => c.durum === "gecmis");
+            const q = normalizeText(searchQuery.trim());
+            const filtered = CALISMALAR.filter(item => {
+                if (!matchesSearch(item, q)) return false;
+                if (activeFilter === "tumu") return true;
+                if (activeFilter === "aktif") return item.durum === "aktif";
+                if (activeFilter === "gecmis") return item.durum === "gecmis";
+                return item.kategori === activeFilter;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-search-box">
+                        <p>"<strong>${searchQuery.trim()}</strong>" ile eşleşen bir çalışma bulunamadı.</p>
+                        <button type="button" class="empty-channel-btn" onclick="clearSearch()">Aramayı Temizle</button>
+                    </div>
+                `;
+                return;
+            }
 
             let html = "";
 
-            /* 1. BÖLÜM: AKTİF KAMPLAR */
-            if (activeFilter === "tumu" || activeFilter === "aktif") {
-                html += `<section class="catalog-section" aria-label="Aktif Kamplar">`;
-                html += `<h2 class="section-title">Aktif Kamplar</h2>`;
+            if (q || activeFilter !== "tumu") {
+                const baslik = q
+                    ? `Arama Sonuçları (${filtered.length})`
+                    : (activeFilter === "gecmis"
+                        ? "Geçmiş Kamplar Arşivi"
+                        : activeFilter === "aktif"
+                            ? "Aktif Kamplar"
+                            : (KATEGORILER.find(k => k.id === activeFilter)?.baslik || "Çalışmalar"));
 
-                if (aktifler.length === 0) {
-                    html += `
-                        <div class="empty-active-box">
-                            <div class="empty-active-left">
-                                <span class="empty-active-icon" aria-hidden="true">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-                                    </svg>
-                                </span>
-                                <span>Şu an devam eden aktif bir kamp bulunmuyor. Yeni kamp duyurularından anında haberdar olmak için Telegram kanalımıza katılabilirsiniz.</span>
-                            </div>
-                            <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="empty-channel-btn">
-                                <span>Duyuru Kanalına Katıl</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="7" y1="17" x2="17" y2="7" />
-                                    <polyline points="7 7 17 7 17 17" />
-                                </svg>
-                            </a>
-                        </div>
-                    `;
-                } else {
-                    html += `<div class="cards-grid">${aktifler.map(createCardHtml).join("")}</div>`;
-                    html += `
-                        <div class="channel-strip">
-                            <span>Yeni ders özetleri ve sınav duyuruları için Telegram kanalımızı takip edebilirsiniz.</span>
-                            <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="channel-strip-link">
-                                <span>t.me/siyerkamplari</span>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="7" y1="17" x2="17" y2="7" />
-                                    <polyline points="7 7 17 7 17 17" />
-                                </svg>
-                            </a>
-                        </div>
-                    `;
-                }
-
-                html += `</section>`;
-            }
-
-            /* 2. BÖLÜM: DİĞER ÇALIŞMALAR */
-            if ((activeFilter === "tumu" || activeFilter === "calisma") && calismalar.length > 0) {
+                const gridClass = filtered.length >= 3 ? "cards-grid grid-3" : "cards-grid";
                 html += `
-                    <section class="catalog-section" aria-label="Diğer Çalışmalar">
-                        <h2 class="section-title">Diğer Çalışmalar</h2>
-                        <div class="cards-grid">${calismalar.map(createCardHtml).join("")}</div>
+                    <section class="catalog-section" aria-label="${baslik}">
+                        <div class="section-head">
+                            <h2 class="section-title">${baslik}</h2>
+                            <span class="section-sub">${filtered.length} çalışma</span>
+                        </div>
+                        <div class="${gridClass}">${filtered.map(createCardHtml).join("")}</div>
                     </section>
                 `;
+                container.innerHTML = html;
+                return;
             }
 
-            /* 3. BÖLÜM: GEÇMİŞ KAMPLAR */
-            if ((activeFilter === "tumu" || activeFilter === "gecmis") && gecmisler.length > 0) {
+            /* VARSAYILAN GÖRÜNÜM (TÜMÜ): AKTİF KAMP VİTRİNİ + KONU RAFLARI */
+            const aktifler = filtered.filter(c => c.durum === "aktif");
+            html += `<section class="catalog-section" aria-label="Aktif Kamplar">`;
+            if (aktifler.length === 0) {
                 html += `
-                    <section class="catalog-section" aria-label="Geçmiş Kamplar">
-                        <h2 class="section-title">Geçmiş Kamplar</h2>
-                        <div class="cards-grid">${gecmisler.map(createCardHtml).join("")}</div>
-                    </section>
+                    <div class="empty-active-box">
+                        <div class="empty-active-left">
+                            <span class="empty-active-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                                </svg>
+                            </span>
+                            <span>Şu an devam eden aktif bir kamp bulunmuyor. Yeni kamp duyurularından anında haberdar olmak için Telegram kanalımıza katılabilirsiniz.</span>
+                        </div>
+                        <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="empty-channel-btn">
+                            <span>Duyuru Kanalına Katıl</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7" />
+                                <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                        </a>
+                    </div>
+                `;
+            } else {
+                const aktifGridClass = aktifler.length >= 3 ? "cards-grid grid-3" : "cards-grid";
+                html += `
+                    <div class="section-head">
+                        <h2 class="section-title">Aktif Kamplar</h2>
+                        <span class="section-sub">Devam eden dönem</span>
+                    </div>
+                    <div class="${aktifGridClass}">${aktifler.map(createCardHtml).join("")}</div>
+                    <div class="channel-strip">
+                        <span>Yeni ders özetleri ve sınav duyuruları için Telegram kanalımızı takip edebilirsiniz.</span>
+                        <a href="https://t.me/siyerkamplari" target="_blank" rel="noopener noreferrer" class="channel-strip-link">
+                            <span>t.me/siyerkamplari</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7" />
+                                <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                        </a>
+                    </div>
                 `;
             }
+            html += `</section>`;
+
+            KATEGORILER.forEach(kat => {
+                const items = filtered.filter(c => c.kategori === kat.id && c.durum !== "aktif");
+                if (items.length === 0) return;
+
+                const gridClass = items.length >= 3 ? "cards-grid grid-3" : "cards-grid";
+                html += `
+                    <section class="catalog-section" aria-label="${kat.baslik}">
+                        <div class="section-head">
+                            <h2 class="section-title">${kat.baslik}</h2>
+                            <span class="section-sub">${kat.altBaslik}</span>
+                        </div>
+                        <div class="${gridClass}">${items.map(createCardHtml).join("")}</div>
+                    </section>
+                `;
+            });
 
             container.innerHTML = html;
         }
@@ -1460,6 +1836,18 @@
 
             renderFilters();
             renderCatalog();
+
+            const searchInput = document.getElementById("searchInput");
+            const searchClearBtn = document.getElementById("searchClearBtn");
+            if (searchInput) {
+                searchInput.addEventListener("input", function (e) {
+                    searchQuery = e.target.value;
+                    if (searchClearBtn) {
+                        searchClearBtn.classList.toggle("visible", searchQuery.trim().length > 0);
+                    }
+                    renderCatalog();
+                });
+            }
 
             const topbar = document.getElementById("topbar");
             if (topbar) {
