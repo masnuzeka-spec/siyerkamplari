@@ -1,11 +1,33 @@
+// Siyer Usulü — İpucu Oyunu (Güvenli Alan Eşleştirmeli)
+
 import { EPISODES } from '../data/episodes.js';
 import { getState, updateGameBest } from './storage.js';
 import { escapeHtml, getDayLabel, shuffleArray } from './utils.js';
 
 let gameSession = null;
 
+/**
+ * Bölüm nesnesinden şıklarda gösterilecek başlığı güvenli biçimde döndürür.
+ * episodes.js içinde 'konu', 'topic', 'shortTitle' veya 'title' alanlarından hangisi varsa onu kullanır.
+ */
+function getEpisodeLabel(ep) {
+  if (!ep) return '';
+  return ep.konu || ep.topic || ep.shortTitle || ep.title || getDayLabel(ep.day);
+}
+
+/**
+ * Bölümün ipuçlarını güvenli bir dizi olarak döndürür.
+ */
+function getEpisodeClues(ep) {
+  if (Array.isArray(ep?.clues) && ep.clues.length > 0) return ep.clues;
+  if (Array.isArray(ep?.lessons) && ep.lessons.length > 0) return ep.lessons.slice(0, 3);
+  if (ep?.summary) return [ep.summary];
+  return ['Bu bölümün başlığını tahmin ediniz.'];
+}
+
 function createSession() {
-  const rounds = shuffleArray(EPISODES).slice(0, 10);
+  const pool = Array.isArray(EPISODES) ? EPISODES : [];
+  const rounds = shuffleArray(pool).slice(0, Math.min(10, pool.length));
   return {
     rounds,
     index: 0,
@@ -13,7 +35,7 @@ function createSession() {
     clueCount: 1,
     answered: false,
     pickedDay: null,
-    options: buildOptions(rounds[0])
+    options: rounds.length > 0 ? buildOptions(rounds[0]) : []
   };
 }
 
@@ -27,15 +49,26 @@ export function renderGame(container, onNavigate) {
   const s = gameSession;
   const best = getState().gameBest;
 
+  if (!s.rounds.length) {
+    container.innerHTML = `
+      <div class="card fade-in" style="text-align:center;padding:28px 18px;">
+        <p style="color:var(--text-secondary);">Oyun için yeterli bölüm verisi bulunamadı.</p>
+        <button class="btn btn-primary" id="btn-game-home" style="margin-top:12px;">Ana Sayfa</button>
+      </div>
+    `;
+    container.querySelector('#btn-game-home')?.addEventListener('click', () => onNavigate('home'));
+    return;
+  }
+
   if (s.index >= s.rounds.length) {
     updateGameBest(s.score);
     const updatedBest = getState().gameBest;
     container.innerHTML = `
       <div class="card fade-in" style="text-align:center;padding:28px 18px;">
-        <span class="badge badge-accent">Bu Olay Hangi Bölüm? • Oyun Tamamlandı</span>
+        <span class="badge badge-accent">Bu Ders Hangisi? • Oyun Tamamlandı</span>
         <h1 style="font-size:2.1rem;margin:12px 0 6px;">${s.score} Puan</h1>
         <p style="color:var(--text-secondary);margin-bottom:16px;">
-          10 tur tamamlandı. En yüksek skorun: <strong>${updatedBest} puan</strong>.
+          ${s.rounds.length} tur tamamlandı. En yüksek skorun: <strong>${updatedBest} puan</strong>.
         </p>
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="btn-game-restart">Yeni Oyun Başlat</button>
@@ -52,6 +85,8 @@ export function renderGame(container, onNavigate) {
   }
 
   const target = s.rounds[s.index];
+  const clues = getEpisodeClues(target);
+  const targetLabel = getEpisodeLabel(target);
   const pointsMap = { 1: 30, 2: 20, 3: 10 };
   const potentialPts = pointsMap[s.clueCount] || 10;
 
@@ -69,7 +104,7 @@ export function renderGame(container, onNavigate) {
         </div>
 
         <div class="clue-list">
-          ${target.clues
+          ${clues
             .slice(0, s.clueCount)
             .map(
               (clue, i) => `
@@ -82,9 +117,9 @@ export function renderGame(container, onNavigate) {
         </div>
 
         ${
-          !s.answered && s.clueCount < target.clues.length
+          !s.answered && s.clueCount < clues.length
             ? `<button class="btn btn-secondary btn-sm" id="btn-more-clue" style="margin-bottom:8px;">
-                Bir İpucu Daha Aç (${s.clueCount}/${target.clues.length})
+                Bir İpucu Daha Aç (${s.clueCount}/${clues.length})
               </button>`
             : ''
         }
@@ -100,7 +135,7 @@ export function renderGame(container, onNavigate) {
               return `
                 <button class="quiz-opt ${cls}" data-guess="${opt.day}" ${s.answered ? 'disabled' : ''}>
                   <span class="opt-letter">${idx + 1}</span>
-                  <span>${escapeHtml(opt.konu)}</span>
+                  <span>${escapeHtml(getEpisodeLabel(opt))}</span>
                 </button>`;
             })
             .join('')}
@@ -109,8 +144,8 @@ export function renderGame(container, onNavigate) {
         ${
           s.answered
             ? `<div class="quiz-feedback">
-                <strong>${s.pickedDay === target.day ? `Doğru! (+${potentialPts} puan)` : `Doğru cevap: ${escapeHtml(target.konu)}`}</strong>
-                <p style="margin-top:4px;">${escapeHtml(getDayLabel(target.day))} — ${escapeHtml(target.title)}</p>
+                <strong>${s.pickedDay === target.day ? `Doğru! (+${potentialPts} puan)` : `Doğru cevap: ${escapeHtml(targetLabel)}`}</strong>
+                <p style="margin-top:4px;">${escapeHtml(getDayLabel(target.day))} — ${escapeHtml(target.title || targetLabel)}</p>
               </div>
               <div style="margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-secondary btn-sm" id="btn-open-target-ep">Bölümü İncele</button>
@@ -123,7 +158,7 @@ export function renderGame(container, onNavigate) {
   `;
 
   container.querySelector('#btn-more-clue')?.addEventListener('click', () => {
-    if (s.clueCount < target.clues.length) {
+    if (s.clueCount < clues.length) {
       s.clueCount += 1;
       renderGame(container, onNavigate);
     }
