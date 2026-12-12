@@ -1,0 +1,25 @@
+{
+  "name": "Siyer Usulü • 33 Derslik İnteraktif Çalışma",
+  "short_name": "Siyer Usulü",
+  "description": "Muhammed Emin Yıldırım’ın Samed Medresesi Siyer Usulü dersleri üzerine hazırlanmış 33 derslik, 165 soruluk interaktif çalışma ve test uygulaması.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EFE2",
+  "theme_color": "#F5EFE2",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

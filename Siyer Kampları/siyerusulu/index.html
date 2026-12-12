@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="sepia" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Siyer Usulü • 33 Derslik İnteraktif Çalışma</title>
+  <meta name="description" content="Muhammed Emin Yıldırım’ın Samed Medresesi Siyer Usulü dersleri üzerine hazırlanmış 33 derslik, 165 soruluk interaktif çalışma ve test uygulaması." />
+  <meta name="theme-color" content="#F5EFE2" />
+
+  <!-- Open Graph / Sosyal Paylaşım -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Siyer Usulü • 33 Derslik İnteraktif Çalışma" />
+  <meta property="og:description" content="33 ders, 165 test sorusu, hatırlama oyunu, ders notları ve katılım belgesi ile Siyer Usulü çalışması." />
+  <meta property="og:image" content="./assets/images/og-cover.png" />
+
+  <!-- PWA & İkonlar (Alt klasör uyumlu ./ göreli yollar) -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Siyer Usulü" />
+
+  <!-- Yazı Tipleri (Siyer Kampları ile uyumlu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stil Dosyaları -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header id="app-header"></header>
+    <main id="app-main" class="app-main" tabindex="-1"></main>
+    <nav id="app-bottom-nav" class="bottom-nav" aria-label="Ana gezinme"></nav>
+  </div>
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+@media (max-width: 480px) {
+  .header-sub {
+    display: none;
+  }
+
+  .header-title {
+    font-size: 1rem;
+  }
+
+  .home-hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .section-head {
+    align-items: center;
+  }
+
+  .section-head h1 {
+    font-size: 1.42rem;
+  }
+
+  .section-head-meta {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lesson-item .justify-text,
+  .home-hero-desc.justify-text {
+    text-align: left;
+  }
+
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .daily-card .btn {
+    width: 100%;
+  }
+
+  .detail-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .app-main {
+    padding: 22px 20px calc(var(--bottom-nav-height) + 34px);
+  }
+
+  .home-logo-frame {
+    width: 124px;
+    height: 124px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .detail-action-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .modal-root {
+    align-items: center;
+  }
+}
+
+@media (min-width: 820px) {
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .home-hero {
+    padding: 24px 28px 22px;
+  }
+}
