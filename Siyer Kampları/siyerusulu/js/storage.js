@@ -1,10 +1,27 @@
+// Siyer Usulü — Güvenli Depolama ve Tercih Yönetimi
 import { APP_SETTINGS } from '../data/app-settings.js';
 
+// app-settings.js içindeki olası eksik alanlara karşı güvenli varsayılanlar
+const SAFE_STORAGE_KEY = APP_SETTINGS?.storageKey || 'siyer_usulu_state_v1';
+const SAFE_STORAGE_VERSION = APP_SETTINGS?.storageVersion || APP_SETTINGS?.version || '1.0';
+const SAFE_DEFAULTS = {
+  theme: APP_SETTINGS?.defaults?.theme || APP_SETTINGS?.defaultTheme || 'sepia',
+  fontScale: Number(APP_SETTINGS?.defaults?.fontScale ?? APP_SETTINGS?.defaultFontScale ?? 1) || 1,
+  homeLayout: APP_SETTINGS?.defaults?.homeLayout || APP_SETTINGS?.defaultHomeLayout || 'grid'
+};
+const SAFE_THEMES = Array.isArray(APP_SETTINGS?.themes) && APP_SETTINGS.themes.length > 0
+  ? APP_SETTINGS.themes
+  : [{ id: 'sepia' }, { id: 'light' }, { id: 'dark' }];
+const SAFE_FONT_LIMITS = {
+  min: Number(APP_SETTINGS?.fontScaleLimits?.min ?? 0.85),
+  max: Number(APP_SETTINGS?.fontScaleLimits?.max ?? 1.3)
+};
+
 const DEFAULT_STATE = {
-  version: APP_SETTINGS.storageVersion,
-  theme: APP_SETTINGS.defaults.theme,
-  fontScale: APP_SETTINGS.defaults.fontScale,
-  homeLayout: APP_SETTINGS.defaults.homeLayout,
+  version: SAFE_STORAGE_VERSION,
+  theme: SAFE_DEFAULTS.theme,
+  fontScale: SAFE_DEFAULTS.fontScale,
+  homeLayout: SAFE_DEFAULTS.homeLayout,
   introSeen: false,
   readDays: [],
   favorites: [],
@@ -13,29 +30,39 @@ const DEFAULT_STATE = {
   gameBest: 0
 };
 
+function cloneDefaultState() {
+  try {
+    return structuredClone(DEFAULT_STATE);
+  } catch {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
 let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(APP_SETTINGS.storageKey);
-    if (!raw) return structuredClone(DEFAULT_STATE);
+    const raw = localStorage.getItem(SAFE_STORAGE_KEY);
+    if (!raw) return cloneDefaultState();
     const parsed = JSON.parse(raw);
     return {
-      ...structuredClone(DEFAULT_STATE),
+      ...cloneDefaultState(),
       ...parsed,
+      readDays: Array.isArray(parsed.readDays) ? parsed.readDays : [],
+      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
       notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
       quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {}
     };
   } catch {
-    return structuredClone(DEFAULT_STATE);
+    return cloneDefaultState();
   }
 }
 
 function saveState() {
   try {
-    localStorage.setItem(APP_SETTINGS.storageKey, JSON.stringify(state));
+    localStorage.setItem(SAFE_STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Depolama doluysa sessizce devam et
+    // Depolama dolu veya kısıtlıysa sessizce devam et
   }
 }
 
@@ -44,12 +71,12 @@ export function getState() {
 }
 
 export function applyPreferences() {
-  const validThemes = APP_SETTINGS.themes.map((t) => t.id);
-  const theme = validThemes.includes(state.theme) ? state.theme : APP_SETTINGS.defaults.theme;
+  const validThemes = SAFE_THEMES.map((t) => (typeof t === 'string' ? t : t.id));
+  const theme = validThemes.includes(state.theme) ? state.theme : SAFE_DEFAULTS.theme;
   document.documentElement.setAttribute('data-theme', theme);
   const clamped = Math.min(
-    APP_SETTINGS.fontScaleLimits.max,
-    Math.max(APP_SETTINGS.fontScaleLimits.min, Number(state.fontScale) || 1)
+    SAFE_FONT_LIMITS.max,
+    Math.max(SAFE_FONT_LIMITS.min, Number(state.fontScale) || 1)
   );
   document.documentElement.style.setProperty('--font-scale', String(clamped));
 }
@@ -61,8 +88,8 @@ export function setTheme(themeId) {
 }
 
 export function stepFontScale(delta) {
-  const { min, max } = APP_SETTINGS.fontScaleLimits;
-  const next = Math.round((state.fontScale + delta) * 100) / 100;
+  const { min, max } = SAFE_FONT_LIMITS;
+  const next = Math.round(((Number(state.fontScale) || 1) + delta) * 100) / 100;
   state.fontScale = Math.min(max, Math.max(min, next));
   saveState();
   applyPreferences();
