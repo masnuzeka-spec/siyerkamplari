@@ -6,7 +6,7 @@
     <title>Siyer Kampları | Gönüllü Eğitim Platformu</title>
     <meta name="title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
     <meta name="application-name" content="Siyer Kampları" />
-    <meta name="description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+    <meta name="description" content="Siyer Vakfı’nın kıymetli çalışmalarından daha verimli istifade edebilmek için gönüllü olarak hazırlanan dijital kamplar, okuma serileri ve etkileşimli testler tek çatı altında." />
     <meta name="google-site-verification" content="9RYwk0LB9AgTPeroMMV7Qw4U9XmsBREkoLDCJtZAqxg" />
     <link rel="canonical" href="https://www.siyerkamplari.com.tr/" />
 
@@ -16,7 +16,7 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Siyer Kampları",
-        "alternateName": ["Siyer Kampları Platformu", "siyerkamplari.com.tr"],
+        "alternateName": "Siyer Kampları Gönüllü Eğitim Platformu",
         "url": "https://www.siyerkamplari.com.tr/"
     }
     </script>
@@ -24,6 +24,7 @@
     <!-- PWA ve Uygulama İkonları -->
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" id="themeColorMeta" content="#F7F3EB" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Siyer Kampları" />
@@ -36,13 +37,13 @@
     <meta property="og:site_name" content="Siyer Kampları" />
     <meta property="og:url" content="https://www.siyerkamplari.com.tr/" />
     <meta property="og:title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
-    <meta property="og:description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+    <meta property="og:description" content="Siyer Vakfı’nın kıymetli çalışmalarından daha verimli istifade edebilmek için gönüllü olarak hazırlanan dijital kamplar, okuma serileri ve etkileşimli testler tek çatı altında." />
     <meta property="og:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg" />
 
     <!-- Twitter / X Önizlemesi -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Siyer Kampları | Gönüllü Eğitim Platformu" />
-    <meta name="twitter:description" content="İlim ve ahlak yolunda hazırlanan dijital eğitim kampları ve gönüllü çalışmalar tek çatı altında." />
+    <meta name="twitter:description" content="Siyer Vakfı’nın kıymetli çalışmalarından daha verimli istifade edebilmek için gönüllü olarak hazırlanan dijital kamplar, okuma serileri ve etkileşimli testler tek çatı altında." />
     <meta name="twitter:image" content="https://www.siyerkamplari.com.tr/social-preview.jpg" />
 
     <!-- Yazı Tipleri: Lora (Başlıklar) & Plus Jakarta Sans (Gövde ve Arayüz) -->
@@ -225,17 +226,18 @@
             padding: 4px 0;
         }
 
+        /* Çerçevesiz ve Şeffaf Üst Logo (Kâğıt temasında tamamen şeffaf, Gece temasında okunaklı) */
         .brand-mark {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background-color: #FFFFFF;
-            border: 1px solid var(--border-subtle);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: transparent;
+            border: none;
             color: var(--primary);
             display: grid;
             place-items: center;
             overflow: hidden;
-            padding: 3px;
+            padding: 0;
             flex-shrink: 0;
         }
 
@@ -244,6 +246,15 @@
             height: 100%;
             object-fit: contain;
             display: block;
+        }
+
+        [data-theme="kagit"] .brand-mark img {
+            mix-blend-mode: multiply;
+        }
+
+        [data-theme="gece"] .brand-mark {
+            background-color: rgba(255, 253, 249, 0.94);
+            padding: 3px;
         }
 
         .logo-fallback {
@@ -362,18 +373,19 @@
             min-width: 0;
         }
 
+        /* Çerçevesiz ve Şeffaf Ana Logo */
         .hero-logo-medallion {
-            width: 82px;
-            height: 82px;
-            border-radius: 18px;
-            background-color: #FFFFFF;
-            border: 1.5px solid rgba(166, 124, 55, 0.35);
-            padding: 6px;
-            box-shadow: var(--shadow-logo);
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            box-shadow: none;
             display: grid;
             place-items: center;
             overflow: hidden;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: var(--primary);
         }
 
@@ -382,6 +394,16 @@
             height: 100%;
             object-fit: contain;
             display: block;
+        }
+
+        [data-theme="kagit"] .hero-logo-medallion img {
+            mix-blend-mode: multiply;
+        }
+
+        [data-theme="gece"] .hero-logo-medallion {
+            background-color: rgba(255, 253, 249, 0.95);
+            padding: 7px;
+            box-shadow: var(--shadow-logo);
         }
 
         .hero h1 {
@@ -766,24 +788,36 @@
             min-width: 0;
         }
 
+        /* Çerçevesiz ve Şeffaf Kart Logosu */
         .card-logo-box {
-            width: 54px;
-            height: 54px;
+            width: 58px;
+            height: 58px;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            background-color: #FFFFFF;
+            border: none;
+            background-color: transparent;
             display: grid;
             place-items: center;
             flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            box-shadow: none;
         }
 
         .card-logo-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
+            border-radius: 10px;
+        }
+
+        [data-theme="kagit"] .card-logo-box img {
+            mix-blend-mode: multiply;
+        }
+
+        [data-theme="gece"] .card-logo-box {
+            background-color: rgba(255, 253, 249, 0.94);
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
         }
 
         .durum-aktif .card-logo-box {
@@ -1096,9 +1130,9 @@
             }
 
             .hero-logo-medallion {
-                width: 72px;
-                height: 72px;
-                margin-bottom: 14px;
+                width: 80px;
+                height: 80px;
+                margin-bottom: 12px;
             }
 
             .editorial-card {
@@ -1365,11 +1399,6 @@
     <script>
         /* =========================================================
            1. KATEGORİ TANIMLARI VE VERİ KAYNAĞI (3 x 3 = 9 ÇALIŞMA)
-           Yeni çalışmayı alt klasöre yüklediğinizde sadece ilgili
-           kartın durum: "yakinda" satırını durum: "calisma" yapmanız
-           yeterlidir; bağlantı ve buton otomatik aktif olur.
-           kategori: "ramazan" | "sahabe" | "siyer-ahlak"
-           durum: "aktif" | "calisma" | "gecmis" | "yakinda"
            ========================================================= */
         const KATEGORILER = [
             {
@@ -1463,7 +1492,7 @@
                 baslik: "Hadis Kahramanları",
                 rozet: "Özel Çalışma",
                 aciklama: "Hadis ilminin öncü sahabî ve muhaddis şahsiyetlerini, rivayet mirasını ve ilim adanmışlıklarını ele alan çalışma.",
-                ozellikler: ["9 Ders", "Ders Özetleri", "Test Soruları"],
+                ozellikler: ["9 Ders", "45 Soru", "Hadis Oyunu"],
                 link: "/hadiskahramanlari/",
                 logo: "logos/hadis-kahramanlari.png",
                 cta: "Çalışmayı İncele"
@@ -1501,7 +1530,7 @@
                 baslik: "Siyer Usulü",
                 rozet: "Özel Çalışma",
                 aciklama: "Siyer-i Nebî'yi doğru anlama, kaynakları tanıma ve hayata taşıma ilkelerini 33 derste inceleyen temel usul çalışması.",
-                ozellikler: ["33 Ders", "Usul Notları", "Test Soruları"],
+                ozellikler: ["33 Ders", "165 Soru", "Usul Notları"],
                 link: "/siyerusulu/",
                 logo: "logos/siyer-usulu.png",
                 cta: "Çalışmayı İncele"
