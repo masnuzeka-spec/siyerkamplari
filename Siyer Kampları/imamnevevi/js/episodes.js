@@ -9,6 +9,15 @@ import { escapeHtml, getDayLabel, ICONS, normalizeTr, showToast } from './utils.
 let activeCategory = 'all';
 let searchTerm = '';
 
+/**
+ * Bölüm nesnesindeki altın notlar / kazanımlar dizisini güvenli biçimde döndürür.
+ */
+function getEpisodeLessons(ep) {
+  if (!ep) return [];
+  const raw = ep.keyLessons || ep.lessons || ep.goldenNotes || ep.highlights || ep.takeaways;
+  return Array.isArray(raw) ? raw : [];
+}
+
 function openLessonPrintView(ep, detailedSections) {
   const sectionsHtml =
     Array.isArray(detailedSections) && detailedSections.length
@@ -16,18 +25,18 @@ function openLessonPrintView(ep, detailedSections) {
           .map(
             (sec) => `
           <div class="sec">
-            <h3>${escapeHtml(sec.title)}</h3>
+            <h3>${escapeHtml(sec.title || '')}</h3>
             <ul>
-              ${sec.bullets
-                .map((b) => `<li><strong>${escapeHtml(b.lead)}</strong> ${escapeHtml(b.text)}</li>`)
+              ${(Array.isArray(sec.bullets) ? sec.bullets : [])
+                .map((b) => `<li><strong>${escapeHtml(b.lead || '')}</strong> ${escapeHtml(b.text || '')}</li>`)
                 .join('')}
             </ul>
           </div>`
           )
           .join('')
-      : `<p>${escapeHtml(ep.summary)}</p>`;
+      : `<p>${escapeHtml(ep.summary || '')}</p>`;
 
-  const lessonsHtml = (ep.keyLessons || [])
+  const lessonsHtml = getEpisodeLessons(ep)
     .map((l) => `<li>${escapeHtml(l)}</li>`)
     .join('');
 
@@ -58,7 +67,7 @@ function openLessonPrintView(ep, detailedSections) {
   <div class="hdr">
     <div class="meta">${escapeHtml(APP_SETTINGS.appName)} • ${escapeHtml(getDayLabel(ep.day))} • ${escapeHtml(getCategoryLabel(ep.category))}</div>
     <h1>${escapeHtml(ep.title)}</h1>
-    <p class="sub">${escapeHtml(ep.subtitle)}</p>
+    ${ep.subtitle ? `<p class="sub">${escapeHtml(ep.subtitle)}</p>` : ''}
   </div>
   ${ep.summary ? `<div class="lead">${escapeHtml(ep.summary)}</div>` : ''}
   ${sectionsHtml}
@@ -91,7 +100,7 @@ export function renderEpisodesList(container, onNavigate) {
     if (activeCategory !== 'all' && ep.category !== activeCategory) return false;
     if (!normalizedQuery) return true;
     const hay = normalizeTr(
-      `${ep.day} ${ep.title} ${ep.subtitle} ${ep.summary} ${(ep.keyLessons || []).join(' ')}`
+      `${ep.day} ${ep.title || ''} ${ep.subtitle || ''} ${ep.summary || ''} ${getEpisodeLessons(ep).join(' ')}`
     );
     return hay.includes(normalizedQuery);
   });
@@ -141,8 +150,8 @@ export function renderEpisodesList(container, onNavigate) {
                     ${isFav ? `<span class="mini-pill fav">♥</span>` : ''}
                   </div>
                 </div>
-                <h3 class="ep-card-title">${escapeHtml(ep.title)}</h3>
-                <p class="ep-card-sub">${escapeHtml(ep.subtitle)}</p>
+                <h3 class="ep-card-title">${escapeHtml(ep.title || '')}</h3>
+                <p class="ep-card-sub">${escapeHtml(ep.subtitle || '')}</p>
                 <div class="ep-card-foot">
                   <span class="ep-cat-tag">${escapeHtml(getCategoryLabel(ep.category))}</span>
                   <span class="ep-read-cta">Dersi Oku →</span>
@@ -199,12 +208,13 @@ export function renderEpisodeDetail(container, day, onNavigate) {
   const isFav = state.favorites.includes(ep.day);
   const savedNote = state.notes[String(ep.day)] || '';
   const quizScore = state.quizScores[String(ep.day)];
-  const detailedSections = EPISODE_SUMMARIES[ep.day] || null;
+  const detailedSections = EPISODE_SUMMARIES[ep.day] || ep.summarySections || null;
+  const lessons = getEpisodeLessons(ep);
 
   const summaryHtml =
     Array.isArray(detailedSections) && detailedSections.length
       ? `
-        <p class="detail-summary-lead">${escapeHtml(ep.summary)}</p>
+        ${ep.summary ? `<p class="detail-summary-lead">${escapeHtml(ep.summary)}</p>` : ''}
         <div class="summary-sections">
           ${detailedSections
             .map(
@@ -212,15 +222,15 @@ export function renderEpisodeDetail(container, day, onNavigate) {
             <div class="summary-section">
               <h3 class="summary-section-title">
                 <span class="summary-section-num">${idx + 1}</span>
-                <span>${escapeHtml(sec.title)}</span>
+                <span>${escapeHtml(sec.title || '')}</span>
               </h3>
               <ul class="summary-bullet-list">
-                ${sec.bullets
+                ${(Array.isArray(sec.bullets) ? sec.bullets : [])
                   .map(
                     (b) => `
                   <li>
-                    <strong class="summary-bullet-lead">${escapeHtml(b.lead)}</strong>
-                    <span>${escapeHtml(b.text)}</span>
+                    <strong class="summary-bullet-lead">${escapeHtml(b.lead || '')}</strong>
+                    <span>${escapeHtml(b.text || '')}</span>
                   </li>`
                   )
                   .join('')}
@@ -230,7 +240,7 @@ export function renderEpisodeDetail(container, day, onNavigate) {
             .join('')}
         </div>
       `
-      : `<p class="detail-summary">${escapeHtml(ep.summary)}</p>`;
+      : `<p class="detail-summary">${escapeHtml(ep.summary || '')}</p>`;
 
   container.innerHTML = `
     <article class="episode-detail">
@@ -253,8 +263,8 @@ export function renderEpisodeDetail(container, day, onNavigate) {
           <span class="badge badge-primary">${getDayLabel(ep.day)}</span>
           <span class="badge badge-soft">${escapeHtml(getCategoryLabel(ep.category))}</span>
         </div>
-        <h1>${escapeHtml(ep.title)}</h1>
-        <p class="detail-sub">${escapeHtml(ep.subtitle)}</p>
+        <h1>${escapeHtml(ep.title || '')}</h1>
+        ${ep.subtitle ? `<p class="detail-sub">${escapeHtml(ep.subtitle)}</p>` : ''}
 
         <div class="detail-quick-tools">
           <button class="btn btn-secondary btn-sm" id="btn-print-pdf" type="button">
@@ -269,20 +279,28 @@ export function renderEpisodeDetail(container, day, onNavigate) {
       <section class="detail-section card">
         <h2 class="detail-section-title">Bölüm Özeti ve Detaylı Ders Notları</h2>
         ${summaryHtml}
-        <blockquote class="detail-quote">“${escapeHtml(ep.quote)}”</blockquote>
+        ${ep.quote ? `<blockquote class="detail-quote">“${escapeHtml(ep.quote)}”</blockquote>` : ''}
       </section>
 
-      <section class="detail-section card">
-        <h2 class="detail-section-title">Bu Bölümden Altın Notlar</h2>
-        <ul class="lesson-list">
-          ${ep.keyLessons.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-        </ul>
-      </section>
+      ${
+        lessons.length > 0
+          ? `<section class="detail-section card">
+              <h2 class="detail-section-title">Bu Bölümden Altın Notlar</h2>
+              <ul class="lesson-list">
+                ${lessons.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+              </ul>
+            </section>`
+          : ''
+      }
 
-      <section class="detail-section card action-box">
-        <div class="action-box-label">Günün Ameli</div>
-        <p>${escapeHtml(ep.dailyAction)}</p>
-      </section>
+      ${
+        ep.dailyAction
+          ? `<section class="detail-section card action-box">
+              <div class="action-box-label">Günün Ameli</div>
+              <p>${escapeHtml(ep.dailyAction)}</p>
+            </section>`
+          : ''
+      }
 
       <section class="detail-section card">
         <div class="detail-tools-grid">
@@ -346,15 +364,17 @@ export function renderEpisodeDetail(container, day, onNavigate) {
 
   container.querySelector('#btn-copy-summary')?.addEventListener('click', async () => {
     const lines = [
-      `${getDayLabel(ep.day)} — ${ep.title}`,
-      ep.subtitle,
+      `${getDayLabel(ep.day)} — ${ep.title || ''}`,
+      ep.subtitle || '',
       '',
-      ep.summary
+      ep.summary || ''
     ];
     if (Array.isArray(detailedSections)) {
       for (const sec of detailedSections) {
-        lines.push('', sec.title);
-        for (const b of sec.bullets) lines.push(`• ${b.lead} ${b.text}`);
+        lines.push('', sec.title || '');
+        for (const b of Array.isArray(sec.bullets) ? sec.bullets : []) {
+          lines.push(`• ${b.lead || ''} ${b.text || ''}`);
+        }
       }
     }
     try {
