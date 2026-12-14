@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr" data-theme="kagit">
 <head>
@@ -1598,6 +1599,7 @@
             try {
                 await OneSignal.init({
                     appId: "e313ebee-3675-44bd-b43e-354d13543acd",
+                    serviceWorkerPath: "service-worker.js",
                 });
             } catch (err) {
                 console.warn("OneSignal başlatılamadı:", err);
@@ -2715,6 +2717,10 @@
                 window.addEventListener("scroll", function () {
                     topbar.classList.toggle("scrolled", window.scrollY > 8);
                 }, { passive: true });
+            }
+
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/service-worker.js").catch(function () {});
             }
         });
     </script>
