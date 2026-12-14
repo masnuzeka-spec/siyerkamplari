@@ -8,6 +8,50 @@ import { ICONS, escapeHtml, getDayLabel, normalizeTr, showToast } from './utils.
 let activeCategory = 'all';
 let searchQuery = '';
 
+function getSummarySearchText(ep) {
+  if (!Array.isArray(ep.summarySections) || ep.summarySections.length === 0) return '';
+  return ep.summarySections
+    .map((sec) => {
+      const itemsText = (sec.items || []).map((it) => `${it.lead || ''} ${it.text || ''}`).join(' ');
+      return `${sec.title || ''} ${itemsText}`;
+    })
+    .join(' ');
+}
+
+function renderDetailedSummary(ep) {
+  const sections = Array.isArray(ep.summarySections) ? ep.summarySections : [];
+  if (sections.length === 0) {
+    return `<p class="justify-text">${escapeHtml(ep.summary)}</p>`;
+  }
+
+  return `
+    <p class="justify-text summary-lead">${escapeHtml(ep.summary)}</p>
+    <div class="summary-sections">
+      ${sections
+        .map(
+          (sec) => `
+        <div class="summary-section">
+          <h3 class="summary-subheading">${escapeHtml(sec.title)}</h3>
+          <ul class="summary-bullet-list">
+            ${(sec.items || [])
+              .map(
+                (item) => `
+              <li class="summary-bullet-item">
+                <span class="summary-bullet-dot" aria-hidden="true"></span>
+                <div class="summary-bullet-body justify-text">
+                  ${item.lead ? `<strong class="summary-bullet-lead">${escapeHtml(item.lead)}</strong> ` : ''}${escapeHtml(item.text)}
+                </div>
+              </li>`
+              )
+              .join('')}
+          </ul>
+        </div>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 export function renderEpisodesList(container, onNavigate) {
   const state = getState();
   const q = normalizeTr(searchQuery);
@@ -16,7 +60,7 @@ export function renderEpisodesList(container, onNavigate) {
     const catOk = activeCategory === 'all' || ep.category === activeCategory;
     if (!catOk) return false;
     if (!q) return true;
-    const hay = normalizeTr(`${ep.day} ${ep.konu} ${ep.title} ${ep.summary}`);
+    const hay = normalizeTr(`${ep.day} ${ep.konu} ${ep.title} ${ep.subtitle || ''} ${ep.summary} ${getSummarySearchText(ep)}`);
     return hay.includes(q);
   });
 
@@ -33,7 +77,7 @@ export function renderEpisodesList(container, onNavigate) {
           type="search"
           id="ep-search-input"
           class="search-input"
-          placeholder="Konu, gün veya konu ara…"
+          placeholder="Ders, kavram veya konu ara…"
           value="${escapeHtml(searchQuery)}"
         />
       </div>
@@ -69,7 +113,7 @@ export function renderEpisodesList(container, onNavigate) {
                       </span>
                     </div>
                     <div class="episode-card-sahabi">${escapeHtml(ep.konu)}</div>
-                    <div class="episode-card-title">${escapeHtml(ep.title)}</div>
+                    <div class="episode-card-title">${escapeHtml(ep.subtitle || ep.title)}</div>
                     <div class="episode-card-foot">
                       <span>${escapeHtml(getCategoryName(ep.category))}</span>
                       <span>${quizRec ? `Test: ${quizRec.score}/5` : '5 Soru →'}</span>
@@ -116,7 +160,8 @@ export function renderEpisodeDetail(container, day, onNavigate) {
   const quizRec = state.quizScores[String(ep.day)];
   const prevEp = ep.day > 1 ? getEpisodeByDay(ep.day - 1) : null;
   const nextEp = ep.day < EPISODES.length ? getEpisodeByDay(ep.day + 1) : null;
-  const ytWatchUrl = `https://www.youtube.com/watch?v=${ep.videoId}&list=PLYblxiEFBY-5cFM4VDxBenUIG5VATCXVW`;
+  const vid = ep.videoId || ep.youtubeId || '';
+  const ytWatchUrl = `https://www.youtube.com/watch?v=${vid}&list=PLYblxiEFBY-7K-Z9Jx_lO7hCooRGAsoZ-`;
 
   container.innerHTML = `
     <div class="detail-stack fade-in">
@@ -134,14 +179,14 @@ export function renderEpisodeDetail(container, day, onNavigate) {
           ${isRead ? `<span class="badge badge-hero">✓ Tamamlandı</span>` : ''}
         </div>
         <h1>${escapeHtml(ep.konu)}</h1>
-        <p class="detail-hero-sub">${escapeHtml(ep.title)}</p>
+        <p class="detail-hero-sub">${escapeHtml(ep.subtitle || ep.title)}</p>
       </section>
 
       <section class="card">
         <h2 class="detail-section-title">Bölüm Sohbetini İzle / Dinle</h2>
         <div class="video-wrap">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/${ep.videoId}?rel=0"
+            src="https://www.youtube-nocookie.com/embed/${vid}?rel=0"
             title="${escapeHtml(ep.title)}"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -157,8 +202,8 @@ export function renderEpisodeDetail(container, day, onNavigate) {
       </section>
 
       <section class="card">
-        <h2 class="detail-section-title">Bölüm Özeti ve Siyer Mirası</h2>
-        <p class="justify-text">${escapeHtml(ep.summary)}</p>
+        <h2 class="detail-section-title">Detaylı Ders Özeti ve Ana Başlıklar</h2>
+        ${renderDetailedSummary(ep)}
       </section>
 
       <section class="card">

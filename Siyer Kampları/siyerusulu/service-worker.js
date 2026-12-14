@@ -1,4 +1,4 @@
-const CACHE_NAME = 'siyerusulu-v1';
+const CACHE_NAME = 'siyerusulu-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,10 @@ const ASSETS = [
   './data/episodes-part1.js',
   './data/episodes-part2.js',
   './data/episodes-part3.js',
+  './data/episode-summaries.js',
+  './data/episode-summaries-1.js',
+  './data/episode-summaries-2.js',
+  './data/episode-summaries-3.js',
   './assets/images/logo.png',
   './assets/images/og-cover.png',
   './assets/icons/icon-192.png',
