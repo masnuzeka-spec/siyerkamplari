@@ -16,7 +16,10 @@ export function renderEpisodesList(container, onNavigate) {
     const catOk = activeCategory === 'all' || ep.category === activeCategory;
     if (!catOk) return false;
     if (!q) return true;
-    const hay = normalizeTr(`${ep.day} ${ep.tema} ${ep.title} ${ep.summary}`);
+    const sectionsText = (ep.summarySections || [])
+      .map((sec) => `${sec.title} ${(sec.bullets || []).map((b) => `${b.lead} ${b.text}`).join(' ')}`)
+      .join(' ');
+    const hay = normalizeTr(`${ep.day} ${ep.tema} ${ep.title} ${ep.summary} ${sectionsText}`);
     return hay.includes(q);
   });
 
@@ -33,7 +36,7 @@ export function renderEpisodesList(container, onNavigate) {
           type="search"
           id="ep-search-input"
           class="search-input"
-          placeholder="Konu, gün veya konu ara…"
+          placeholder="Konu, gün veya kavram ara…"
           value="${escapeHtml(searchQuery)}"
         />
       </div>
@@ -116,7 +119,37 @@ export function renderEpisodeDetail(container, day, onNavigate) {
   const quizRec = state.quizScores[String(ep.day)];
   const prevEp = ep.day > 1 ? getEpisodeByDay(ep.day - 1) : null;
   const nextEp = ep.day < EPISODES.length ? getEpisodeByDay(ep.day + 1) : null;
-  const ytWatchUrl = `https://www.youtube.com/watch?v=${ep.videoId}&list=PLYblxiEFBY-5cFM4VDxBenUIG5VATCXVW`;
+  const ytWatchUrl = `https://www.youtube.com/watch?v=${ep.videoId}&list=PLYblxiEFBY-621tGwzcuyr1-TQ90IdOjg`;
+
+  const summarySectionsHtml =
+    Array.isArray(ep.summarySections) && ep.summarySections.length > 0
+      ? `<div class="summary-sections">
+          ${ep.summarySections
+            .map(
+              (sec, idx) => `
+            <div class="summary-section-block">
+              <h3 class="summary-section-heading">
+                <span class="summary-section-num">${idx + 1}</span>
+                <span>${escapeHtml(sec.title)}</span>
+              </h3>
+              <ul class="summary-bullet-list">
+                ${(sec.bullets || [])
+                  .map(
+                    (b) => `
+                  <li class="summary-bullet-item">
+                    <span class="summary-bullet-dot" aria-hidden="true"></span>
+                    <div class="summary-bullet-body justify-text">
+                      <strong>${escapeHtml(b.lead)}</strong> ${escapeHtml(b.text)}
+                    </div>
+                  </li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>`
+            )
+            .join('')}
+        </div>`
+      : '';
 
   container.innerHTML = `
     <div class="detail-stack fade-in">
@@ -157,8 +190,9 @@ export function renderEpisodeDetail(container, day, onNavigate) {
       </section>
 
       <section class="card">
-        <h2 class="detail-section-title">Ramazan Hatırası ve Özeti</h2>
-        <p class="justify-text">${escapeHtml(ep.summary)}</p>
+        <h2 class="detail-section-title">Detaylı Ramazan Hatırası ve Ders Özeti</h2>
+        <p class="summary-lead justify-text">${escapeHtml(ep.summary)}</p>
+        ${summarySectionsHtml}
       </section>
 
       <section class="card">

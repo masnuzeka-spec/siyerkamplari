@@ -9,7 +9,15 @@ export const CATEGORIES = [
   { id: 'bayram', name: 'Fitre & Bayram' }
 ];
 
+export function getCategoryById(categoryId) {
+  return CATEGORIES.find((c) => c.id === categoryId) || null;
+}
+
 export function getCategoryName(categoryId) {
-  const found = CATEGORIES.find((c) => c.id === categoryId);
+  const found = getCategoryById(categoryId);
   return found ? found.name : 'Ramazan';
+}
+
+export function getCategoryLabel(categoryId) {
+  return getCategoryName(categoryId);
 }
