@@ -1,0 +1,164 @@
+/* 1. VARSAYILAN TEMA: Kitap Kağıdı (Sepya) */
+:root,
+[data-theme="sepia"] {
+  --bg: #F5EFE2;
+  --bg-subtle: #EDE4D0;
+  --surface: #FBF7EE;
+  --surface-elevated: #FFFDF7;
+  --surface-tint: rgba(15, 61, 55, 0.05);
+
+  --text: #221C16;
+  --text-secondary: #53483B;
+  --text-muted: #766858;
+
+  --primary: #0F4A42;
+  --primary-hover: #0B3A33;
+  --primary-soft: rgba(15, 74, 66, 0.10);
+  --primary-text: #FAF6EC;
+
+  --accent: #B3812A;
+  --accent-soft: rgba(179, 129, 42, 0.14);
+  --accent-border: rgba(179, 129, 42, 0.36);
+
+  --hero-bg: #103A35;
+  --hero-surface: rgba(255, 249, 236, 0.10);
+  --hero-text: #FAF4E6;
+  --hero-muted: #D7CEBB;
+  --hero-pill-bg: rgba(213, 173, 82, 0.22);
+  --hero-pill-text: #FFF8E8;
+  --hero-pill-border: rgba(224, 185, 98, 0.55);
+
+  --border: rgba(70, 56, 38, 0.14);
+  --border-strong: rgba(70, 56, 38, 0.26);
+
+  --success: #1D6E48;
+  --success-soft: rgba(29, 110, 72, 0.12);
+  --danger: #A6342F;
+  --danger-soft: rgba(166, 52, 47, 0.11);
+
+  --header-bg: rgba(245, 239, 226, 0.94);
+  --nav-bg: rgba(251, 247, 238, 0.96);
+}
+
+/* 2. Fildişi & Zümrüt */
+[data-theme="light"] {
+  --bg: #F6F7F5;
+  --bg-subtle: #EAEFEA;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-tint: rgba(11, 70, 63, 0.045);
+
+  --text: #16211F;
+  --text-secondary: #435350;
+  --text-muted: #667774;
+
+  --primary: #0B4F46;
+  --primary-hover: #083B34;
+  --primary-soft: rgba(11, 79, 70, 0.09);
+  --primary-text: #FFFFFF;
+
+  --accent: #B5842A;
+  --accent-soft: rgba(181, 132, 42, 0.13);
+  --accent-border: rgba(181, 132, 42, 0.36);
+
+  --hero-bg: #0B463F;
+  --hero-surface: rgba(255, 255, 255, 0.10);
+  --hero-text: #F7FAF8;
+  --hero-muted: #CFE0DC;
+  --hero-pill-bg: rgba(213, 173, 82, 0.22);
+  --hero-pill-text: #FFF9EC;
+  --hero-pill-border: rgba(224, 185, 98, 0.55);
+
+  --border: rgba(17, 45, 41, 0.11);
+  --border-strong: rgba(17, 45, 41, 0.22);
+
+  --success: #1A744B;
+  --success-soft: rgba(26, 116, 75, 0.11);
+  --danger: #B33934;
+  --danger-soft: rgba(179, 57, 52, 0.10);
+
+  --header-bg: rgba(246, 247, 245, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+}
+
+/* 3. Gece & Kandil */
+[data-theme="dark"] {
+  --bg: #0D1619;
+  --bg-subtle: #142226;
+  --surface: #132024;
+  --surface-elevated: #192A2F;
+  --surface-tint: rgba(216, 168, 78, 0.08);
+
+  --text: #EFECE4;
+  --text-secondary: #C5CFCB;
+  --text-muted: #8FA19D;
+
+  --primary: #D8A84E;
+  --primary-hover: #E5B964;
+  --primary-soft: rgba(216, 168, 78, 0.15);
+  --primary-text: #111D20;
+
+  --accent: #E0B25A;
+  --accent-soft: rgba(224, 178, 90, 0.16);
+  --accent-border: rgba(224, 178, 90, 0.42);
+
+  --hero-bg: #112B2D;
+  --hero-surface: rgba(255, 255, 255, 0.06);
+  --hero-text: #F7F2E7;
+  --hero-muted: #BDCAC7;
+  --hero-pill-bg: rgba(224, 178, 90, 0.22);
+  --hero-pill-text: #FFF7E4;
+  --hero-pill-border: rgba(224, 178, 90, 0.50);
+
+  --border: rgba(239, 236, 228, 0.11);
+  --border-strong: rgba(239, 236, 228, 0.22);
+
+  --success: #46B87E;
+  --success-soft: rgba(70, 184, 126, 0.16);
+  --danger: #E56B65;
+  --danger-soft: rgba(229, 107, 101, 0.16);
+
+  --header-bg: rgba(13, 22, 25, 0.94);
+  --nav-bg: rgba(19, 32, 36, 0.96);
+}
+
+/* 4. Zümrüt Medrese */
+[data-theme="emerald"] {
+  --bg: #EDF3EF;
+  --bg-subtle: #DFEAE3;
+  --surface: #F7FBF8;
+  --surface-elevated: #FFFFFF;
+  --surface-tint: rgba(12, 66, 56, 0.06);
+
+  --text: #142521;
+  --text-secondary: #3B544E;
+  --text-muted: #5C756F;
+
+  --primary: #0D4E42;
+  --primary-hover: #093B32;
+  --primary-soft: rgba(13, 78, 66, 0.11);
+  --primary-text: #F6FAF8;
+
+  --accent: #A97B29;
+  --accent-soft: rgba(169, 123, 41, 0.14);
+  --accent-border: rgba(169, 123, 41, 0.36);
+
+  --hero-bg: #0C3B33;
+  --hero-surface: rgba(255, 255, 255, 0.09);
+  --hero-text: #F4FAF7;
+  --hero-muted: #C6DDD6;
+  --hero-pill-bg: rgba(213, 173, 82, 0.22);
+  --hero-pill-text: #FFF9EC;
+  --hero-pill-border: rgba(224, 185, 98, 0.55);
+
+  --border: rgba(12, 59, 51, 0.13);
+  --border-strong: rgba(12, 59, 51, 0.25);
+
+  --success: #1B7249;
+  --success-soft: rgba(27, 114, 73, 0.12);
+  --danger: #AD3832;
+  --danger-soft: rgba(173, 56, 50, 0.11);
+
+  --header-bg: rgba(237, 243, 239, 0.94);
+  --nav-bg: rgba(247, 251, 248, 0.96);
+}

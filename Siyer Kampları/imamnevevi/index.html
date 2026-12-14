@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>İmâm Nevevî Kampı — 15 Ders, Okuma Takvimi ve 10 Canlı Deneme</title>
+  <meta
+    name="description"
+    content="Büyüklerin Ayak İzleri: İmâm Nevevî Kampı — 15 bölümlük kapsamlı ders notları, 15 günlük Riyâzü’s-Sâlihîn okuma takvimi, 10 canlı değerlendirme denemesi ve 75 soruluk çevrimdışı test arşivi."
+  />
+  <meta name="theme-color" content="#0F4C3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="İmâm Nevevî" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="İmâm Nevevî Kampı — Büyüklerin Ayak İzleri" />
+  <meta
+    property="og:description"
+    content="15 bölümlük kapsamlı ders notları, 15 günlük Riyâzü’s-Sâlihîn okuma takvimi, 10 canlı deneme ve 75 soruluk çevrimdışı test arşivi."
+  />
+  <meta property="og:image" content="./assets/images/og-cover.png" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYKF23PJ32"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-RYKF23PJ32');
+  </script>
+
+  <!-- OneSignal Web Push -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    if (window.location.hostname === "imamnevevikampi.vercel.app") {
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "5a2fb1ae-b989-4751-b503-cff2267f90b5",
+          notifyButton: {
+            enable: true,
+            colors: {
+              'circle.background': 'rgb(226, 185, 115)',
+              'circle.foreground': 'rgb(20, 48, 25)',
+              'badge.background': 'rgb(20, 48, 25)',
+              'badge.foreground': 'white',
+              'badge.bordercolor': 'rgb(226, 185, 115)',
+              'pulse.color': 'rgb(226, 185, 115)',
+              'dialog.button.background.hovering': 'rgb(20, 48, 25)',
+              'dialog.button.background.active': 'rgb(20, 48, 25)',
+              'dialog.button.background.focus': 'rgb(20, 48, 25)',
+              'dialog.button.foreground': 'white'
+            }
+          }
+        });
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell">
+    <header id="app-header"></header>
+    <main id="app-main" aria-live="polite"></main>
+    <nav id="app-bottom-nav" aria-label="Ana gezinme"></nav>
+  </div>
+  <div id="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" aria-live="status" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
