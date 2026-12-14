@@ -2,14 +2,14 @@
 <html lang="tr" data-theme="kagit">
 <head>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RYKF23PJ32"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RYKF23PJ32"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-RYKF23PJ32');
-</script>
+      gtag('config', 'G-RYKF23PJ32');
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Siyer Kampları | Gönüllü Eğitim Platformu</title>
@@ -286,8 +286,14 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
+        }
+
+        .topbar-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .desktop-nav {
@@ -341,6 +347,42 @@
 
         .theme-icon-btn:active {
             transform: scale(0.94);
+        }
+
+        .icon-action-btn {
+            height: 38px;
+            min-width: 38px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .icon-action-btn:hover {
+            border-color: var(--border-strong);
+            background-color: var(--bg-pill);
+            color: var(--primary);
+        }
+
+        .icon-action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon-action-btn.is-hidden {
+            display: none;
         }
 
         /* =========================================================
@@ -963,8 +1005,162 @@
             transform: translateX(2px);
         }
 
+        /* Kart İçi Mini İlerleme Çubuğu (Sadece başlanan çalışmalarda görünür) */
+        .card-progress {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .card-progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .card-progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background-color: var(--bg-pill);
+            overflow: hidden;
+        }
+
+        .card-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-brass));
+            transition: width 300ms ease;
+        }
+
+        /* Kaldığın Yerden Devam Et Şeridi */
+        .continue-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .continue-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            flex: 1 1 240px;
+        }
+
+        .continue-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .continue-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        [data-theme="kagit"] .continue-logo img {
+            mix-blend-mode: multiply;
+        }
+
+        [data-theme="gece"] .continue-logo {
+            background-color: rgba(255, 253, 249, 0.94);
+            padding: 3px;
+        }
+
+        .continue-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .continue-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-brass);
+            margin-bottom: 2px;
+        }
+
+        .continue-title {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.06rem;
+            font-weight: 600;
+            color: var(--text-ink);
+            line-height: 1.25;
+        }
+
+        .continue-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .continue-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .continue-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 180ms ease, transform 180ms ease;
+        }
+
+        .continue-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .continue-dismiss {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            display: inline-grid;
+            place-items: center;
+            color: var(--text-muted);
+            background-color: var(--bg-pill);
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .continue-dismiss:hover {
+            color: var(--text-ink);
+            background-color: var(--border-subtle);
+        }
+
         /* =========================================================
-           7. HAKKIMIZDA & İLETİŞİM SEKMELERİ
+           7. HAKKIMIZDA, YEDEKLEME & İLETİŞİM SEKMELERİ
            ========================================================= */
         .editorial-card {
             width: 100%;
@@ -996,9 +1192,156 @@
             margin-top: 12px;
         }
 
-        .contact-card {
-            max-width: 600px;
+        .backup-card {
+            margin-top: 18px;
+        }
+
+        .backup-card h3 {
+            font-size: 1.32rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .backup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .backup-note {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: left !important;
+        }
+
+        /* PWA Kurulum Penceresi (Modal) & Bildirim Şeridi (Toast) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background-color: rgba(14, 23, 19, 0.56);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: panelFade 180ms ease;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 24px 22px;
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .modal-head h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background-color: var(--bg-pill);
+            color: var(--text-muted);
+            display: inline-grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            color: var(--text-ink);
+        }
+
+        .pwa-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+
+        .pwa-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .pwa-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: inline-grid;
+            place-items: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .toast-banner {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 300;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-card-hover);
+            opacity: 0;
+            pointer-events: none;
+            max-width: calc(100vw - 32px);
             text-align: center;
+            transition: opacity 200ms ease, transform 200ms ease;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .footer-link-btn {
+            font-size: 0.82rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-link-btn:hover {
+            opacity: 0.8;
         }
 
         .contact-card p {
@@ -1129,8 +1472,17 @@
                 font-size: 0.95rem;
             }
 
-            main {
-                padding: 28px 0 46px;
+            .icon-action-btn .action-label {
+                display: none;
+            }
+
+            .icon-action-btn {
+                width: 36px;
+                padding: 0;
+            }
+
+            .toast-banner {
+                bottom: calc(78px + env(safe-area-inset-bottom));
             }
 
             .hero {
@@ -1217,66 +1569,48 @@
 
             .empty-channel-btn,
             .btn-telegram,
-            .btn-telegram-outline {
+            .btn-telegram-outline,
+            .continue-btn {
+                width: 100%;
+            }
+
+            .continue-actions {
                 width: 100%;
             }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
-
-    <!-- OneSignal Web Bildirim Sistemi -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-        window.OneSignalDeferred = window.OneSignalDeferred || [];
-        OneSignalDeferred.push(async function(OneSignal) {
-            try {
-                await OneSignal.init({
-                    appId: "e313ebee-3675-44bd-b43e-354d13543acd",
-                });
-            } catch (err) {
-                console.warn("OneSignal başlatılamadı:", err);
-            }
-        });
-    </script>
-</head>
-<body>
-
-    <!-- SABİT ÜST NAVİGASYON -->
-    <header class="topbar" id="topbar">
-        <div class="container topbar-inner">
-            <button type="button" class="brand" onclick="switchTab('anasayfa')" aria-label="Siyer Kampları Ana Sayfa">
-                <span class="brand-mark">
-                    <img src="logos/siyer-kamplari.png" alt="Siyer Kampları Logosu" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-                    <span class="logo-fallback" aria-hidden="true">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                        </svg>
-                    </span>
-                </span>
-                <span class="brand-text">Siyer Kampları</span>
-            </button>
-
-            <div class="topbar-right">
+        /* ... existing code ... -->
                 <nav class="desktop-nav" aria-label="Ana menü">
                     <button type="button" class="nav-tab active" data-tab="anasayfa" onclick="switchTab('anasayfa')">Ana Sayfa</button>
                     <button type="button" class="nav-tab" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">Hakkımızda</button>
                     <button type="button" class="nav-tab" data-tab="iletisim" onclick="switchTab('iletisim')">İletişim</button>
                 </nav>
 
-                <button type="button" class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Gece temasına geç" title="Gece temasına geç">
-                    <svg id="themeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                    </svg>
-                </button>
+                <div class="topbar-actions">
+                    <button type="button" class="icon-action-btn" id="installPwaBtn" onclick="handleInstallClick()" aria-label="Telefona Ekle" title="Telefona uygulama gibi ekle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                            <line x1="12" y1="18" x2="12.01" y2="18" />
+                        </svg>
+                        <span class="action-label">Telefona Ekle</span>
+                    </button>
+
+                    <button type="button" class="icon-action-btn" id="shareSiteBtn" onclick="sharePlatform()" aria-label="Platformu Paylaş" title="Arkadaşına tavsiye et">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        </svg>
+                        <span class="action-label">Paylaş</span>
+                    </button>
+
+                    <button type="button" class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Gece temasına geç" title="Gece temasına geç">
+                        <svg id="themeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -1329,6 +1663,9 @@
                 <div class="filter-bar" id="filterBar" role="tablist" aria-label="Konu filtreleri"></div>
             </div>
 
+            <!-- KALDIĞIN YERDEN DEVAM ET ŞERİDİ -->
+            <div id="continueContainer" data-nosnippet></div>
+
             <!-- DİNAMİK BÖLÜMLER -->
             <div id="catalogContainer" data-nosnippet></div>
         </section>
@@ -1339,6 +1676,31 @@
                 <h2>Siyer Kampları Gönüllü Platformu</h2>
                 <p>Bu platform, <strong>Siyer Vakfı’nın resmî sitesi olmayıp;</strong> vakfın kıymetli ders ve kamplarından daha düzenli istifade edebilmek amacıyla tamamen gönüllü ve ücretsiz olarak hazırlanmış bir destek çalışmasıdır.</p>
                 <p>Gayemiz, teknoloji ve eğitimi harmanlayarak ilim ve ahlak yolunda yürümek isteyen herkese her an ulaşılabilir dijital bir kapı aralamaktır.</p>
+            </article>
+
+            <article class="editorial-card backup-card" id="backupCard">
+                <h3>İlerleme ve Notlarını Yedekle</h3>
+                <p>Tüm çalışmalardaki okundu işaretleriniz, test sonuçlarınız ve kişisel tefekkür notlarınız yalnızca bu cihazın tarayıcısında saklanır. Cihaz değiştirirken veya tarayıcı geçmişini temizlemeden önce verilerinizi tek dosya hâlinde yedekleyip dilediğiniz zaman geri yükleyebilirsiniz.</p>
+                <div class="backup-actions">
+                    <button type="button" class="btn-telegram" onclick="backupAllData()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>İlerlememi Yedekle (.json)</span>
+                    </button>
+                    <button type="button" class="btn-telegram-outline" onclick="triggerRestore()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <span>Yedekten Geri Yükle</span>
+                    </button>
+                    <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none" onchange="handleRestoreFile(event)" />
+                </div>
+                <p class="backup-note">Not: Yedek dosyası yalnızca kişisel ilerleme kayıtlarınızı içerir ve hiçbir sunucuya gönderilmez.</p>
             </article>
         </section>
 
@@ -1362,6 +1724,16 @@
                         </svg>
                         <span>Telegram Üzerinden Mesaj Gönder</span>
                     </a>
+                    <button type="button" class="btn-telegram-outline" onclick="sharePlatform()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        </svg>
+                        <span>Arkadaşına Tavsiye Et</span>
+                    </button>
                 </div>
             </article>
         </section>
@@ -1375,62 +1747,32 @@
                 <span>&copy; 2026 Siyer Kampları</span>
                 <span class="footer-divider" aria-hidden="true"></span>
                 <span>Gönüllü Eğitim Platformu</span>
+                <span class="footer-divider" aria-hidden="true"></span>
+                <button type="button" class="footer-link-btn" onclick="openBackupSection()">Verilerimi Yedekle</button>
             </div>
         </div>
     </footer>
 
-    <!-- MOBİL ALT MENÜ -->
-    <nav class="mobile-bottom-nav" aria-label="Mobil ana menü">
-        <button type="button" class="mobile-nav-btn active" data-tab="anasayfa" onclick="switchTab('anasayfa')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                <polyline points="9 22 9 12 15 12 15 22" />
-            </svg>
-            <span>Ana Sayfa</span>
-        </button>
-        <button type="button" class="mobile-nav-btn" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <span>Hakkımızda</span>
-        </button>
-        <button type="button" class="mobile-nav-btn" data-tab="iletisim" onclick="switchTab('iletisim')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m22 2-7 20-4-9-9-4Z" />
-                <path d="M22 2 11 13" />
-            </svg>
-            <span>İletişim</span>
-        </button>
-    </nav>
+    <!-- PWA TELEFONA EKLE REHBER PENCERESİ -->
+    <div id="pwaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle" onclick="if(event.target === this) closePwaModal()">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="pwaModalTitle">Telefona Uygulama Gibi Ekle</h3>
+                <button type="button" class="modal-close" onclick="closePwaModal()" aria-label="Kapat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <p style="font-size:0.9rem;color:var(--text-muted);" id="pwaModalIntro">Siyer Kampları’nı telefonunuzun ana ekranına ekleyerek tek dokunuşla uygulama gibi açabilirsiniz:</p>
+            <ol class="pwa-steps" id="pwaStepsList"></ol>
+            <button type="button" class="btn-telegram" style="width:100%;" onclick="closePwaModal()">Anladım</button>
+        </div>
+    </div>
 
-    <script>
-        /* =========================================================
-           1. KATEGORİ TANIMLARI VE VERİ KAYNAĞI (3 x 3 = 9 ÇALIŞMA)
-           ========================================================= */
-        const KATEGORILER = [
-            {
-                id: "ramazan",
-                baslik: "Ramazan İklimi",
-                kisa: "Ramazan İklimi",
-                altBaslik: "Nebevî, sahabe ve âlimlerin Ramazan yolculuğu"
-            },
-            {
-                id: "sahabe",
-                baslik: "Sahabe ve Öncü Şahsiyetler",
-                kisa: "Sahabe & Büyükler",
-                altBaslik: "Örnek hayatlar, biyografiler ve ilmî miras"
-            },
-            {
-                id: "siyer-ahlak",
-                baslik: "Siyer ve Ahlâk Okumaları",
-                kisa: "Siyer & Ahlâk",
-                altBaslik: "Siyer dersleri ve hayata yansıyan ahlâk notları"
-            }
-        ];
-
-        const CALISMALAR = [
+    <!-- BİLDİRİM ŞERİDİ (TOAST) -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
             /* --- 1. RAMAZAN İKLİMİ (3) --- */
             {
                 id: "efendimizinramazanlari",
@@ -1440,6 +1782,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "Hz. Peygamber'in (sas) Ramazan iklimini, ibadet ve ahlâk örnekliğini günlük bölümler ve etkileşimli içeriklerle keşfeden çalışma.",
                 ozellikler: ["31 Bölüm", "155 Soru", "Siyer Oyunu"],
+                toplam: 31,
+                storageHints: ["efendimizin", "efendimiz"],
                 link: "/efendimizinramazanlari/",
                 logo: "logos/efendimizin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
@@ -1452,6 +1796,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "31 günlük Ramazan yolculuğu: hatıra tahmin oyunu, kişisel tefekkür notları ve başarı belgesiyle Sahabe iklimi.",
                 ozellikler: ["31 Bölüm", "155 Soru", "Tahmin Oyunu"],
+                toplam: 31,
+                storageHints: ["sahabenin"],
                 link: "/SahabeninRamazanlari/",
                 logo: "logos/sahabenin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
@@ -1464,6 +1810,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "İslâm âlimlerinin Ramazan iklimini, ibadet disiplinlerini ve ilimle yoğrulmuş hatıralarını bir araya getiren interaktif çalışma.",
                 ozellikler: ["30 Bölüm", "150 Soru", "Tefekkür Notu"],
+                toplam: 30,
+                storageHints: ["alimlerin", "alim_ramazan"],
                 link: "/alimlerinramazanlari/",
                 logo: "logos/alimlerin-ramazanlari.png",
                 cta: "Çalışmayı İncele"
@@ -1478,6 +1826,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "82 kutlu sahabînin hayatını, örnekliklerini, kategorik incelemelerini ve Kimim Ben oyununu bir araya getiren kapsamlı çalışma.",
                 ozellikler: ["82 Sahabî", "1.640 Soru", "Kimim Ben"],
+                toplam: 82,
+                storageHints: ["sahabeyi", "sahabe_tani", "sahabetani"],
                 link: "/sahabeyitani/",
                 logo: "logos/sahabeyi-tani.jpg",
                 cta: "Çalışmayı İncele"
@@ -1490,6 +1840,8 @@
                 rozet: "Kamp Arşivi • 2026",
                 aciklama: "Büyüklerin Ayak İzleri kapsamında ders özetleri, değerlendirme sınavları ve Riyâzü's-Sâlihîn okuma takvimiyle hazırlanan arşiv.",
                 ozellikler: ["15 Ders", "10 Sınav", "Okuma Takvimi"],
+                toplam: 15,
+                storageHints: ["nevevi"],
                 link: "/imamnevevi/",
                 logo: "logos/imam-nevevi.jpg",
                 cta: "Arşivi İncele"
@@ -1502,6 +1854,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "Hadis ilminin öncü sahabî ve muhaddis şahsiyetlerini, rivayet mirasını ve ilim adanmışlıklarını ele alan çalışma.",
                 ozellikler: ["9 Ders", "45 Soru", "Hadis Oyunu"],
+                toplam: 9,
+                storageHints: ["hadiskahraman", "hadis_kahraman", "hadis"],
                 link: "/hadiskahramanlari/",
                 logo: "logos/hadis-kahramanlari.png",
                 cta: "Çalışmayı İncele"
@@ -1516,6 +1870,8 @@
                 rozet: "Kamp Arşivi • 2026",
                 aciklama: "29 günlük Siyer okumaları, ders özetleri, altın notlar, bölüm testleri ve genel değerlendirme sınavlarından oluşan kamp arşivi.",
                 ozellikler: ["29 Bölüm", "14 Sınav", "Altın Notlar"],
+                toplam: 29,
+                storageHints: ["siyerdenahlak", "siyerden_ahlak", "ahlak"],
                 link: "/siyerdenahlaka/",
                 logo: "logos/siyerden-ahlaka.png",
                 cta: "Arşivi İncele"
@@ -1528,6 +1884,8 @@
                 rozet: "Özel Çalışma",
                 aciklama: "Peygamber Efendimiz'in (sas) hayatını baştan sona 30 bölümde ele alan temel siyer okumaları, özet notlar ve değerlendirme testleri.",
                 ozellikler: ["30 Bölüm", "150 Soru", "Siyer Okuması"],
+                toplam: 30,
+                storageHints: ["herkesicin", "herkes_icin"],
                 link: "/herkesicinsiyer/",
                 logo: "logos/herkes-icin-siyer.png",
                 cta: "Çalışmayı İncele"
@@ -1540,10 +1898,187 @@
                 rozet: "Özel Çalışma",
                 aciklama: "Siyer-i Nebî'yi doğru anlama, kaynakları tanıma ve hayata taşıma ilkelerini 33 derste inceleyen temel usul çalışması.",
                 ozellikler: ["33 Ders", "165 Soru", "Usul Notları"],
+                toplam: 33,
+                storageHints: ["siyerusulu", "siyer_usulu", "usul"],
                 link: "/siyerusulu/",
                 logo: "logos/siyer-usulu.png",
                 cta: "Çalışmayı İncele"
             }
+        ];
+
+        let activeFilter = "tumu";
+        let searchQuery = "";
+        let deferredPwaPrompt = null;
+        let toastTimer = null;
+
+        function showToast(message) {
+            const el = document.getElementById("toastBanner");
+            if (!el) return;
+            el.textContent = message;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove("show");
+            }, 3000);
+        }
+
+        /* =========================================================
+           1.5. ORTAK BELLEKTEN (localStorage) İLERLEME OKUMA MOTORU
+           ========================================================= */
+        function getWorkProgress(item) {
+            const total = item.toplam || 0;
+            if (!total) return { done: 0, total: 0, pct: 0 };
+
+            try {
+                const hints = (item.storageHints || [item.id]).map(h => h.toLowerCase());
+                let maxDone = 0;
+
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (!key) continue;
+                    const lowerKey = key.toLowerCase();
+                    if (
+                        lowerKey === "siyer_tema" ||
+                        lowerKey === "siyer_son_ziyaret" ||
+                        lowerKey === "siyer_devam_gizli" ||
+                        lowerKey.includes("onesignal")
+                    ) {
+                        continue;
+                    }
+
+                    const matchesHint = hints.some(h => lowerKey.includes(h));
+                    if (!matchesHint) continue;
+
+                    const raw = localStorage.getItem(key);
+                    if (!raw) continue;
+
+                    try {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === "object") {
+                            const arr =
+                                (Array.isArray(parsed.readDays) && parsed.readDays) ||
+                                (Array.isArray(parsed.completedDays) && parsed.completedDays) ||
+                                (Array.isArray(parsed.readEpisodes) && parsed.readEpisodes) ||
+                                (Array.isArray(parsed.completed) && parsed.completed) ||
+                                (Array.isArray(parsed.readIds) && parsed.readIds) ||
+                                (Array.isArray(parsed.visitedSahabe) && parsed.visitedSahabe) ||
+                                null;
+                            if (arr && arr.length > maxDone) {
+                                maxDone = arr.length;
+                            }
+                        }
+                    } catch (parseErr) {
+                        // JSON olmayan kayıtları sessizce atla
+                    }
+                }
+
+                const done = Math.min(maxDone, total);
+                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                return { done, total, pct };
+            } catch (err) {
+                return { done: 0, total, pct: 0 };
+            }
+        }
+
+        function recordWorkVisit(workId) {
+            try {
+                localStorage.setItem("siyer_son_ziyaret", JSON.stringify({
+                    id: workId,
+                    at: Date.now()
+                }));
+                sessionStorage.removeItem("siyer_devam_gizli");
+            } catch (err) {
+                // Depolama erişimi kısıtlıysa sessizce geç
+            }
+        }
+
+        function dismissContinueBanner() {
+            try {
+                sessionStorage.setItem("siyer_devam_gizli", "1");
+            } catch (err) {}
+            const el = document.getElementById("continueContainer");
+            if (el) el.innerHTML = "";
+        }
+
+        function renderContinueBanner() {
+            const el = document.getElementById("continueContainer");
+            if (!el) return;
+
+            try {
+                if (sessionStorage.getItem("siyer_devam_gizli") === "1") {
+                    el.innerHTML = "";
+                    return;
+                }
+            } catch (err) {}
+
+            let targetWork = null;
+            let targetProgress = null;
+
+            // 1. Önce en son tıklanan çalışmayı kontrol et
+            try {
+                const rawLast = localStorage.getItem("siyer_son_ziyaret");
+                if (rawLast) {
+                    const lastObj = JSON.parse(rawLast);
+                    const found = CALISMALAR.find(c => c.id === lastObj.id && c.durum !== "yakinda");
+                    if (found) {
+                        targetWork = found;
+                        targetProgress = getWorkProgress(found);
+                    }
+                }
+            } catch (err) {}
+
+            // 2. Son tıklama yoksa ama herhangi bir çalışmada ilerleme varsa onu öne çıkar
+            if (!targetWork) {
+                for (const item of CALISMALAR) {
+                    if (item.durum === "yakinda") continue;
+                    const prog = getWorkProgress(item);
+                    if (prog.done > 0) {
+                        targetWork = item;
+                        targetProgress = prog;
+                        break;
+                    }
+                }
+            }
+
+            if (!targetWork) {
+                el.innerHTML = "";
+                return;
+            }
+
+            const metaText = targetProgress && targetProgress.done > 0
+                ? `${targetProgress.done} / ${targetProgress.total} bölüm tamamlandı (%${targetProgress.pct})`
+                : "Son incelediğiniz çalışma";
+
+            el.innerHTML = `
+                <div class="continue-banner" aria-label="Kaldığın yerden devam et">
+                    <div class="continue-left">
+                        <div class="continue-logo">
+                            <img src="${targetWork.logo}" alt="${targetWork.baslik}" />
+                        </div>
+                        <div class="continue-info">
+                            <div class="continue-eyebrow">Kaldığın Yerden Devam Et</div>
+                            <div class="continue-title">${targetWork.baslik}</div>
+                            <div class="continue-meta">${metaText}</div>
+                        </div>
+                    </div>
+                    <div class="continue-actions">
+                        <a href="${targetWork.link}" class="continue-btn" onclick="recordWorkVisit('${targetWork.id}')">
+                            <span>Devam Et</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                        <button type="button" class="continue-dismiss" onclick="dismissContinueBanner()" aria-label="Gizle" title="Gizle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
         ];
 
         let activeFilter = "tumu";
@@ -1632,6 +2167,19 @@
                 ? `<div class="card-tags">${item.ozellikler.map(t => `<span class="card-tag">${t}</span>`).join("")}</div>`
                 : "";
 
+            const progress = !isYakinda ? getWorkProgress(item) : { done: 0, total: 0, pct: 0 };
+            const progressHtml = progress.done > 0
+                ? `<div class="card-progress">
+                       <div class="card-progress-head">
+                           <span>İlerlemen: ${progress.done} / ${progress.total}</span>
+                           <span>%${progress.pct}</span>
+                       </div>
+                       <div class="card-progress-track">
+                           <div class="card-progress-fill" style="width:${progress.pct}%"></div>
+                       </div>
+                   </div>`
+                : "";
+
             const ctaArrowHtml = isYakinda
                 ? ""
                 : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1661,6 +2209,7 @@
                     <h3 class="card-title">${item.baslik}</h3>
                     <p class="card-desc">${item.aciklama}</p>
                     ${tagsHtml}
+                    ${progressHtml}
                 </div>
                 <div class="card-footer">
                     <span class="card-cat-label">${getKategoriAdi(item.kategori)}</span>
@@ -1674,6 +2223,9 @@
             if (isYakinda) {
                 return `<div class="work-card durum-yakinda" aria-disabled="true">${innerHtml}</div>`;
             }
+
+            return `<a href="${item.link}" class="work-card durum-${item.durum}" onclick="recordWorkVisit('${item.id}')">${innerHtml}</a>`;
+        }
 
             return `<a href="${item.link}" class="work-card durum-${item.durum}">${innerHtml}</a>`;
         }
@@ -1860,8 +2412,203 @@
         }
 
         /* =========================================================
+           4.5. PAYLAŞ, TELEFONA EKLE (PWA) VE YEDEKLEME / GERİ YÜKLEME
+           ========================================================= */
+        function sharePlatform() {
+            const shareTitle = "Siyer Kampları | Gönüllü Eğitim Platformu";
+            const shareText = "Siyer Vakfı’nın kıymetli çalışmalarından daha verimli istifade edebilmek için gönüllü olarak hazırlanan dijital kamplar, okuma serileri ve testler tek çatı altında:";
+            const shareUrl = "https://www.siyerkamplari.com.tr/";
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {});
+                return;
+            }
+
+            const fullText = `${shareTitle}\n${shareText}\n${shareUrl}`;
+            const tempArea = document.createElement("textarea");
+            tempArea.value = fullText;
+            tempArea.setAttribute("readonly", "");
+            tempArea.style.position = "fixed";
+            tempArea.style.opacity = "0";
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Davet bağlantısı panoya kopyalandı!");
+            } catch (err) {
+                showToast("Bağlantı kopyalanamadı: siyerkamplari.com.tr");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function isStandalonePwa() {
+            return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        }
+
+        function openPwaModal() {
+            const modal = document.getElementById("pwaModal");
+            const stepsList = document.getElementById("pwaStepsList");
+            if (!modal || !stepsList) return;
+
+            const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIos) {
+                stepsList.innerHTML = `
+                    <li><span class="pwa-step-num">1</span><span>Safari’nin alt menüsündeki <strong>Paylaş</strong> (yukarı ok) simgesine dokunun.</span></li>
+                    <li><span class="pwa-step-num">2</span><span>Açılan listede aşağı kaydırıp <strong>“Ana Ekrana Ekle”</strong> seçeneğine dokunun.</span></li>
+                    <li><span class="pwa-step-num">3</span><span>Sağ üstten <strong>“Ekle”</strong> diyerek işlemi tamamlayın.</span></li>
+                `;
+            } else {
+                stepsList.innerHTML = `
+                    <li><span class="pwa-step-num">1</span><span>Tarayıcınızın sağ üstündeki <strong>menü (⋮)</strong> simgesine dokunun.</span></li>
+                    <li><span class="pwa-step-num">2</span><span><strong>“Ana ekrana ekle”</strong> veya <strong>“Uygulamayı yükle”</strong> seçeneğine dokunun.</span></li>
+                    <li><span class="pwa-step-num">3</span><span>Onayladığınızda Siyer Kampları telefonunuzun ana ekranına eklenecektir.</span></li>
+                `;
+            }
+
+            modal.classList.add("open");
+        }
+
+        function closePwaModal() {
+            const modal = document.getElementById("pwaModal");
+            if (modal) modal.classList.remove("open");
+        }
+
+        async function handleInstallClick() {
+            if (deferredPwaPrompt) {
+                try {
+                    deferredPwaPrompt.prompt();
+                    const choice = await deferredPwaPrompt.userChoice;
+                    if (choice && choice.outcome === "accepted") {
+                        showToast("Siyer Kampları ana ekranınıza ekleniyor!");
+                    }
+                    deferredPwaPrompt = null;
+                } catch (err) {
+                    openPwaModal();
+                }
+            } else {
+                openPwaModal();
+            }
+        }
+
+        function openBackupSection() {
+            switchTab("hakkimizda");
+            setTimeout(() => {
+                const card = document.getElementById("backupCard");
+                if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 120);
+        }
+
+        function backupAllData() {
+            try {
+                const exported = {};
+                let count = 0;
+
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (!key) continue;
+                    if (key.toLowerCase().includes("onesignal")) continue;
+                    exported[key] = localStorage.getItem(key);
+                    count++;
+                }
+
+                if (count === 0) {
+                    showToast("Henüz yedeklenecek bir ilerleme kaydı bulunmuyor.");
+                    return;
+                }
+
+                const payload = {
+                    platform: "Siyer Kampları",
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    data: exported
+                };
+
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const today = new Date().toISOString().slice(0, 10);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `siyer-kamplari-yedek-${today}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast("İlerleme ve notlarınız yedeklendi!");
+            } catch (err) {
+                showToast("Yedekleme sırasında bir hata oluştu.");
+            }
+        }
+
+        function triggerRestore() {
+            const input = document.getElementById("restoreFileInput");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        }
+
+        function handleRestoreFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const dataObj = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : null;
+
+                    if (!dataObj) {
+                        showToast("Geçersiz yedek dosyası seçildi.");
+                        return;
+                    }
+
+                    let restoredCount = 0;
+                    Object.keys(dataObj).forEach(key => {
+                        if (key.toLowerCase().includes("onesignal")) return;
+                        if (typeof dataObj[key] === "string") {
+                            localStorage.setItem(key, dataObj[key]);
+                            restoredCount++;
+                        }
+                    });
+
+                    if (restoredCount === 0) {
+                        showToast("Yedek dosyasında geri yüklenecek veri bulunamadı.");
+                        return;
+                    }
+
+                    const savedTheme = localStorage.getItem("siyer_tema");
+                    if (savedTheme === "gece" || savedTheme === "kagit") {
+                        applyTheme(savedTheme);
+                    }
+                    renderContinueBanner();
+                    renderCatalog();
+                    showToast("Tüm ilerleme ve notlarınız başarıyla geri yüklendi!");
+                } catch (err) {
+                    showToast("Yedek dosyası okunamadı.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /* =========================================================
            5. BAŞLATMA VE KAYDIRMA GÖLGESİ
            ========================================================= */
+        window.addEventListener("beforeinstallprompt", function (e) {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+        });
+
+        window.addEventListener("appinstalled", function () {
+            deferredPwaPrompt = null;
+            const installBtn = document.getElementById("installPwaBtn");
+            if (installBtn) installBtn.classList.add("is-hidden");
+        });
+
         document.addEventListener("DOMContentLoaded", function () {
             try {
                 const savedTheme = localStorage.getItem("siyer_tema");
@@ -1872,7 +2619,13 @@
                 applyTheme("kagit");
             }
 
+            if (isStandalonePwa()) {
+                const installBtn = document.getElementById("installPwaBtn");
+                if (installBtn) installBtn.classList.add("is-hidden");
+            }
+
             renderFilters();
+            renderContinueBanner();
             renderCatalog();
 
             const searchInput = document.getElementById("searchInput");
