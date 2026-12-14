@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alimlerin-ramazanlari-cache-v1';
+const CACHE_NAME = 'alimlerin-ramazanlari-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,10 @@ const CORE_ASSETS = [
   './data/episodes-part1.js',
   './data/episodes-part2.js',
   './data/episodes-part3.js',
+  './data/episode-summaries.js',
+  './data/episode-summaries-1.js',
+  './data/episode-summaries-2.js',
+  './data/episode-summaries-3.js',
   './assets/images/logo.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'

@@ -813,3 +813,89 @@ sayfa rengiyle tamamen kaynaştırıp şeffaf görünüm ver */
 [data-theme="light"] .app-header img {
 mix-blend-mode: multiply;
 }
+
+/* =========================================================
+   DETAYLI MADDE MADDE BÖLÜM ÖZETİ STİLLERİ (4 TEMA UYUMLU)
+   ========================================================= */
+.summary-lead {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--text);
+}
+
+.summary-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-section-block {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.summary-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 10px;
+  line-height: 1.38;
+}
+
+.summary-section-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.89rem;
+  line-height: 1.66;
+  color: var(--text);
+}
+
+.summary-bullet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.summary-bullet-body {
+  flex: 1;
+}
+
+.summary-bullet-body strong {
+  color: var(--text);
+  font-weight: 700;
+}
