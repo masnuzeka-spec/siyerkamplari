@@ -7,9 +7,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-RYKF23PJ32');
     </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Siyer Kampları | Gönüllü Eğitim Platformu</title>
@@ -235,7 +235,6 @@
             padding: 4px 0;
         }
 
-        /* Çerçevesiz ve Şeffaf Üst Logo (Kâğıt temasında tamamen şeffaf, Gece temasında okunaklı) */
         .brand-mark {
             width: 38px;
             height: 38px;
@@ -352,7 +351,7 @@
         .icon-action-btn {
             height: 38px;
             min-width: 38px;
-            padding: 0 10px;
+            padding: 0 12px;
             border-radius: 999px;
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -424,7 +423,6 @@
             min-width: 0;
         }
 
-        /* Çerçevesiz ve Şeffaf Ana Logo */
         .hero-logo-medallion {
             width: 92px;
             height: 92px;
@@ -618,427 +616,8 @@
         }
 
         /* =========================================================
-           6. BÖLÜMLER, BOŞ DURUM KUTUSU VE KARTLAR
+           6. KALDIĞIN YERDEN DEVAM ET, BÖLÜMLER VE KARTLAR
            ========================================================= */
-        .catalog-section {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            margin-bottom: 40px;
-        }
-
-        .catalog-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .section-title {
-            font-size: 1.38rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            margin: 0;
-        }
-
-        .section-sub {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 16px;
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-        }
-
-        .cards-grid.grid-3 {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .empty-search-box {
-            text-align: center;
-            padding: 36px 20px;
-            background-color: var(--bg-surface);
-            border: 1px dashed var(--border-strong);
-            border-radius: 16px;
-            color: var(--text-muted);
-        }
-
-        .empty-search-box p {
-            margin-bottom: 14px;
-            font-size: 0.94rem;
-        }
-
-        /* Aktif Kamp Boş Durum Kutusu */
-        .empty-active-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px 18px;
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 18px 20px;
-            color: var(--text-muted);
-            font-size: 0.93rem;
-        }
-
-        .empty-active-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-            flex: 1 1 260px;
-        }
-
-        .empty-active-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background-color: var(--tint-aktif);
-            color: var(--primary);
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .empty-channel-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 9px 16px;
-            border-radius: 999px;
-            background-color: var(--tint-aktif);
-            border: 1px solid var(--border-strong);
-            color: var(--primary);
-            font-size: 0.84rem;
-            font-weight: 600;
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .empty-channel-btn:hover {
-            background-color: var(--primary);
-            border-color: var(--primary);
-            color: var(--on-primary);
-            transform: translateY(-1px);
-        }
-
-        .channel-strip {
-            margin-top: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px 16px;
-            padding: 12px 18px;
-            border-radius: 12px;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            font-size: 0.86rem;
-            color: var(--text-muted);
-        }
-
-        .channel-strip-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-            color: var(--primary);
-            white-space: nowrap;
-        }
-
-        .channel-strip-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Tıklanabilir Çalışma / Kamp Kartı */
-        .work-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left-width: 3px;
-            border-radius: 14px;
-            padding: 20px 22px;
-            box-shadow: var(--shadow-card);
-            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                        background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        a.work-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-strong);
-            box-shadow: var(--shadow-card-hover);
-        }
-
-        .work-card.durum-aktif {
-            border-left-color: var(--primary);
-        }
-
-        .work-card.durum-calisma {
-            border-left-color: var(--accent-brass);
-        }
-
-        .work-card.durum-gecmis {
-            background-color: var(--card-archive-bg);
-            border-left-color: var(--accent-stone);
-        }
-
-        .work-card.durum-yakinda {
-            border-style: dashed;
-            border-left-style: solid;
-            border-left-color: var(--accent-stone);
-            opacity: 0.84;
-            cursor: default;
-        }
-
-        .card-body {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            min-width: 0;
-            margin-bottom: 16px;
-        }
-
-        .card-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-            min-width: 0;
-        }
-
-        /* Çerçevesiz ve Şeffaf Kart Logosu */
-        .card-logo-box {
-            width: 58px;
-            height: 58px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: none;
-            background-color: transparent;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            box-shadow: none;
-        }
-
-        .card-logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            border-radius: 10px;
-        }
-
-        [data-theme="kagit"] .card-logo-box img {
-            mix-blend-mode: multiply;
-        }
-
-        [data-theme="gece"] .card-logo-box {
-            background-color: rgba(255, 253, 249, 0.94);
-            padding: 3px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-        }
-
-        .durum-aktif .card-logo-box {
-            color: var(--primary);
-        }
-
-        .durum-calisma .card-logo-box {
-            color: var(--accent-brass);
-        }
-
-        .durum-gecmis .card-logo-box,
-        .durum-yakinda .card-logo-box {
-            color: var(--text-muted);
-        }
-
-        .card-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.73rem;
-            font-weight: 600;
-            border: 1px solid var(--border-subtle);
-            background-color: var(--bg-pill);
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        .durum-aktif .card-meta {
-            color: var(--primary);
-            border-color: var(--primary);
-            background-color: var(--tint-aktif);
-        }
-
-        .durum-calisma .card-meta {
-            color: var(--accent-brass);
-            background-color: var(--tint-calisma);
-        }
-
-        .durum-yakinda .card-meta {
-            color: var(--text-muted);
-            border-style: dashed;
-            border-color: var(--border-strong);
-            background-color: var(--bg-pill);
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: var(--primary);
-            flex-shrink: 0;
-        }
-
-        .card-title {
-            font-size: 1.18rem;
-            font-weight: 600;
-            line-height: 1.32;
-            letter-spacing: -0.01em;
-            margin-bottom: 8px;
-        }
-
-        .card-desc {
-            font-size: 0.89rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-            text-align: left;
-            margin-bottom: 14px;
-        }
-
-        .card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: auto;
-        }
-
-        .card-tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            background-color: var(--bg-pill);
-            border: 1px solid var(--border-subtle);
-            white-space: nowrap;
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-subtle);
-            margin-top: auto;
-        }
-
-        .card-cat-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            opacity: 0.85;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .card-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--primary);
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .durum-calisma .card-cta {
-            color: var(--accent-brass);
-        }
-
-        .durum-yakinda .card-cta {
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        a.work-card:hover .card-cta {
-            transform: translateX(2px);
-        }
-
-        /* Kart İçi Mini İlerleme Çubuğu (Sadece başlanan çalışmalarda görünür) */
-        .card-progress {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed var(--border-subtle);
-        }
-
-        .card-progress-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .card-progress-track {
-            width: 100%;
-            height: 6px;
-            border-radius: 999px;
-            background-color: var(--bg-pill);
-            overflow: hidden;
-        }
-
-        .card-progress-fill {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--primary), var(--accent-brass));
-            transition: width 300ms ease;
-        }
-
-        /* Kaldığın Yerden Devam Et Şeridi */
         .continue-banner {
             display: flex;
             align-items: center;
@@ -1159,6 +738,421 @@
             background-color: var(--border-subtle);
         }
 
+        .catalog-section {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            margin-bottom: 40px;
+        }
+
+        .catalog-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-title {
+            font-size: 1.38rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            margin: 0;
+        }
+
+        .section-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .cards-grid.grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .empty-search-box {
+            text-align: center;
+            padding: 36px 20px;
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .empty-search-box p {
+            margin-bottom: 14px;
+            font-size: 0.94rem;
+        }
+
+        .empty-active-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px 18px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px 20px;
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        .empty-active-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1 1 260px;
+        }
+
+        .empty-active-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--tint-aktif);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .empty-channel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background-color: var(--tint-aktif);
+            border: 1px solid var(--border-strong);
+            color: var(--primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .empty-channel-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--on-primary);
+            transform: translateY(-1px);
+        }
+
+        .channel-strip {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .channel-strip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .channel-strip-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Çalışma / Kamp Kartı */
+        .work-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left-width: 3px;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        a.work-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .work-card.durum-aktif {
+            border-left-color: var(--primary);
+        }
+
+        .work-card.durum-calisma {
+            border-left-color: var(--accent-brass);
+        }
+
+        .work-card.durum-gecmis {
+            background-color: var(--card-archive-bg);
+            border-left-color: var(--accent-stone);
+        }
+
+        .work-card.durum-yakinda {
+            border-style: dashed;
+            border-left-style: solid;
+            border-left-color: var(--accent-stone);
+            opacity: 0.84;
+            cursor: default;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 16px;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            min-width: 0;
+        }
+
+        .card-logo-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: none;
+            background-color: transparent;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: none;
+        }
+
+        .card-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        [data-theme="kagit"] .card-logo-box img {
+            mix-blend-mode: multiply;
+        }
+
+        [data-theme="gece"] .card-logo-box {
+            background-color: rgba(255, 253, 249, 0.94);
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+        }
+
+        .durum-aktif .card-logo-box {
+            color: var(--primary);
+        }
+
+        .durum-calisma .card-logo-box {
+            color: var(--accent-brass);
+        }
+
+        .durum-gecmis .card-logo-box,
+        .durum-yakinda .card-logo-box {
+            color: var(--text-muted);
+        }
+
+        .card-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-pill);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .durum-aktif .card-meta {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: var(--tint-aktif);
+        }
+
+        .durum-calisma .card-meta {
+            color: var(--accent-brass);
+            background-color: var(--tint-calisma);
+        }
+
+        .durum-yakinda .card-meta {
+            color: var(--text-muted);
+            border-style: dashed;
+            border-color: var(--border-strong);
+            background-color: var(--bg-pill);
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 1.18rem;
+            font-weight: 600;
+            line-height: 1.32;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .card-progress {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .card-progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .card-progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background-color: var(--bg-pill);
+            overflow: hidden;
+        }
+
+        .card-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-brass));
+            transition: width 300ms ease;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: auto;
+        }
+
+        .card-cat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            opacity: 0.85;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .durum-calisma .card-cta {
+            color: var(--accent-brass);
+        }
+
+        .durum-yakinda .card-cta {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        a.work-card:hover .card-cta {
+            transform: translateX(2px);
+        }
+
         /* =========================================================
            7. HAKKIMIZDA, YEDEKLEME & İLETİŞİM SEKMELERİ
            ========================================================= */
@@ -1216,7 +1210,72 @@
             text-align: left !important;
         }
 
-        /* PWA Kurulum Penceresi (Modal) & Bildirim Şeridi (Toast) */
+        .contact-card {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .contact-card p {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            font-size: 0.91rem;
+            font-weight: 600;
+            max-width: 100%;
+            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+
+        .btn-telegram:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-telegram-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--tint-aktif);
+            color: var(--primary);
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            font-size: 0.91rem;
+            font-weight: 600;
+            max-width: 100%;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+
+        .btn-telegram-outline:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--on-primary);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           8. PWA MODALI, BİLDİRİM ŞERİDİ, FOOTER & MOBİL MENÜ
+           ========================================================= */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1332,79 +1391,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        .footer-link-btn {
-            font-size: 0.82rem;
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .footer-link-btn:hover {
-            opacity: 0.8;
-        }
-
-        .contact-card p {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .btn-telegram {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: var(--primary);
-            color: var(--on-primary);
-            padding: 13px 22px;
-            border-radius: 10px;
-            border: 1px solid var(--primary);
-            font-size: 0.91rem;
-            font-weight: 600;
-            max-width: 100%;
-            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-        }
-
-        .btn-telegram:hover {
-            background-color: var(--primary-hover);
-            border-color: var(--primary-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-telegram-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: var(--tint-aktif);
-            color: var(--primary);
-            padding: 13px 22px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            font-size: 0.91rem;
-            font-weight: 600;
-            max-width: 100%;
-            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
-        }
-
-        .btn-telegram-outline:hover {
-            background-color: var(--primary);
-            border-color: var(--primary);
-            color: var(--on-primary);
-            transform: translateY(-1px);
-        }
-
-        /* =========================================================
-           8. MİNİMAL FOOTER & MOBİL ALT MENÜ
-           ========================================================= */
         .site-footer {
             width: 100%;
             max-width: 100%;
@@ -1432,7 +1418,18 @@
             flex-shrink: 0;
         }
 
-        /* Masaüstünde mobil alt menü gizli */
+        .footer-link-btn {
+            font-size: 0.82rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-link-btn:hover {
+            opacity: 0.8;
+        }
+
         .mobile-bottom-nav {
             display: none;
         }
@@ -1483,6 +1480,10 @@
 
             .toast-banner {
                 bottom: calc(78px + env(safe-area-inset-bottom));
+            }
+
+            main {
+                padding: 28px 0 46px;
             }
 
             .hero {
@@ -1578,7 +1579,51 @@
                 width: 100%;
             }
         }
-        /* ... existing code ... -->
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <!-- OneSignal Web Bildirim Sistemi -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function(OneSignal) {
+            try {
+                await OneSignal.init({
+                    appId: "e313ebee-3675-44bd-b43e-354d13543acd",
+                });
+            } catch (err) {
+                console.warn("OneSignal başlatılamadı:", err);
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <!-- SABİT ÜST NAVİGASYON -->
+    <header class="topbar" id="topbar">
+        <div class="container topbar-inner">
+            <button type="button" class="brand" onclick="switchTab('anasayfa')" aria-label="Siyer Kampları Ana Sayfa">
+                <span class="brand-mark">
+                    <img src="logos/siyer-kamplari.png" alt="Siyer Kampları Logosu" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+                    <span class="logo-fallback" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                    </span>
+                </span>
+                <span class="brand-text">Siyer Kampları</span>
+            </button>
+
+            <div class="topbar-right">
                 <nav class="desktop-nav" aria-label="Ana menü">
                     <button type="button" class="nav-tab active" data-tab="anasayfa" onclick="switchTab('anasayfa')">Ana Sayfa</button>
                     <button type="button" class="nav-tab" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">Hakkımızda</button>
@@ -1592,17 +1637,6 @@
                             <line x1="12" y1="18" x2="12.01" y2="18" />
                         </svg>
                         <span class="action-label">Telefona Ekle</span>
-                    </button>
-
-                    <button type="button" class="icon-action-btn" id="shareSiteBtn" onclick="sharePlatform()" aria-label="Platformu Paylaş" title="Arkadaşına tavsiye et">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="18" cy="5" r="3" />
-                            <circle cx="6" cy="12" r="3" />
-                            <circle cx="18" cy="19" r="3" />
-                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                        </svg>
-                        <span class="action-label">Paylaş</span>
                     </button>
 
                     <button type="button" class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Gece temasına geç" title="Gece temasına geç">
@@ -1753,6 +1787,32 @@
         </div>
     </footer>
 
+    <!-- MOBİL ALT MENÜ -->
+    <nav class="mobile-bottom-nav" aria-label="Mobil ana menü">
+        <button type="button" class="mobile-nav-btn active" data-tab="anasayfa" onclick="switchTab('anasayfa')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Ana Sayfa</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="hakkimizda" onclick="switchTab('hakkimizda')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Hakkımızda</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="iletisim" onclick="switchTab('iletisim')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+            </svg>
+            <span>İletişim</span>
+        </button>
+    </nav>
+
     <!-- PWA TELEFONA EKLE REHBER PENCERESİ -->
     <div id="pwaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle" onclick="if(event.target === this) closePwaModal()">
         <div class="modal-box">
@@ -1773,6 +1833,33 @@
 
     <!-- BİLDİRİM ŞERİDİ (TOAST) -->
     <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =========================================================
+           1. KATEGORİ TANIMLARI VE VERİ KAYNAĞI (3 x 3 = 9 ÇALIŞMA)
+           ========================================================= */
+        const KATEGORILER = [
+            {
+                id: "ramazan",
+                baslik: "Ramazan İklimi",
+                kisa: "Ramazan İklimi",
+                altBaslik: "Nebevî, sahabe ve âlimlerin Ramazan yolculuğu"
+            },
+            {
+                id: "sahabe",
+                baslik: "Sahabe ve Öncü Şahsiyetler",
+                kisa: "Sahabe & Büyükler",
+                altBaslik: "Örnek hayatlar, biyografiler ve ilmî miras"
+            },
+            {
+                id: "siyer-ahlak",
+                baslik: "Siyer ve Ahlâk Okumaları",
+                kisa: "Siyer & Ahlâk",
+                altBaslik: "Siyer dersleri ve hayata yansıyan ahlâk notları"
+            }
+        ];
+
+        const CALISMALAR = [
             /* --- 1. RAMAZAN İKLİMİ (3) --- */
             {
                 id: "efendimizinramazanlari",
@@ -1922,8 +2009,21 @@
             }, 3000);
         }
 
+        function normalizeText(text) {
+            return (text || "")
+                .toLocaleLowerCase("tr-TR")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/ı/g, "i");
+        }
+
+        function getKategoriAdi(kategoriId) {
+            const found = KATEGORILER.find(k => k.id === kategoriId);
+            return found ? found.kisa : "";
+        }
+
         /* =========================================================
-           1.5. ORTAK BELLEKTEN (localStorage) İLERLEME OKUMA MOTORU
+           2. ORTAK BELLEKTEN (localStorage) İLERLEME OKUMA MOTORU
            ========================================================= */
         function getWorkProgress(item) {
             const total = item.toplam || 0;
@@ -1987,9 +2087,7 @@
                     at: Date.now()
                 }));
                 sessionStorage.removeItem("siyer_devam_gizli");
-            } catch (err) {
-                // Depolama erişimi kısıtlıysa sessizce geç
-            }
+            } catch (err) {}
         }
 
         function dismissContinueBanner() {
@@ -2014,7 +2112,6 @@
             let targetWork = null;
             let targetProgress = null;
 
-            // 1. Önce en son tıklanan çalışmayı kontrol et
             try {
                 const rawLast = localStorage.getItem("siyer_son_ziyaret");
                 if (rawLast) {
@@ -2027,7 +2124,6 @@
                 }
             } catch (err) {}
 
-            // 2. Son tıklama yoksa ama herhangi bir çalışmada ilerleme varsa onu öne çıkar
             if (!targetWork) {
                 for (const item of CALISMALAR) {
                     if (item.durum === "yakinda") continue;
@@ -2079,26 +2175,9 @@
                 </div>
             `;
         }
-        ];
-
-        let activeFilter = "tumu";
-        let searchQuery = "";
-
-        function normalizeText(text) {
-            return (text || "")
-                .toLocaleLowerCase("tr-TR")
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/ı/g, "i");
-        }
-
-        function getKategoriAdi(kategoriId) {
-            const found = KATEGORILER.find(k => k.id === kategoriId);
-            return found ? found.kisa : "";
-        }
 
         /* =========================================================
-           2. FİLTRE ÇUBUĞU, ARAMA VE KART LİSTELEME MOTORU
+           3. FİLTRE ÇUBUĞU, ARAMA VE KART LİSTELEME MOTORU
            ========================================================= */
         function renderFilters() {
             const filterBar = document.getElementById("filterBar");
@@ -2227,9 +2306,6 @@
             return `<a href="${item.link}" class="work-card durum-${item.durum}" onclick="recordWorkVisit('${item.id}')">${innerHtml}</a>`;
         }
 
-            return `<a href="${item.link}" class="work-card durum-${item.durum}">${innerHtml}</a>`;
-        }
-
         function matchesSearch(item, q) {
             if (!q) return true;
             const haystack = normalizeText([
@@ -2290,7 +2366,6 @@
                 return;
             }
 
-            /* VARSAYILAN GÖRÜNÜM (TÜMÜ): AKTİF KAMP VİTRİNİ + KONU RAFLARI */
             const aktifler = filtered.filter(c => c.durum === "aktif");
             html += `<section class="catalog-section" aria-label="Aktif Kamplar">`;
             if (aktifler.length === 0) {
@@ -2356,7 +2431,7 @@
         }
 
         /* =========================================================
-           3. SEKME GEÇİŞLERİ (ANA SAYFA / HAKKIMIZDA / İLETİŞİM)
+           4. SEKME GEÇİŞLERİ & TEMA YÖNETİMİ
            ========================================================= */
         function switchTab(tabId) {
             document.querySelectorAll(".tab-panel").forEach(panel => {
@@ -2370,9 +2445,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        /* =========================================================
-           4. TEMA YÖNETİMİ (KÂĞIT & GECE)
-           ========================================================= */
         const MOON_ICON = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
         const SUN_ICON = '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />';
 
@@ -2401,9 +2473,7 @@
 
             try {
                 localStorage.setItem("siyer_tema", safeTheme);
-            } catch (err) {
-                // Depolama erişimi kısıtlıysa sessizce devam et
-            }
+            } catch (err) {}
         }
 
         function toggleTheme() {
@@ -2412,7 +2482,7 @@
         }
 
         /* =========================================================
-           4.5. PAYLAŞ, TELEFONA EKLE (PWA) VE YEDEKLEME / GERİ YÜKLEME
+           5. PAYLAŞ, TELEFONA EKLE (PWA) VE YEDEKLEME / GERİ YÜKLEME
            ========================================================= */
         function sharePlatform() {
             const shareTitle = "Siyer Kampları | Gönüllü Eğitim Platformu";
@@ -2596,7 +2666,7 @@
         }
 
         /* =========================================================
-           5. BAŞLATMA VE KAYDIRMA GÖLGESİ
+           6. BAŞLATMA VE KAYDIRMA GÖLGESİ
            ========================================================= */
         window.addEventListener("beforeinstallprompt", function (e) {
             e.preventDefault();
