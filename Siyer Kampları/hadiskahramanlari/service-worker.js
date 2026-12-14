@@ -1,15 +1,15 @@
-const CACHE_NAME = 'hadis-kahramanlari-cache-v1';
+const CACHE_NAME = 'hadis-kahramanlari-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest?v=1.0',
-  './css/variables.css?v=1.0',
-  './css/themes.css?v=1.0',
-  './css/main.css?v=1.0',
-  './css/components.css?v=1.0',
-  './css/pages.css?v=1.0',
-  './css/responsive.css?v=1.0',
-  './js/app.js?v=1.0',
+  './manifest.webmanifest?v=1.1',
+  './css/variables.css?v=1.1',
+  './css/themes.css?v=1.1',
+  './css/main.css?v=1.1',
+  './css/components.css?v=1.1',
+  './css/pages.css?v=1.1',
+  './css/responsive.css?v=1.1',
+  './js/app.js?v=1.1',
   './js/utils.js',
   './js/storage.js',
   './js/layout.js',
@@ -23,6 +23,7 @@ const CORE_ASSETS = [
   './data/app-content.js',
   './data/categories.js',
   './data/episodes.js',
+  './data/episode-summaries.js',
   './assets/images/logo.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'

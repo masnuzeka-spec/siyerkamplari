@@ -758,6 +758,77 @@
   border-color: var(--primary);
   background: var(--surface-elevated);
 }
+
+/* =========================================================
+   DETAYLI MADDELİ DERS ÖZETİ STİLLERİ
+   ========================================================= */
+.summary-lead {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle, rgba(128, 128, 128, 0.2));
+  color: var(--text-primary);
+}
+
+.summary-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.summary-section {
+  background: var(--surface-elevated, rgba(128, 128, 128, 0.05));
+  border: 1px solid var(--border-subtle, rgba(128, 128, 128, 0.16));
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.summary-subheading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--primary, #0F4C43);
+  margin: 0 0 11px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--accent-border, rgba(194, 152, 74, 0.35));
+}
+
+.summary-bullet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.summary-bullet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #B98732);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.summary-bullet-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-bullet-lead {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
 /* =========================================================
 LOGO ÇERÇEVESİNDEKİ KOYULUĞU KALDIRMA (ŞEFFAF GÖRÜNÜM)
 Eski eklediğiniz kodun yerine bu güncel kodu css/pages.css

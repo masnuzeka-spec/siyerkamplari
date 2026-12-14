@@ -1,5 +1,3 @@
-// Hadis Kahramanları — Kategori Tanımları ve Yardımcı Fonksiyonlar
-
 export const CATEGORIES = [
   { id: 'all', label: 'Tümü' },
   { id: 'usul', label: 'Hadis Usulü' },
@@ -9,30 +7,16 @@ export const CATEGORIES = [
   { id: 'fedakarlik', label: 'İlim Yolculuğu' }
 ];
 
-/**
- * Verilen kategori kimliğine (id) karşılık gelen Türkçe kategori adını döndürür.
- * @param {string} categoryId
- * @returns {string}
- */
-export function getCategoryName(categoryId) {
-  const found = CATEGORIES.find((cat) => cat.id === categoryId);
-  return found ? found.label : (categoryId || '');
+export function getCategoryById(id) {
+  return CATEGORIES.find((c) => c.id === id) || null;
 }
 
-/**
- * Verilen kategori kimliğine ait tüm kategori nesnesini döndürür.
- * @param {string} categoryId
- * @returns {{id: string, label: string} | null}
- */
-export function getCategoryById(categoryId) {
-  return CATEGORIES.find((cat) => cat.id === categoryId) || null;
+export function getCategoryName(id) {
+  const found = CATEGORIES.find((c) => c.id === id);
+  return found ? (found.name || found.label) : 'Genel';
 }
 
-/**
- * getCategoryName için alternatif takma ad (uyumluluk amaçlı).
- * @param {string} categoryId
- * @returns {string}
- */
-export function getCategoryLabel(categoryId) {
-  return getCategoryName(categoryId);
+export function getCategoryLabel(id) {
+  const found = CATEGORIES.find((c) => c.id === id);
+  return found ? (found.label || found.name) : 'Genel';
 }

@@ -1,3 +1,4 @@
+import { EPISODE_SUMMARIES } from './episode-summaries.js';
 export const EPISODES = [
   {
     day: 1,
@@ -614,6 +615,10 @@ export const CATEGORIES = [
   { id: 'tenkit', label: 'Tenkit & Yazım' },
   { id: 'fedakarlik', label: 'Rihle & Fedakârlık' }
 ];
+
+EPISODES.forEach((ep) => {
+  ep.summarySections = EPISODE_SUMMARIES[ep.day] || [];
+});
 
 export const TOTAL_EPISODES = EPISODES.length;
 

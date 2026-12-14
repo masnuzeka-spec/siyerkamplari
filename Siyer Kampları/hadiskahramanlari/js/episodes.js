@@ -157,8 +157,35 @@ export function renderEpisodeDetail(container, day, onNavigate) {
       </section>
 
       <section class="card">
-        <h2 class="detail-section-title">Ders Özeti ve Hadis Mirası</h2>
-        <p class="justify-text">${escapeHtml(ep.summary)}</p>
+        <h2 class="detail-section-title">Detaylı Ders Özeti ve Hadis Mirası</h2>
+        <p class="justify-text summary-lead">${escapeHtml(ep.summary)}</p>
+        ${
+          Array.isArray(ep.summarySections) && ep.summarySections.length
+            ? `<div class="summary-sections">
+                ${ep.summarySections
+                  .map(
+                    (sec) => `
+                  <div class="summary-section">
+                    <h3 class="summary-subheading">${escapeHtml(sec.heading)}</h3>
+                    <ul class="summary-bullet-list">
+                      ${(sec.items || [])
+                        .map(
+                          (item) => `
+                        <li class="summary-bullet-item">
+                          <span class="summary-bullet-dot" aria-hidden="true"></span>
+                          <div class="summary-bullet-body justify-text">
+                            ${item.lead ? `<strong class="summary-bullet-lead">${escapeHtml(item.lead)}:</strong> ` : ''}${escapeHtml(item.text)}
+                          </div>
+                        </li>`
+                        )
+                        .join('')}
+                    </ul>
+                  </div>`
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
       </section>
 
       <section class="card">
