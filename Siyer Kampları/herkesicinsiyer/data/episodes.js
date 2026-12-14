@@ -3,13 +3,17 @@
 import { EPISODES_PART_1 } from './episodes-part1.js';
 import { EPISODES_PART_2 } from './episodes-part2.js';
 import { EPISODES_PART_3 } from './episodes-part3.js';
+import { EPISODE_SUMMARIES } from './episode-summaries.js';
 
-// Tüm bölümleri tek bir dizide birleştirir
+// Tüm bölümleri tek bir dizide birleştirir ve detaylı madde özetlerini bağlar
 export const EPISODES = [
   ...EPISODES_PART_1,
   ...EPISODES_PART_2,
   ...EPISODES_PART_3
-];
+].map((ep) => ({
+  ...ep,
+  summarySections: EPISODE_SUMMARIES[ep.day] || []
+}));
 
 // Toplam bölüm ve soru sayıları
 export const TOTAL_EPISODES = EPISODES.length;

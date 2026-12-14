@@ -16,7 +16,15 @@ export function renderEpisodesList(container, onNavigate) {
     const catOk = activeCategory === 'all' || ep.category === activeCategory;
     if (!catOk) return false;
     if (!q) return true;
-    const hay = normalizeTr(`${ep.day} ${ep.konu} ${ep.title} ${ep.summary}`);
+    const sectionsText = Array.isArray(ep.summarySections)
+      ? ep.summarySections
+          .map(
+            (sec) =>
+              `${sec.title || sec.heading || ''} ${(sec.bullets || []).map((b) => `${b.lead} ${b.text}`).join(' ')}`
+          )
+          .join(' ')
+      : '';
+    const hay = normalizeTr(`${ep.day} ${ep.konu} ${ep.title} ${ep.summary} ${sectionsText}`);
     return hay.includes(q);
   });
 
@@ -33,7 +41,7 @@ export function renderEpisodesList(container, onNavigate) {
           type="search"
           id="ep-search-input"
           class="search-input"
-          placeholder="Konu, gün veya konu ara…"
+          placeholder="Bölüm, konu veya kavram ara…"
           value="${escapeHtml(searchQuery)}"
         />
       </div>
@@ -42,7 +50,7 @@ export function renderEpisodesList(container, onNavigate) {
         ${CATEGORIES.map(
           (cat) => `
           <button class="chip ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">
-            ${escapeHtml(cat.name)}
+            ${escapeHtml(cat.label || cat.name || '')}
           </button>`
         ).join('')}
       </div>
@@ -60,7 +68,7 @@ export function renderEpisodesList(container, onNavigate) {
                   const isFav = state.favorites.includes(ep.day);
                   const quizRec = state.quizScores[String(ep.day)];
                   return `
-                  <button class="episode-card ${isRead ? 'done' : ''} " data-ep-day="${ep.day}">
+                  <button class="episode-card ${isRead ? 'done' : ''}" data-ep-day="${ep.day}">
                     <div class="episode-card-top">
                       <span class="day-pill">${escapeHtml(getDayLabel(ep.day))}</span>
                       <span class="episode-card-icons">
@@ -116,7 +124,8 @@ export function renderEpisodeDetail(container, day, onNavigate) {
   const quizRec = state.quizScores[String(ep.day)];
   const prevEp = ep.day > 1 ? getEpisodeByDay(ep.day - 1) : null;
   const nextEp = ep.day < EPISODES.length ? getEpisodeByDay(ep.day + 1) : null;
-  const ytWatchUrl = `https://www.youtube.com/watch?v=${ep.videoId}&list=PLYblxiEFBY-5cFM4VDxBenUIG5VATCXVW`;
+  const ytWatchUrl = `https://www.youtube.com/watch?v=${ep.videoId}&list=PLYblxiEFBY-4nZ_iBF-8TC-gph1ithPSI`;
+  const summarySections = Array.isArray(ep.summarySections) ? ep.summarySections : [];
 
   container.innerHTML = `
     <div class="detail-stack fade-in">
@@ -157,8 +166,40 @@ export function renderEpisodeDetail(container, day, onNavigate) {
       </section>
 
       <section class="card">
-        <h2 class="detail-section-title">Bölüm Özeti ve Siyer Mirası</h2>
-        <p class="justify-text">${escapeHtml(ep.summary)}</p>
+        <h2 class="detail-section-title">Bölüm Özeti ve Detaylı Siyer Notları</h2>
+        <p class="justify-text summary-lead">${escapeHtml(ep.summary)}</p>
+        ${
+          summarySections.length > 0
+            ? `<div class="summary-sections">
+                ${summarySections
+                  .map(
+                    (sec, sIdx) => `
+                  <div class="summary-section-block">
+                    <h3 class="summary-section-heading">
+                      <span class="summary-section-num">${sIdx + 1}</span>
+                      <span>${escapeHtml(sec.title || sec.heading || '')}</span>
+                    </h3>
+                    <ul class="summary-bullet-list">
+                      ${(sec.bullets || [])
+                        .map((b) => {
+                          const leadText = String(b.lead || '').trim();
+                          const formattedLead = leadText.endsWith(':') ? leadText : `${leadText}:`;
+                          return `
+                        <li class="summary-bullet-item">
+                          <span class="summary-bullet-dot" aria-hidden="true"></span>
+                          <span class="summary-bullet-body justify-text">
+                            <strong>${escapeHtml(formattedLead)}</strong> ${escapeHtml(b.text)}
+                          </span>
+                        </li>`;
+                        })
+                        .join('')}
+                    </ul>
+                  </div>`
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
       </section>
 
       <section class="card">
